@@ -1,0 +1,23 @@
+- type: microwaveMealRecipe
+  id: RecipePelmeni
+  result: FoodPelmeniBowl
+  time: 10
+  reagents:
+    Water: 20
+  solids:
+    FoodBowlBig: 1
+    FoodMeatMeatball: 1
+    FoodDoughSlice: 3
+
+- type: microwaveMealRecipe
+  id: RecipeBakedCorvaxVulpkanin
+  result: FoodBakedVulpkaninPlate
+  time: 15
+  reagents:
+    TableSalt: 2
+    Blackpepper: 2
+  solids:
+    FoodPlate: 1
+    FoodMeat: 1
+    FoodApple: 1
+    OrganVulpkaninHead: 1
