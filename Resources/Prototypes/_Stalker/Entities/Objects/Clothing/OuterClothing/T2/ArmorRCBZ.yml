@@ -34,7 +34,7 @@
       toggleable-clothing: !type:ContainerSlot {}
 
 - type: entity
-  parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase ]
+  parent: ClothingHeadHardsuitBase
   id: ClothingHelmRCBZ
   suffix: ST, T2, Env
   name: маска РХБЗ

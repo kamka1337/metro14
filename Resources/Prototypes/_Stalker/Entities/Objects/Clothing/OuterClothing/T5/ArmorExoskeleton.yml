@@ -136,7 +136,7 @@
     clothingPrototype: ClothingHeadHelmetExoSevaProject
 
 - type: entity
-  parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase ]
+  parent: ClothingHeadHardsuitBase
   id: ClothingHeadHelmetExoSevaProject
   categories: [ HideSpawnMenu ]
   name: Шлем экзокостюма «Сева OM-360»

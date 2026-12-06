@@ -1,0 +1,22 @@
+﻿- type: entity
+  id: StalkerRailCurve
+  name: рельсы
+  description: Старые ЖД пути, шпалы которых уже прогнили, а метал проржавел.
+  suffix: ST, Mapping
+  placement:
+    mode: AlignTileAny
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Stalker/Structures/Railroad/rails_curves.rsi
+    drawdepth: FloorTiles
+    layers:
+      - state: rail_curve
+        scale: 0.6, 0.6
+  - type: Transform
+    anchored: true
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepCatwalk
+      params:
+        volume: 8

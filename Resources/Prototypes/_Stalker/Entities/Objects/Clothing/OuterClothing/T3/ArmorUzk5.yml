@@ -38,7 +38,7 @@
     sprintModifier: 1
 
 - type: entity  # T3
-  parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase ]
+  parent: ClothingHeadHardsuitBase
   id: ClothingHeadHardsuitUzk5Helm
   name: шлем "УЗК-5"
   description: Встроенный шлем УЗК-5 с фонарём.
