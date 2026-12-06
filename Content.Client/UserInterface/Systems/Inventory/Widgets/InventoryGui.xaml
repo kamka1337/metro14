@@ -8,16 +8,7 @@
     VerticalAlignment="Bottom"
     Orientation="Horizontal"
     HorizontalAlignment="Center">
-    <Control HorizontalAlignment="Center">
-        <!-- Needs to default to invisible because if we attach to a non-slots entity this will never get unset -->
-        <controls:SlotButton
-            Name="InventoryButton"
-            Access="Public"
-            Visible="False"
-            VerticalAlignment="Bottom"
-            HorizontalExpand="False"
-            VerticalExpand="False"
-            ButtonTexturePath="Slots/toggle"/>
+    <BoxContainer Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Bottom">
         <inventory:ItemSlotButtonContainer
             Name="InventoryHotbar"
             Access="Public"
@@ -25,8 +16,18 @@
             MaxColumns="3"
             SlotGroup="Default"
             ExpandBackwards="True"
-            VerticalExpand="True"
-            HorizontalAlignment="Center"
+            VerticalExpand="False"
+            HorizontalAlignment="Left"
         />
-    </Control>
+        <!-- Needs to default to invisible because if we attach to a non-slots entity this will never get unset -->
+        <controls:SlotButton
+            Name="InventoryButton"
+            Access="Public"
+            Visible="False"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Bottom"
+            HorizontalExpand="False"
+            VerticalExpand="False"
+            ButtonTexturePath="Slots/toggle"/>
+    </BoxContainer>
 </widgets:InventoryGui>

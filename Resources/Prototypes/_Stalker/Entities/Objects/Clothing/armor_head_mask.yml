@@ -1,0 +1,137 @@
+# === БРОНЕЖИЛЕТЫ ===
+
+- type: entity
+  parent: STClothingOuterArmor6B2Base
+  id: STArmor6B2
+  name: бронежилет 6Б2
+  description: Старый советский бронежилет, латанный в кустарных мастерских метро.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/outerClothing/6B2.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/outerClothing/6B2.rsi
+
+- type: entity
+  parent: STClothingOuterArmor6B2Base
+  id: STArmor6B2Brown
+  name: бронежилет 6Б2 (хаки)
+  description: Облегчённый вариант бронежилета 6Б2 песочно-зелёного оттенка.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/outerClothing/6B2_brown.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/outerClothing/6B2_brown.rsi
+
+- type: entity
+  parent: STClothingOuterArmor6B13Base
+  id: STArmor6B13
+  name: тяжёлый бронежилет 6Б13
+  description: Штурмовой бронежилет с керамическими пластинами, способный остановить автоматную очередь.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/outerClothing/6b13.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/outerClothing/6b13.rsi
+
+- type: entity
+  parent: STClothingOuterArmor6B13Base
+  id: STArmor6B13Police
+  name: бронежилет охраны Полиса
+  description: Тяжёлый бронежилет тёмной расцветки с усиленной защитой груди и спины.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/outerClothing/6b13_police.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/outerClothing/6b13_police.rsi
+
+# === ШЛЕМЫ ===
+
+- type: entity
+  parent: STClothingHeadHelmetMakeshiftTacticalT3
+  id: STHeadMakeshift
+  name: кустарный стальной шлем
+  description: Склёпанный из подручных листов металла шлем, защищающий от осколков и камней.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Head/makeshift_helmet.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Head/makeshift_helmet.rsi
+
+- type: entity
+  parent: STClothingHeadHelmetCombatT4Base
+  id: STHead6B47
+  name: шлем 6Б47
+  description: Современный довоенный общевойсковой шлем, бережно сохранённый сталкерами.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/hats/6b47.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/hats/6b47.rsi
+
+- type: entity
+  parent: STClothingHeadHelmetCombatT3Base
+  id: STHeadAssault
+  name: штурмовой шлем
+  description: Тяжёлый штурмовой шлем с прочным забралом для зачистки тоннелей.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/hats/assault_helm.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/hats/assault_helm.rsi
+
+- type: entity
+  parent: WeldingMaskUbey
+  id: STHeadWelding
+  name: сварочная маска
+  description: Грубая сварочная маска техника или бойца передней линии.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Head/WeldingMaskUbey.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Head/WeldingMaskUbey.rsi
+
+# === МАСКИ И БАЛАКЛАВЫ ===
+
+- type: entity
+  parent: ClothingMaskGas
+  id: STMaskBalaclavaBlack
+  name: чёрная балаклава
+  description: Тёплая балаклава, скрывающая лицо от пыли и лишних глаз.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/mask/balaklava1.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/mask/balaklava1.rsi
+
+- type: entity
+  parent: ClothingMaskGas
+  id: STMaskBalaclavaOlive
+  name: оливковая балаклава
+  description: Плотная балаклава защитного цвета.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/mask/balaklava2.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/mask/balaklava2.rsi
+
+- type: entity
+  parent: ClothingMaskGas
+  id: STMaskRespirator
+  name: полумаска-респиратор
+  description: Простая маска от тоннельной пыли и гари.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/mask/blackface.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/mask/blackface.rsi

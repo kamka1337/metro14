@@ -1,10 +1,13 @@
+using System.Linq;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Inventory;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Verbs;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Shared.Armor;
@@ -48,6 +51,23 @@ public abstract partial class SharedArmorSystem : EntitySystem
         if (TryComp<MaskComponent>(uid, out var mask) && mask.IsToggled)
             return;
 
+        if (args.Args.IgnoreResistors.Contains(uid))
+        {
+            var modifiedModifiers = new DamageModifierSet
+            {
+                Coefficients = new Dictionary<ProtoId<DamageTypePrototype>, float>(component.Modifiers.Coefficients),
+                FlatReductions = new Dictionary<ProtoId<DamageTypePrototype>, float>(component.Modifiers.FlatReductions),
+            };
+
+            foreach (var key in modifiedModifiers.Coefficients.Keys.ToList())
+            {
+                modifiedModifiers.Coefficients[key] = 1f;
+            }
+
+            args.Args.Damage = DamageSpecifier.ApplyModifierSet(args.Args.Damage, modifiedModifiers);
+            return;
+        }
+
         args.Args.Damage = DamageSpecifier.ApplyModifierSet(args.Args.Damage, component.Modifiers);
     }
 
@@ -65,7 +85,7 @@ public abstract partial class SharedArmorSystem : EntitySystem
         if (!args.CanInteract || !args.CanAccess || !component.ShowArmorOnExamine)
             return;
 
-        var examineMarkup = GetArmorExamine(component.Modifiers);
+        var examineMarkup = GetArmorExamine(component.Modifiers, component);
 
         var ev = new ArmorExamineEvent(examineMarkup);
         RaiseLocalEvent(uid, ref ev);
@@ -75,10 +95,16 @@ public abstract partial class SharedArmorSystem : EntitySystem
             Loc.GetString("armor-examinable-verb-message"));
     }
 
-    private FormattedMessage GetArmorExamine(DamageModifierSet armorModifiers)
+    private FormattedMessage GetArmorExamine(DamageModifierSet armorModifiers, ArmorComponent comp)
     {
         var msg = new FormattedMessage();
         msg.AddMarkupOrThrow(Loc.GetString("armor-examine"));
+
+        if (comp.ArmorClass is { } armorClass)
+        {
+            msg.PushNewline();
+            msg.AddMarkupOrThrow(Loc.GetString("armor-class-value", ("value", armorClass)));
+        }
 
         foreach (var coefficientArmor in armorModifiers.Coefficients)
         {

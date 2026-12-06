@@ -1,0 +1,121 @@
+- type: entity
+  id: BulletGrenadeVOG25
+  name: ВОГ-25
+  parent: BaseBulletTrigger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+      - state: grenade
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 279
+  - type: ExplodeOnTrigger
+    keysIn:
+    - trigger
+  - type: SpawnOnTrigger
+    keysIn:
+    - trigger
+    proto: ChechnyaVOGVisualEffect
+    useMapCoords: true
+  - type: ProjectileGrenade
+    triggerKey: trigger
+    fillPrototype: BulletShrapnelVOG
+    capacity: 9
+    randomAngle: false
+    minVelocity: 9.0
+    maxVelocity: 11.0
+  - type: ContainerContainer
+    containers:
+      cluster-payload: !type:Container
+  - type: DetonateAtTarget
+  - type: Explosive
+    explosionType: ChechnyaVOG
+    totalIntensity: 35
+    intensitySlope: 5
+    maxIntensity: 279
+
+- type: entity
+  id: BulletGrenadeVOG25P
+  name: ВОГ-25П
+  parent: BaseBulletTrigger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+      - state: grenade
+  - type: ExplodeOnTrigger
+    keysIn:
+    - trigger
+  - type: SpawnOnTrigger
+    keysIn:
+    - trigger
+    proto: ChechnyaVOGVisualEffect
+    useMapCoords: true
+  - type: DetonateAtTarget
+  - type: Explosive
+    explosionType: ChechnyaVOG
+    totalIntensity: 150
+    intensitySlope: 5
+    maxIntensity: 10
+
+- type: entity
+  id: BulletGrenadeVOG25Gvozd
+  name: ВОГ-25 гвоздь
+  parent: BaseBulletTrigger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+      - state: grenade
+  - type: SmokeOnTrigger
+    duration: 20
+    spreadAmount: 15
+    solution:
+      reagents:
+      - ReagentId: TearGas
+        Quantity: 100
+  - type: DetonateAtTarget
+
+
+- type: entity
+  id: BulletGrenadeVDG40
+  name: ВДГ-40
+  parent: BaseBulletTrigger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+      - state: grenade
+  - type: SmokeOnTrigger
+    duration: 23
+    spreadAmount: 15
+  - type: DetonateAtTarget
+
+- type: entity
+  id: BulletShrapnelVOG
+  name: осколок ВОГ-25
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    state: smallfrag
+  - type: Projectile
+    deleteOnCollide: true
+    ignoreResistances: true
+    damage:
+      types:
+        Piercing: 20
+        Slash: 8
+  - type: Reflective
+    reflective: None
+  - type: TimedDespawn
+    lifetime: 0.16
+
+

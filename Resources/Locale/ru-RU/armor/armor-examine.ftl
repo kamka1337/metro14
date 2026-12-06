@@ -2,6 +2,7 @@
 armor-examinable-verb-text = Броня
 armor-examinable-verb-message = Изучить показатели брони.
 armor-examine = Обеспечивает следующую защиту:
+armor-class-value = - Класс брони: [color=lightblue]{ $value }[/color].
 armor-coefficient-value = - [color=yellow]{ $type }[/color] урон снижается на [color=lightblue]{ $value }%[/color].
 armor-reduction-value = - [color=yellow]{ $type }[/color] урон снижается на [color=lightblue]{ $value }[/color].
 armor-damage-type-blunt = Ударный

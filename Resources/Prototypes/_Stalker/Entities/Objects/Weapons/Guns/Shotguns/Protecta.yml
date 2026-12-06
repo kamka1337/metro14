@@ -1,0 +1,50 @@
+- type: entity
+  abstract: true
+  parent: STBaseWeaponShotgun
+  id: STBaseWeaponShotgunProtecta
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Shotguns/chipper.rsi
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Shotguns/chipper.rsi
+  - type: GunWieldBonus
+    minAngle: -50
+    maxAngle: -50
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Shotguns/chipper.rsi
+  - type: BallisticAmmoProvider
+    capacity: 12
+  - type: Gun
+    minAngle: 50
+    maxAngle: 55
+    fireRate: 3.5
+    angleIncrease: 10
+    angleDecay: 55
+    projectileSpeed: 60
+  - type: STWeaponDamageFalloff
+    falloffMultiplier: 0.8
+  - type: STWeaponAccuracy
+    accuracyMultiplier: 1.25
+
+- type: entity
+  parent: STBaseWeaponShotgunProtecta
+  id: STWeaponShotgunProtecta
+  name: Protecta Revolver Shotgun
+  description: South African revolver-type shotgun with 12-round capacity. A rarity in the Zone, likely smuggled via black market. Powerful and unusual choice for eccentric stalkers.
+
+- type: entity
+  parent: STBaseWeaponShotgunProtecta
+  id: STweaponShotgunPRETecta
+  name: Protecta "Stalker"
+  suffix: ST, Кастомка
+  description: Modified Protecta with wooden stock and cloth wraps. Zone craftsmen attempted to adapt this exotic weapon for local conditions.
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Weapons/Guns/Shotguns/pRetecta.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Weapons/Guns/Shotguns/pRetecta.rsi
+    - type: Item
+      sprite: _Stalker/Objects/Weapons/Guns/Shotguns/pRetecta.rsi
+    - type: Gun
+      soundGunshot:
+        path: /Audio/_Stalker/Effects/Guns/saiga_shoot.ogg

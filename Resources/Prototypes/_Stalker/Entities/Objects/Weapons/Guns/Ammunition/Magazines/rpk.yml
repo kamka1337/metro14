@@ -1,0 +1,49 @@
+- type: entity
+  id: Base545MagRPK
+  name: магазин РПК
+  description: Магазин 5.45х39 для РПК.
+  parent: BaseItem
+  suffix: Stalker
+  components:
+  - type: Tag
+    tags:
+      - MagazineRPK
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+        - STCartridge545
+    capacity: 75
+  - type: Item
+    size: Small
+    shape:
+      - 0,0,1,1
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+      storagebase: !type:Container
+        ents: [ ]
+      item_slot: !type:ContainerSlot { }
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Ammunition/Magazines/rpk.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  id: Chechnya545MagRPK
+  name: магазин РПК
+  description: Магазин 5.45х39 для РПК.
+  parent: Base545MagRPK
+  suffix: Chechnya
+  components:
+  - type: BallisticAmmoProvider
+    proto: STCartridge545PC
+    capacity: 75

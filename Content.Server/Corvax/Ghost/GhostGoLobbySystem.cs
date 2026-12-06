@@ -30,7 +30,7 @@ public sealed partial class GhostGoLobbySystem : EntitySystem
 
     public bool IsCharacterUsed(HumanoidCharacterProfile profile)
     {
-        return _usedCharacters.Contains(GetCharacterHash(profile));
+        return false;
     }
 
     public void MarkCharacterUsed(HumanoidCharacterProfile profile)

@@ -1,0 +1,505 @@
+- type: entity
+  abstract: true
+  parent: STBaseWeaponRifle
+  id: STBaseWeaponRifleAKS74
+  components:
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/aks-74.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/aks-74.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/aks74.rsi
+  - type: GunWieldBonus
+    minAngle: -50
+    maxAngle: -45
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_Stalker/Effects/Guns/ak.ogg
+    minAngle: 50
+    maxAngle: 90
+    angleIncrease: 1.4
+    angleDecay: 4
+    projectileSpeed: 60
+    fireRate: 7
+    selectedMode: FullAuto
+    availableModes:
+    - SemiAuto
+    - FullAuto
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Base545Mag10
+        insertSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagIn/rifle_magin.ogg
+        ejectSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagOut/rifle_magout.ogg
+        priority: 4
+        whitelist:
+          tags:
+          - Magazine545
+      gun_module_muzzle:
+        name: Muzzle
+        priority: 3
+        whitelist:
+          tags:
+          - STWeaponModuleRifleSilencerRu
+      gun_module_scope:
+        name: Scope
+        priority: 2
+        whitelist:
+          tags:
+          - STWeaponModuleRifleScopeRu
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - STCartridge545
+  - type: STWeaponDamageFalloff
+    falloffMultiplier: 0.8
+  - type: STWeaponAccuracy
+    accuracyMultiplier: 1.45
+
+- type: entity
+  parent: STBaseWeaponRifleAKS74
+  id: STWeaponRifleAKS74
+  name: AKS-74
+  description: classical folding assault rifle chambered in 5.45x39mm. Main weapon of military and stalkers in the Zone. Reliable as hammer but requires skill for accurate fire
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/aks74.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - map: ["enum.GunVisualLayers.Mag"]
+    - map: ["scope"]
+    - state: base-launcher
+      map: ["launcher"]
+      visible: false
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+      gun_magazine: !type:ContainerSlot {}
+      gun_module_muzzle: !type:ContainerSlot {}
+      gun_module_scope: !type:ContainerSlot {}
+      gun_chamber: !type:ContainerSlot {}
+      gun_module_launcher: !type:ContainerSlot {}
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Base545Mag10
+        insertSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagIn/rifle_magin.ogg
+        ejectSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagOut/rifle_magout.ogg
+        priority: 5
+        whitelist:
+          tags:
+          - Magazine545
+      gun_module_muzzle:
+        name: Muzzle
+        priority: 4
+        whitelist:
+          tags:
+          - STWeaponModuleRifleSilencerRu
+      gun_module_scope:
+        name: Scope
+        priority: 3
+        whitelist:
+          tags:
+          - STWeaponModuleRifleScopeRu
+      gun_module_launcher:
+        name: Подствольный гранатомет
+        priority: 2
+        whitelist:
+          tags:
+          - STWeaponModuleLauncherRu
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - STCartridge545
+- type: entity
+  parent: STBaseWeaponRifleAKS74
+  id: STWeaponRifleAK74M
+  name: AK-74M "Modern"
+  description: Modern modification with polymer furniture and optics rail. Valued in the Zone for versatility and improved ergonomics.
+  components:
+  - type: GunWieldBonus
+    minAngle: -45
+    maxAngle: -50
+  - type: Gun
+    minAngle: 45
+    maxAngle: 85
+    angleIncrease: 1.5
+    angleDecay: 5.5
+    projectileSpeed: 60
+    fireRate: 6.5
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
+  - type: STWeaponDamageFalloff
+    falloffMultiplier: 0.8
+  - type: STWeaponAccuracy
+    accuracyMultiplier: 1.45
+
+- type: entity
+  parent: STBaseWeaponRifleAKS74
+  id: STWeaponRifleSaiga545
+  name: saiga 5.45 "Hunter"
+  description: Civilian version of AK-74M with fixed stock. Popular among stalkers for reliability and ammo availability.
+  components:
+  - type: GunWieldBonus
+    minAngle: -40
+    maxAngle: -40
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
+  - type: Gun
+    minAngle: 45
+    maxAngle: 90
+    angleIncrease: 1.2
+    angleDecay: 3
+    projectileSpeed: 60
+    fireRate: 3
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+  - type: STWeaponDamageFalloff
+    falloffMultiplier: 1
+  - type: STWeaponAccuracy
+    accuracyMultiplier: 1.43
+
+- type: entity
+  parent: STWeaponRifleSaiga545
+  id: STWeaponRifleSaiga545Auto
+  name: saiga 5.45 "Hunter"
+  description: Civilian version of AK-74M with fixed stock. Popular among stalkers for reliability and ammo availability.
+  components:
+  - type: Gun
+    minAngle: 45
+    maxAngle: 105
+    angleIncrease: 1.65
+    angleDecay: 3
+    projectileSpeed: 60
+    fireRate: 3
+    selectedMode: FullAuto
+    availableModes:
+    - SemiAuto
+    - FullAuto
+
+- type: entity
+  parent: STBaseWeaponRifleAKS74
+  id: STWeaponRifleA545
+  name: A-545 "Balalaika"
+  suffix: ST, Кастомка
+  description: Assault rifle with balanced recoil system. Rare in the Zone, usually comes with military expeditions. Nicknamed 'Balalaika' for distinctive sound.
+  components:
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/A-545.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/A-545.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/A-545.rsi
+    scale: 0.75, 0.75
+  - type: GunWieldBonus
+    minAngle: -43
+    maxAngle: -55
+  - type: Gun
+    minAngle: 45
+    maxAngle: 90
+    angleIncrease: 1.2
+    angleDecay: 5
+    projectileSpeed: 60
+    fireRate: 8
+    selectedMode: FullAuto
+    availableModes:
+    - SemiAuto
+    - FullAuto
+    - Burst
+  - type: STWeaponDamageFalloff
+    falloffMultiplier: 0.8
+  - type: STWeaponAccuracy
+    accuracyMultiplier: 1.46
+
+- type: entity
+  parent: STBaseWeaponRifleAKS74
+  id: STWeaponRifleAKS74Green
+  name: AKS-74 (Forest)
+  description: Variant with green polymer furniture. Ideal for operations in northern forest areas of the Zone.
+  components:
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aks74-green.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aks74-green.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aks74-green.rsi
+- type: entity
+  parent: STBaseWeaponRifleAKS74
+  id: STWeaponRifleZastavaM92
+  name: Zastava M92
+  suffix: ST, Кастомка
+  description: Yugoslav and Serbian assault rifle. Variant of the Zastava M85 assault rifle chambered for the 7.62 × 39 mm cartridge. It has a recoil capacitor, a PS-2 sight, and a handle.
+  components:
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/zastava_m92.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/zastava_m92.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/zastava_m92.rsi
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_Stalker/Effects/Guns/103_shoot.ogg
+    minAngle: 45
+    maxAngle: 85
+    fireRate: 8
+    angleIncrease: 1
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Base739Mag10
+        insertSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagIn/rifle_magin.ogg
+        ejectSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagOut/rifle_magout.ogg
+        priority: 4
+        whitelist:
+          tags:
+          - Magazine739
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - STCartridge739
+      gun_module_muzzle:
+        name: Muzzle
+        priority: 3
+        whitelist:
+          tags:
+          - STWeaponModuleRifleSilencerRu
+      gun_module_scope:
+        name: Scope
+        priority: 2
+        whitelist:
+          tags:
+          - STWeaponModuleRifleScopeRu
+
+# AKS 74u
+- type: entity
+  abstract: true
+  parent: STBaseWeaponRifleAKS74
+  id: STBaseWeaponRifleAKS74U
+  components:
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/aks-74u.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/aks-74u.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/aks74u.rsi
+  - type: GunWieldBonus
+    minAngle: -45
+    maxAngle: -45
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_Stalker/Effects/Guns/n_ak74u_shot.ogg
+    minAngle: 50
+    maxAngle: 105
+    fireRate: 8
+    angleIncrease: 1.4
+    angleDecay: 4.5
+    projectileSpeed: 60
+  - type: STWeaponDamageFalloff
+    falloffMultiplier: 0.8
+  - type: STWeaponAccuracy
+    accuracyMultiplier: 1.42
+- type: entity
+  parent: STBaseWeaponRifleAKS74U
+  id: STWeaponRifleAKS74U
+  name: AKS-74U
+
+- type: entity
+  parent: STBaseWeaponRifleAKS74U
+  id: STWeaponRifleAKS74UWhite
+  name: AKS-74U (Winter)
+  components:
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aksuWhite.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aksuWhite.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aksuWhite.rsi
+
+- type: entity
+  parent: STBaseWeaponRifleAKS74U
+  id: STWeaponRifleAKS74UBlack
+  name: AKS-74U (Night)
+  components:
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aks74u-black.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aks74u-black.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aks74u-black.rsi
+
+- type: entity
+  parent: STBaseWeaponRifleAKS74U
+  id: STWeaponRifleAKS74USERAPH
+  name: Мученик
+  description: Неподлежащие ремонту АК и АКСу обретают новую жизнь, проходя через руки техников Братства Серафимов, превращаясь в оружие Мучеников Братства. Ненадежное, не точное и не эффективное, но все же его используют Серафимы-Смертники дабы вступить в последнюю схватку во имя своего Бога.
+  components:
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aks74u-seraph.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aks74u-seraph.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aks74u-seraph.rsi
+
+- type: entity
+  parent: STWeaponRifleStalkerAK12
+  id: STWeaponRifleAM17
+  name: AM-17
+  suffix: ST, Кастомка
+  description: Russian compact assault rifle developed by the Kalashnikov Concern. This rifle was created to replace the AKS-74U assault rifles in special forces of the Russian Armed Forces and the Ministry of Internal Affairs.
+  components:
+  - type: GunWieldBonus
+    minAngle: -45
+    maxAngle: -50
+  - type: Gun
+    minAngle: 45
+    maxAngle: 80
+    fireRate: 7
+    angleIncrease: 1.6
+    angleDecay: 6.5
+    projectileSpeed: 60
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/am17.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/am17.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/am17.rsi
+    scale: 1, 1
+  - type: STWeaponDamageFalloff
+    falloffMultiplier: 0.6
+  - type: STWeaponAccuracy
+    accuracyMultiplier: 1.47
+
+- type: entity
+  parent: STWeaponRifleAM17
+  id: STWeaponRifleVelociraptor
+  name: Velociraptor .300
+  suffix: ST
+  description: Специальная модификация на базе автомата АК под патрон .300 Blackout производства компании Aklys Defense. В ней стандартный ствол заменен на модифицированный ствол с интегральным глушителем, что позволило добиться существенного снижения звуковой сигнатуры.
+  components:
+  - type: GunWieldBonus
+    minAngle: -45
+    maxAngle: -50
+  - type: Gun
+    minAngle: 45
+    maxAngle: 80
+    fireRate: 7
+    angleIncrease: 1.6
+    angleDecay: 6.5
+    projectileSpeed: 60
+  - type: Clothing
+    sprite: _Session/Objects/Weapons/Guns/Rifles/velociraptor.rsi
+  - type: Item
+    sprite: _Session/Objects/Weapons/Guns/Rifles/velociraptor.rsi
+  - type: Sprite
+    sprite: _Session/Objects/Weapons/Guns/Rifles/velociraptor.rsi
+    scale: 1, 1
+  - type: STWeaponDamageFalloff
+    falloffMultiplier: 0.6
+  - type: STWeaponAccuracy
+    accuracyMultiplier: 1.47
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Base300Mag30
+        insertSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagIn/rifle_magin.ogg
+        ejectSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagOut/rifle_magout.ogg
+        priority: 4
+        whitelist:
+          tags:
+          - Magazine300
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - STCartridge300
+      gun_module_muzzle:
+        name: Muzzle
+        priority: 3
+        whitelist:
+          tags:
+          - STWeaponModuleRifleSilencerRu
+      gun_module_scope:
+        name: Scope
+        priority: 2
+        whitelist:
+          tags:
+          - STWeaponModuleRifleScopeRu
+
+- type: entity
+  name: АК-105 Болотная тварь
+  suffix: ST
+  parent: STBaseWeaponRifle
+  id: STWeaponRifleStalkerAK105SwampThing
+  description: АК-105 — автомат Калашникова «сотой серии» малогабаритный. Разработан под патрон 5,45х39 мм для российской армии и правоохранительных органов. Этот автомат модифицирован под нужды Чистого Неба и используется оперативниками группировки в самых разных уголках Зоны.
+  components:
+  - type: GunWieldBonus
+    minAngle: -40
+    maxAngle: -45
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/ak105.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/ak105.rsi
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_Stalker/Effects/Guns/103_shoot.ogg
+    minAngle: 45
+    maxAngle: 95
+    fireRate: 5.5
+    angleIncrease: 1
+    angleDecay: 3.5
+    projectileSpeed: 60
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Base545Mag10
+        insertSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagIn/rifle_magin.ogg
+        ejectSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagOut/rifle_magout.ogg
+        priority: 4
+        whitelist:
+          tags:
+            - Magazine545
+      gun_module_muzzle:
+        name: Muzzle
+        priority: 3
+        whitelist:
+          tags:
+            - STWeaponModuleRifleSilencerRu
+      gun_module_scope:
+        name: Scope
+        priority: 2
+        whitelist:
+          tags:
+            - STWeaponModuleRifleScopeRu
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+            - STCartridge545
+  - type: STWeaponDamageFalloff
+    falloffMultiplier: 0.8
+  - type: STWeaponAccuracy
+    accuracyMultiplier: 1.44

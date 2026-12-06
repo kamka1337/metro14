@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "sprites by SciencePowerCM",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "red_9"
+    },
+    {
+      "name": "green_9"
+    },
+    {
+      "name": "blue_9"
+    },
+    {
+      "name": "red_20"
+    },
+    {
+      "name": "green_20"
+    },
+    {
+      "name": "blue_20"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+- type: entity
+  id: STBiomeSpawnerGrasslands
+  parent: MarkerBase
+  name: биом трава (STGrasslands)
+  description: Заполняет тайл содержимым биома STGrasslands при инициализации карты.
+  suffix: ST, Mapping
+  components:
+    - type: STBiomeSpawner
+      biome: STGrasslands
+    - type: Transform
+      anchored: true

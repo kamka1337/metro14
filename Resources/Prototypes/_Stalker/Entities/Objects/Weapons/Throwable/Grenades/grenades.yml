@@ -1,0 +1,325 @@
+﻿- type: entity
+  name: граната Ф1
+  description: Она же "Лимонка", не ультимативное, но крайне мощное оружие, имеющее основным поражающим фактором осколки.
+  parent: GrenadeBase
+  id: FragGrenade
+  suffix: Stalker, Граната
+  components:
+    - type: Explosive
+      explosionType: Default
+      maxIntensity: 10
+      intensitySlope: 3
+      totalIntensity: 80 # about a ~4 tile radius
+      canCreateVacuum: false
+    - type: TriggerOnUse
+    - type: TimerTrigger
+    - type: ScatteringGrenade
+      fillPrototype: PelletClusterLethal
+      capacity: 80
+    - type: ContainerContainer
+      containers:
+        cluster-payload: !type:Container
+    - type: TwoStageTrigger
+      keysIn:
+      - timer
+      triggerDelay: 0
+      components:
+        - type: ExplodeOnTrigger
+          keysIn:
+          - stageTwo
+
+- type: entity
+  id: BulletShrapnelRGD5
+  name: осколок гранаты РГД-5
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    state: smallfrag
+  - type: Projectile
+    deleteOnCollide: true
+    ignoreResistances: true
+    damage:
+      types:
+        Piercing: 24
+        Slash: 9.33
+  - type: Reflective
+    reflective: None
+  - type: TimedDespawn
+    lifetime: 0.22
+
+- type: entity
+  name: граната РГД-5
+  description: Советская наступательная ручная граната. Поражает живую силу плотным снопом лёгких осколков в радиусе 2 метров (2 тайла), не создавая тяжёлой фугасной волны.
+  parent: GrenadeBase
+  id: RGD5Grenade
+  suffix: Stalker, Граната
+  components:
+    - type: ProjectileGrenade
+      fillPrototype: BulletShrapnelRGD5
+      capacity: 18
+      randomAngle: false
+      minVelocity: 9.0
+      maxVelocity: 11.0
+    - type: ContainerContainer
+      containers:
+        cluster-payload: !type:Container
+    - type: TriggerOnUse
+    - type: TimerTrigger
+      delay: 3.5
+    - type: SpawnOnTrigger
+      keysIn:
+      - timer
+      proto: ChechnyaRGD5VisualEffect
+      useMapCoords: true
+    - type: EmitSoundOnTrigger
+      keysIn:
+      - timer
+      sound:
+        collection: ExplosionSmall
+        params:
+          volume: 7
+      positional: true
+    - type: DeleteOnTrigger
+      keysIn:
+      - timer
+    - type: Sprite
+      sprite: _Stalker/Objects/Weapons/Grenades/rgdgrenade.rsi
+      layers:
+      - state: icon
+        map: ["enum.TriggerVisualLayers.Base"]
+    - type: GenericVisualizer
+      visuals:
+        enum.Trigger.TriggerVisuals.VisualState:
+          enum.ConstructionVisuals.Layer:
+            Primed: { state: primed }
+            Unprimed: { state: icon }
+    - type: Destructible
+      thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 60
+        behaviors:
+        - !type:TriggerBehavior
+        - !type:DoActsBehavior
+          acts: ["Destruction"]
+
+- type: entity
+  parent: GrenadeBase
+  id: KhattabkaGrenade
+  name: граната хаттабка
+  description: Не ультимативное, но крайне мощное оружие.
+  suffix: Stalker, Граната
+  components:
+    - type: Explosive
+      explosionType: Default
+      maxIntensity: 10
+      intensitySlope: 3.99
+      totalIntensity: 10
+      canCreateVacuum: false
+    - type: TriggerOnUse
+    - type: TimerTrigger
+      delay: 2
+    - type: TwoStageTrigger
+      keysIn:
+      - timer
+      triggerDelay: 0
+      components:
+        - type: ExplodeOnTrigger
+          keysIn:
+          - stageTwo
+    - type: Sprite
+      sprite: _Stalker/Objects/Weapons/Grenades/khatabka.rsi
+      layers:
+        - state: icon
+          map: ["enum.TriggerVisualLayers.Base"]
+
+- type: entity
+  parent: SmokeGrenade
+  id: TearGasGrenadeStalker
+  name: граната К-51
+  description: Советская граната со слезоточивым газом. Предназначалась не для разгона демонстраций, а для поля боя. Вдыхать дым крайне нежелательно.
+  suffix: Stalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Grenades/tear_gas_stalker.rsi
+  - type: SmokeOnTrigger
+    duration: 30
+    spreadAmount: 20
+    solution:
+      reagents:
+      - ReagentId: TearGas
+        Quantity: 100
+  - type: EmitSoundOnTrigger
+    keysIn:
+    - timer
+    sound: /Audio/Effects/smoke.ogg
+  - type: DeleteOnTrigger
+    keysIn:
+    - timer
+  - type: TimerTriggerVisuals
+    primingSound:
+      path: /Audio/Effects/Smoke-grenade.ogg
+
+- type: entity
+  parent: GrenadeBase
+  id: MK3A2Grenade
+  name: граната MK3A2
+  description: Ручная фугасная граната США. Предназначена для повреждения небронированной или легкобронированной техники, небольших сооружений и выведения из строя солдат противника.
+  suffix: Stalker, Граната
+  components:
+    - type: Explosive
+      explosionType: Default
+      maxIntensity: 100
+      intensitySlope: 5
+      totalIntensity: 240
+      canCreateVacuum: false
+    - type: TriggerOnUse
+    - type: TimerTrigger
+      delay: 1.5
+    - type: TwoStageTrigger
+      keysIn:
+      - timer
+      triggerDelay: 0
+      components:
+        - type: ExplodeOnTrigger
+          keysIn:
+          - stageTwo
+    - type: Sprite
+      sprite: _Stalker/Objects/Weapons/Grenades/fugasgrenade.rsi
+      layers:
+      - state: icon
+        map: ["enum.TriggerVisualLayers.Base"]
+    - type: GenericVisualizer
+      visuals:
+        enum.Trigger.TriggerVisuals.VisualState:
+          enum.ConstructionVisuals.Layer:
+            Primed: { state: primed }
+            Unprimed: { state: icon }
+
+- type: entity
+  name: граната M84
+  description: Американская светозвуковая граната. Специальное средство несмертельного действия, оказывающие на человека светозвуковое и осколочное воздействие.
+  parent: GrenadeBase
+  id: GrenadeFlashBangStalker
+  suffix: Stalker, Граната
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Grenades/flashbang.rsi
+  - type: FlashOnTrigger
+    range: 7
+    duration: 25
+  - type: EmitSoundOnTrigger
+    keysIn:
+    - timer
+    sound:
+      path: "/Audio/Effects/flash_bang.ogg"
+  - type: DeleteOnTrigger
+    keysIn:
+    - timer
+  - type: SpawnOnTrigger
+    proto: GrenadeFlashEffect
+  - type: Appearance
+
+- type: entity
+  parent: GrenadeBase
+  id: DG05SmokeGrenade
+  name: граната ДГ-05
+  description: Ручная дымовая граната ДГ-05. Предназначена для установки дымового прикрытия.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Grenades/dggrenade.rsi
+  - type: SmokeOnTrigger
+    keysIn:
+    - timer
+    duration: 20
+    spreadAmount: 15
+  - type: EmitSoundOnTrigger
+    keysIn:
+    - timer
+    sound: /Audio/Items/smoke_grenade_smoke.ogg
+  - type: DeleteOnTrigger
+    keysIn:
+    - timer
+  - type: TimerTriggerVisuals
+    primingSound:
+      path: /Audio/Items/smoke_grenade_prime.ogg
+
+- type: entity
+  parent: GrenadeBase
+  id: StielhandgranateM24Bundle
+  name: Stielhandgranate M24 Bundle
+  description: Модифицированный вариант немецкой ручной гранаты Stielhandgranate M24, использовавшейся во время Второй мировой войны. Основное отличие пучка гранат от стандартной версии состоит в том, что к основной гранате Stielhandgranate M24 привязывается несколько дополнительных гранатных головок без ручек, что увеличивает разрушительную силу устройства.
+  suffix: Stalker, Граната
+  components:
+    - type: Item
+      size: Large
+    - type: Explosive
+      explosionType: Default
+      maxIntensity: 50
+      intensitySlope: 4
+      totalIntensity: 150
+      canCreateVacuum: false
+    - type: TriggerOnUse
+    - type: TimerTrigger
+      delay: 1.5
+    - type: TwoStageTrigger
+      keysIn:
+      - timer
+      triggerDelay: 0
+      components:
+        - type: ExplodeOnTrigger
+          keysIn:
+          - stageTwo
+    - type: Sprite
+      sprite: _Stalker/Objects/Weapons/Grenades/stielhandgranate_m24_bundle.rsi
+      layers:
+      - state: icon
+        map: ["enum.TriggerVisualLayers.Base"]
+    - type: GenericVisualizer
+      visuals:
+        enum.Trigger.TriggerVisuals.VisualState:
+          enum.ConstructionVisuals.Layer:
+            Primed: { state: primed }
+            Unprimed: { state: icon }
+
+- type: entity
+  parent: GrenadeBase
+  id: StielhandgranateM24
+  name: Stielhandgranate M24
+  description: Немецкая осколочная граната, широко использовавшаяся во время Второй мировой войны. Она известна также под неофициальным названием "картофелемялка" из-за характерной формы с длинной рукояткой и цилиндрическим корпусом.
+  suffix: Stalker, Граната
+  components:
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,2,1
+    - type: Explosive
+      explosionType: Default
+      maxIntensity: 25
+      intensitySlope: 2
+      totalIntensity: 50
+      canCreateVacuum: false
+    - type: TriggerOnUse
+    - type: TimerTrigger
+      delay: 1.5
+    - type: TwoStageTrigger
+      keysIn:
+      - timer
+      triggerDelay: 0
+      components:
+        - type: ExplodeOnTrigger
+          keysIn:
+          - stageTwo
+    - type: Sprite
+      sprite: _Stalker/Objects/Weapons/Grenades/stielhandgranate.rsi
+      layers:
+      - state: icon
+        map: ["enum.TriggerVisualLayers.Base"]
+    - type: GenericVisualizer
+      visuals:
+        enum.Trigger.TriggerVisuals.VisualState:
+          enum.ConstructionVisuals.Layer:
+            Primed: { state: primed }
+            Unprimed: { state: icon }

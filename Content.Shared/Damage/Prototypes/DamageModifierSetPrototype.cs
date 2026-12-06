@@ -15,5 +15,8 @@ namespace Content.Shared.Damage.Prototypes
         [ViewVariables]
         [IdDataField]
         public string ID { get; private set; } = default!;
+
+        [DataField("class")]
+        public int Class;
     }
 }

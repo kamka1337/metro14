@@ -1,0 +1,44 @@
+
+- type: entity
+  parent: STBaseWeaponGameRevolver
+  id: STWeaponRevolverSWModel325
+  name: S&W Model 325
+  description: Шестизарядный популярный револьвер среди любителей оружия на калибре .45 ACP. Составляет около 4 дюймов длины ствола, обеспечивая удобство ношения и хорошую точность стрельбы.
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Weapons/Guns/Revolvers/s&w_model_325.rsi
+      scale: 0.9, 0.9
+      layers:
+      - state: icon
+        map: ["enum.GunVisualLayers.Base"]
+    - type: Gun
+      minAngle: 0
+      maxAngle: 40
+      fireRate: 4
+      angleIncrease: 12
+      angleDecay: 25
+      projectileSpeed: 60
+      selectedMode: SemiAuto
+      soundGunshot:
+        path: /Audio/_Stalker/Effects/Guns/revolver4.ogg
+    - type: RevolverAmmoProvider
+      whitelist:
+        tags:
+          - Cartridge45ACP
+          - STSpeedLoader45ACP
+      proto: null
+      capacity: 6
+      chambers: [ null, null, null, null, null, null ]
+      ammoSlots: [ null, null, null, null, null, null ]
+      soundEject:
+        path: /Audio/Weapons/Guns/MagOut/revolver_magout.ogg
+      soundInsert:
+        path: /Audio/Weapons/Guns/MagIn/revolver_magin.ogg
+    - type: StaticPrice
+      price: 30
+    - type: UseDelay
+      delay: 1
+    - type: STWeaponDamageFalloff
+      falloffMultiplier: 0.8
+    - type: STWeaponAccuracy
+      accuracyMultiplier: 1.44

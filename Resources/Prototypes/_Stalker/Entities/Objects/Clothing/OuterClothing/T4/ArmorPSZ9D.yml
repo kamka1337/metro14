@@ -1,0 +1,34 @@
+﻿- type: entity
+  parent: STClothingOuterArmorVeryHeavy
+  id: ClothingOuterArmorPSZ9D
+  name: ПСЗ-9Д Долга
+  description: Костюм Специального Назначения.
+  suffix: ST, T4, PvE
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Clothing/outerClothing/psz9d.rsi
+  - type: Clothing
+    sprite: _Stalker/Objects/Clothing/outerClothing/psz9d.rsi
+  - type: Armor
+    armorClass: 4
+    modifiers:
+      flatReductions:
+        Blunt: 3
+        Slash: 8
+        Piercing: 8
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.5
+        Heat: 0.85
+        Piercing: 0.7
+        Compression: 0.85
+- type: entity
+  parent: ClothingOuterArmorPSZ9D
+  id: STClothingOuterArmorHeavySera
+  name: бронированный комбинезон OP-14 'Серафимов'
+  description: Создан на основе обыкновенного комбинезона, бронированный потому что повышена защита броневыми пластинами от большинства физических повреждений. Так-же увеличивает вес, но предоставленая отличная защита от снарядов для таких комбенизонов как этот.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Clothing/outerClothing/serafim-T4PVE.rsi
+  - type: Clothing
+    sprite: _Stalker/Objects/Clothing/outerClothing/serafim-T4PVE.rsi

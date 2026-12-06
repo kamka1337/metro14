@@ -85,6 +85,26 @@ public abstract partial class SharedGunSystem
         Dirty(uid, component);
     }
 
+    public void SetAvailableModes(EntityUid uid, SelectiveFire modes, GunComponent? gun = null)
+    {
+        if (!Resolve(uid, ref gun))
+            return;
+
+        gun.AvailableModes = modes;
+        if ((gun.AvailableModes & gun.SelectedMode) == 0 && gun.AvailableModes != SelectiveFire.Invalid)
+        {
+            foreach (SelectiveFire mode in Enum.GetValues(typeof(SelectiveFire)))
+            {
+                if (mode != SelectiveFire.Invalid && (gun.AvailableModes & mode) != 0)
+                {
+                    gun.SelectedMode = mode;
+                    break;
+                }
+            }
+        }
+        Dirty(uid, gun);
+    }
+
     /// <summary>
     /// Cycles the gun's <see cref="SelectiveFire"/> to the next available one.
     /// </summary>

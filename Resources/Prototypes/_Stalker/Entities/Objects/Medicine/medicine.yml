@@ -1,0 +1,77 @@
+- type: entity
+  parent: BaseItem
+  id: STMedkitAI1
+  name: аптечка АИ-1
+  description: Обычная гражданская аптечка первой помощи.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Medicine/medkit/ai1.rsi
+      state: medkit-1
+    - type: Storage
+      grid:
+        - 0,0,2,1
+
+- type: entity
+  parent: BaseItem
+  id: STMedkitAI2
+  name: аптечка АИ-2
+  description: Классическая оранжевая индивидуальная аптечка ГО.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Medicine/medkit/ai2.rsi
+      state: medkit-2
+    - type: Storage
+      grid:
+        - 0,0,2,1
+
+- type: entity
+  parent: BaseItem
+  id: STMedkitAI3
+  name: армейская аптечка
+  description: Военный медицинский набор для перевязки и обезболивания.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Medicine/medkit/ai3.rsi
+      state: medkit-3
+    - type: Storage
+      grid:
+        - 0,0,3,1
+
+- type: entity
+  parent: BaseItem
+  id: STMedkitAI4
+  name: научная аптечка
+  description: Специализированный комплект с антирадом и стимуляторами.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Medicine/medkit/ai4.rsi
+      state: medkit-4
+    - type: Storage
+      grid:
+        - 0,0,3,2
+
+- type: entity
+  parent: BaseItem
+  id: STAntiradPillbox
+  name: пенал с антирадом
+  description: Таблетки для снижения лучевой нагрузки после вылазки на поверхность.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Medicine/pillboxes/antirad.rsi
+      state: icon
+
+- type: entity
+  parent: BaseItem
+  id: STProbudPillbox
+  name: пенал со стимулятором
+  description: Армейский тонизирующий препарат в пластиковом пенале.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Medicine/pillboxes/probud.rsi
+      state: icon

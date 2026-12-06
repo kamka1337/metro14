@@ -1,0 +1,76 @@
+- type: explosion
+  id: ChechnyaVOG
+  damagePerIntensity:
+    types:
+      Heat: 5
+      Blunt: 5
+      Piercing: 5
+  tileBreakChance: [0, 0.5, 1]
+  tileBreakIntensity: [0, 10, 30]
+  tileBreakRerollReduction: 20
+  lightColor: Orange
+  texturePath: /Textures/_Chechnya/Effects/empty_fire.rsi
+  fireStates: 1
+
+- type: entity
+  id: ChechnyaScorchVOG
+  name: след от взрыва
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: _Chechnya/Effects/scorch_vog.rsi
+    layers:
+    - state: scorch1
+      map: ["scorch"]
+  - type: RandomSprite
+    available:
+      - scorch:
+          scorch1: ""
+          scorch2: ""
+          scorch3: ""
+  - type: TimedDespawn
+    lifetime: 75
+
+- type: entity
+  id: ChechnyaRGD5VisualEffect
+  name: взрыв РГД-5
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - shader: unshaded
+      sprite: _Chechnya/Effects/rgd5_blast.rsi
+      state: blast
+  - type: TimedDespawn
+    lifetime: 0.35
+
+- type: entity
+  id: ChechnyaVOGVisualEffect
+  name: взрыв ВОГ-25
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - shader: unshaded
+      sprite: _Chechnya/Effects/vog_blast.rsi
+      state: blast
+  - type: TriggerOnSpawn
+    keyOut: trigger
+  - type: SpawnOnTrigger
+    keysIn:
+    - trigger
+    proto: ChechnyaScorchVOG
+    useMapCoords: true
+  - type: TimedDespawn
+    lifetime: 0.51

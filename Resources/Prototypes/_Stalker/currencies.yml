@@ -1,0 +1,14 @@
+- type: currency
+  id: Roubles
+  displayName: Рубли
+  canWithdraw: false
+
+- type: currency
+  id: Dollar
+  displayName: Доллары
+  canWithdraw: false
+
+- type: currency
+  id: Fangs
+  displayName: Клыки
+  canWithdraw: false

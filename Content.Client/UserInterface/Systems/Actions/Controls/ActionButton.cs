@@ -167,7 +167,8 @@ public sealed class ActionButton : Control, IEntityControl
     {
         base.OnThemeUpdated();
         Label.FontColorOverride = Theme.ResolveColorOrSpecified("whiteText");
-        _slotBackground = Theme.ResolveTexture("SlotBackground");
+        _slotBackground = Theme.ResolveTextureOrNull("ActionsSlotBackground")?.Texture
+            ?? Theme.ResolveTexture("SlotBackground");
         UpdateBackground();
     }
 

@@ -1,0 +1,43 @@
+- type: entity
+  parent: BaseItem
+  id: STFoodCondensedMilk
+  name: банка сгущёнки
+  description: Драгоценная довоенная банка сгущённого молока.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Counsumable/Food/Tins/condensed_milk.rsi
+      state: icon
+
+- type: entity
+  parent: BaseItem
+  id: STFoodSausage
+  name: колбаса «Практическая»
+  description: Слегка заветренная палка колбасы — обычная еда в тоннелях.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Counsumable/Food/sausages.rsi
+      state: s1
+
+- type: entity
+  parent: BaseItem
+  id: STFoodSandwich
+  name: бутерброд с тушёнкой
+  description: Ломоть серого хлеба с куском мяса.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Counsumable/Food/meat_buterbread.rsi
+      state: icon
+
+- type: entity
+  parent: BaseItem
+  id: STDrinkLemonade
+  name: бутылка лимонада
+  description: Старая стеклянная бутылка со сладкой газировкой.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Counsumable/Drinks/lemonade.rsi
+      state: icon

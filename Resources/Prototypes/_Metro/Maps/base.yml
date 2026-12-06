@@ -1,0 +1,11 @@
+- type: entity
+  id: StandardMetroStation
+  parent:
+    - BaseStation
+    - BaseStationNews
+    - BaseStationCargo
+    - BaseStationJobsSpawning
+    - BaseStationRecords
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Transform

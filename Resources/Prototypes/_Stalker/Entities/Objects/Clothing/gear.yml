@@ -1,0 +1,151 @@
+# === РЮКЗАКИ ===
+
+- type: entity
+  parent: ClothingBackpack
+  id: STBackpackGreen
+  name: зелёный вещмешок
+  description: Надёжный походный рюкзак защитного цвета.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/backpacks/backpack-green.rsi
+
+- type: entity
+  parent: ClothingBackpack
+  id: STBackpackGray
+  name: серый рюкзак
+  description: Потёртый городской рюкзак, переживший эвакуацию в метро.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/backpacks/backpack-gray.rsi
+
+- type: entity
+  parent: ClothingBackpack
+  id: STBackpackDuffel
+  name: армейский баул
+  description: Вместительный брезентовый баул для рейдов на поверхность.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/backpacks/duffel.rsi
+
+- type: entity
+  parent: ClothingBackpack
+  id: STBackpackHoarder
+  name: рюкзак мародёра
+  description: Огромный самодельный рюкзак с пришитыми подсумками.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/backpacks/hoarder.rsi
+
+- type: entity
+  parent: ClothingBackpack
+  id: STBackpackAtaka
+  name: тактический рюкзак «Атака»
+  description: Профессиональный рейдовый рюкзак.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/backpacks/ataka.rsi
+
+# === ПОЯСА ===
+
+- type: entity
+  parent: ClothingBeltBase
+  id: STBeltGreen
+  name: брезентовый ремень
+  description: Обычный поясной ремень с подсумками.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/belt/belt_green.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/belt/belt_green.rsi
+
+- type: entity
+  parent: ClothingBeltBase
+  id: STBeltBerill
+  name: тактическая разгрузка
+  description: Усиленный поясной разгрузочный ремень для магазинов и гранат.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/belt/belt_berill.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/belt/belt_berill.rsi
+
+- type: entity
+  parent: ClothingBeltBase
+  id: STBeltMerc
+  name: пояс наёмника
+  description: Поясная система с кобурой и подсумками.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/belt/belt_merc.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/belt/belt_merc.rsi
+
+# === БОТИНКИ И ПЕРЧАТКИ ===
+
+- type: entity
+  parent: ClothingShoesBase
+  id: STShoesArmy
+  name: армейские берцы
+  description: Тяжёлые кожаные берцы с толстой подошвой.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/shoes/boots_army.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/shoes/boots_army.rsi
+
+- type: entity
+  parent: ClothingShoesBase
+  id: STShoesLeather
+  name: кожаные ботинки
+  description: Потёртые, но крепкие рабочие ботинки.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/shoes/boots_leather.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/shoes/boots_leather.rsi
+
+- type: entity
+  parent: ClothingShoesBase
+  id: STShoesHunter
+  name: охотничьи сапоги
+  description: Высокие сапоги, не пропускающие сырость затопленных тоннелей.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/shoes/hunter_boots.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/shoes/hunter_boots.rsi
+
+- type: entity
+  parent: ClothingHandsBase
+  id: STGlovesTactical
+  name: тактические перчатки
+  description: Беспалые перчатки с защитой костяшек.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/gloves/foma.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/gloves/foma.rsi
+
+- type: entity
+  parent: ClothingHandsBase
+  id: STGlovesLeather
+  name: кожаные перчатки
+  description: Плотные перчатки для работы с металлом и оружием.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/gloves/gloves_krava.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/gloves/gloves_krava.rsi

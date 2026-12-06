@@ -1,0 +1,65 @@
+- type: entity
+  parent: GeigerCounter
+  id: STGeigerUniversal
+  name: дозиметр ДП-5
+  description: Старый армейский счётчик Гейгера, треск которого предупреждает о смертельной радиации.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Tools/geiger_universal.rsi
+      state: geiger_base
+
+- type: entity
+  parent: GeigerCounter
+  id: STGeigerModified
+  name: модифицированный дозиметр
+  description: Переделанный техниками метро компактный дозиметр.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Tools/geiger_modified.rsi
+      state: geiger_base
+
+- type: entity
+  parent: BaseItem
+  id: STBoltCutter
+  name: болторез
+  description: Тяжёлые кусачки для перекусывания цепей, замков и колючей проволоки.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Tools/bolt_cutter.rsi
+      state: icon
+
+- type: entity
+  parent: BaseItem
+  id: STHatchet
+  name: походный топор
+  description: Крепкий топор для рубки досок и защиты от мутантов.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Tools/hatchet.rsi
+      state: icon
+
+- type: entity
+  parent: BaseItem
+  id: STShovel
+  name: сапёрная лопата
+  description: Старая металлическая лопата с потёртым черенком.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Tools/gold_shovel.rsi
+      state: icon
+
+- type: entity
+  parent: BaseItem
+  id: STMp3Player
+  name: кассетный плеер
+  description: Редкий довоенный плеер, работающий от старых батареек.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Devices/mp3player.rsi
+      state: base

@@ -1,0 +1,10 @@
+- type: entity
+  abstract: true
+  id: STBaseEntity
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: STBaseItem
+  categories: [ HideSpawnMenu ]

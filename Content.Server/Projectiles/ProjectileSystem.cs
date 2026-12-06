@@ -2,15 +2,18 @@ using Content.Server.Administration.Logs;
 using Content.Server.Destructible;
 using Content.Server.Effects;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared.Armor;
 using Content.Shared.Camera;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.FixedPoint;
+using Content.Shared.Inventory;
 using Content.Shared.Projectiles;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.Projectiles;
 
@@ -21,7 +24,28 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
     [Dependency] private DamageableSystem _damageableSystem = default!;
     [Dependency] private DestructibleSystem _destructibleSystem = default!;
     [Dependency] private GunSystem _guns = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedCameraRecoilSystem _sharedCameraRecoil = default!;
+
+    private static readonly string[] ArmorSlots =
+    {
+        "outerClothing",
+        "head",
+        "cloak",
+        "eyes",
+        "ears",
+        "mask",
+        "jumpsuit",
+        "neck",
+        "back",
+        "belt",
+        "gloves",
+        "shoes",
+        "id",
+        "legs",
+        "torso"
+    };
 
     public override void Initialize()
     {
@@ -37,6 +61,32 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             return;
 
         var target = args.OtherEntity;
+        var ignoreResistance = false;
+        List<EntityUid>? ignore = null;
+
+        if (component.ProjectileClass is { } projClass && HasComp<InventoryComponent>(target))
+        {
+            foreach (var slot in ArmorSlots)
+            {
+                if (_inventory.TryGetSlotEntity(target, slot, out var entity) &&
+                    TryComp<ArmorComponent>(entity, out var armorComp) &&
+                    armorComp.ArmorClass is { } armorClass &&
+                    projClass >= armorClass)
+                {
+                    ignore ??= new List<EntityUid>();
+                    ignore.Add(entity.Value);
+                }
+            }
+        }
+
+        if (component.ProjectileClass is { } pClass &&
+            TryComp<DamageableComponent>(target, out var dmgComp) &&
+            dmgComp.DamageModifierSetId != null &&
+            _prototype.TryIndex(dmgComp.DamageModifierSetId, out var damageModifierSetPrototype))
+        {
+            ignoreResistance = pClass >= damageModifierSetPrototype.Class;
+        }
+
         // it's here so this check is only done once before possible hit
         var attemptEv = new ProjectileReflectAttemptEvent(uid, component, false);
         RaiseLocalEvent(target, ref attemptEv);
@@ -59,7 +109,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             damageRequired = FixedPoint2.Max(damageRequired, FixedPoint2.Zero);
         }
 
-        if (_damageableSystem.TryChangeDamage((target, damageableComponent), ev.Damage, out var damage, component.IgnoreResistances, origin: component.Shooter))
+        if (_damageableSystem.TryChangeDamage((target, damageableComponent), ev.Damage, out var damage, component.IgnoreResistances || ignoreResistance, origin: component.Shooter, ignoreResistors: ignore))
         {
             if (!Deleted(target))
             {

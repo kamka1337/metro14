@@ -1,0 +1,327 @@
+- type: npcFaction
+  id: RF
+  hostile:
+  - CRI
+  - Mutated
+  - MutatedHunter
+  - Hostile
+  - Meat
+
+- type: npcFaction
+  id: CRI
+  hostile:
+  - RF
+  - Mutated
+  - MutatedHunter
+  - Hostile
+  - Meat
+
+- type: npcFaction
+  id: MutatedHunter
+  hostile:
+    - Passive
+    - Stalker
+    - Mutated
+    - NanoTrasen
+    - Military
+    - Bandit
+    - Hostile
+    - Duty
+    - Freedom
+    - BandsUnion
+    - Seraphims
+    - MilitaryStalker
+    - Meat
+- type: npcFaction
+  id: Mutated
+  hostile:
+    - Passive
+    - Stalker
+    - MutatedHunter
+    - NanoTrasen
+    - Military
+    - Bandit
+    - Hostile
+    - Sci
+    - Duty
+    - Freedom
+    - BandsUnion
+    - Seraphims
+    - MilitaryStalker
+    - Meat
+
+- type: npcFaction
+  id: Hostile
+  hostile:
+  - Passive
+  - Stalker
+  - MutatedHunter
+  - Mutated
+  - NanoTrasen
+  - Military
+  - Bandit
+  - Sci
+  - Duty
+  - Freedom
+  - BandsUnion
+  - Seraphims
+  - MilitaryStalker
+
+- type: npcFaction
+  id: Stalker
+  hostile:
+    - Mutated
+    - Military
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: Sci
+  hostile:
+  - Mutated
+  - MutatedHunter
+  - Hostile
+  - Meat
+
+- type: npcFaction
+  id: Military
+  hostile:
+  - Mutated
+  - MutatedHunter
+  - Stalker
+  - NanoTrasen
+  - Passive
+  - Bandit
+  - Hostile
+  - Freedom
+  - Duty
+  - BandsUnion
+  - Seraphims
+  - Meat
+
+- type: npcFaction
+  id: Bandit
+  hostile:
+  - Mutated
+  - MutatedHunter
+  - Military
+  - Hostile
+  - Duty
+  - MilitaryStalker
+  - Meat
+
+- type: npcFaction
+  id: Seraphims
+  hostile:
+  - Mutated
+  - MutatedHunter
+  - Military
+  - Hostile
+  - Duty
+  - MilitaryStalker
+  - Meat
+
+- type: npcFaction
+  id: Freedom
+  hostile:
+  - Mutated
+  - MutatedHunter
+  - Hostile
+  - Military
+  - Duty
+  - MilitaryStalker
+  - Meat
+
+- type: npcFaction
+  id: Duty
+  hostile:
+  - Mutated
+  - MutatedHunter
+  - Bandit
+  - Hostile
+  - Military
+  - Freedom
+  - BandsUnion
+  - Seraphims
+  - MilitaryStalker
+  - Meat
+
+- type: npcFaction
+  id: BandsUnion
+  hostile:
+  - Mutated
+  - MutatedHunter
+  - Military
+  - Hostile
+  - Duty
+  - Meat
+
+- type: npcFaction
+  id: Meat
+  hostile:
+  - Mutated
+  - Passive
+  - Stalker
+  - MutatedHunter
+  - NanoTrasen
+  - Military
+  - Bandit
+  - Hostile
+  - Sci
+  - Duty
+  - Freedom
+  - BandsUnion
+  - Seraphims
+  - MilitaryStalker
+
+- type: npcFaction
+  id: MilitaryStalker
+  hostile:
+  - Mutated
+  - MutatedHunter
+  - Stalker
+  - NanoTrasen
+  - Passive
+  - Bandit
+  - Hostile
+  - Freedom
+  - Duty
+  - BandsUnion
+  - Seraphims
+  - Meat
+
+- type: npcFaction
+  id: Evolvers
+  hostile:
+    - Hostile
+
+# Stalker-TODO: Correct these, they're fillers now
+- type: npcFaction
+  id: Police
+  hostile:
+    - Mutated
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: Dolg
+  hostile:
+    - Mutated
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: Mercenaries
+  hostile:
+    - Mutated
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: Sin
+  hostile:
+    - Mutated
+    - Passive
+    - Stalker
+    - MutatedHunter
+    - NanoTrasen
+    - Military
+    - Bandit
+    - Hostile
+    - Sci
+    - Duty
+    - Freedom
+    - BandsUnion
+    - Seraphims
+    - MilitaryStalker
+
+- type: npcFaction
+  id: Deserters
+  hostile:
+    - Mutated
+    - Military
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: Traders
+  hostile:
+    - Mutated
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: Scientists
+  hostile:
+    - Mutated
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: SSU
+  hostile:
+    - Mutated
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: Project
+  hostile:
+    - Mutated
+    - Military
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: Pilgrims
+  hostile:
+    - Mutated
+    - Military
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: Covenant
+  hostile:
+    - Mutated
+    - Military
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: Poisk
+  hostile:
+    - Mutated
+    - Military
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: ClearSky
+  hostile:
+    - Mutated
+    - Military
+    - MutatedHunter
+    - Hostile
+    - Meat
+
+- type: npcFaction
+  id: Monolith
+  hostile:
+    - Mutated
+    - Military
+    - MutatedHunter
+    - Hostile
+    - Meat

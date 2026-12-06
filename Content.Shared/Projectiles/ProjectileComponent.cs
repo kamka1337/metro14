@@ -58,6 +58,12 @@ public sealed partial class ProjectileComponent : Component
     public DamageSpecifier Damage = new();
 
     /// <summary>
+    ///     Penetration class of the projectile (compared against armorClass).
+    /// </summary>
+    [DataField("projectileClass")]
+    public int? ProjectileClass;
+
+    /// <summary>
     ///     If the projectile should be deleted on collision.
     /// </summary>
     [DataField]

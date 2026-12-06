@@ -9,7 +9,9 @@ namespace Content.Client.UserInterface.Controls
         public SlotButton(SlotData slotData)
         {
             ButtonTexturePath = slotData.TextureName;
-            FullButtonTexturePath = slotData.FullTextureName;
+            FullButtonTexturePath = string.IsNullOrEmpty(slotData.FullTextureName) || slotData.FullTextureName == "template_small"
+                ? "FlatSlotBackground"
+                : slotData.FullTextureName;
             Blocked = slotData.Blocked;
             Highlight = slotData.Highlighted;
             StorageTexturePath = "Slots/back";

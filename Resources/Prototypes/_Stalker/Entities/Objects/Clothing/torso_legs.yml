@@ -1,0 +1,139 @@
+- type: entity
+  abstract: true
+  parent: ClothingUniformBase
+  id: STClothingTorsoBase
+  components:
+    - type: Clothing
+      slots: [ TORSO ]
+
+- type: entity
+  abstract: true
+  parent: ClothingUniformBase
+  id: STClothingLegsBase
+  components:
+    - type: Clothing
+      slots: [ LEGS ]
+
+# === ВЕРХ (TORSO) ===
+
+- type: entity
+  parent: STClothingTorsoBase
+  id: STTorsoJacketAdidas
+  name: чёрная олимпийка
+  description: Старая спортивная олимпийка с полосками, популярная среди обитателей окраинных станций.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Torso/Jackets/adidas.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Torso/Jackets/adidas.rsi
+
+- type: entity
+  parent: STClothingTorsoBase
+  id: STTorsoJacketAdidasBlue
+  name: синяя олимпийка
+  description: Потрёпанная синяя олимпийка, пережившая не одну вылазку в тоннели.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Torso/Jackets/adidasblue.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Torso/Jackets/adidasblue.rsi
+
+- type: entity
+  parent: STClothingTorsoBase
+  id: STTorsoJacketAdidasRed
+  name: красная олимпийка
+  description: Выцветшая красная олимпийка.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Torso/Jackets/adidasred.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Torso/Jackets/adidasred.rsi
+
+- type: entity
+  parent: STClothingTorsoBase
+  id: STTorsoTechnician
+  name: куртка техника метро
+  description: Плотная рабочая куртка со светоотражающими вставками для обходчиков путей.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Torso/Anomalists/technician.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Torso/Anomalists/technician.rsi
+
+- type: entity
+  parent: STClothingTorsoBase
+  id: STTorsoTrader
+  name: жилет торговца
+  description: Удобная плотная куртка с множеством карманов для мелочёвки и пулек.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Torso/jaba.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Torso/jaba.rsi
+
+# === НИЗ (LEGS) ===
+
+- type: entity
+  parent: STClothingLegsBase
+  id: STLegsNeutral
+  name: штаны жителя метро
+  description: Простые потрёпанные штаны из грубой ткани.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Legs/legs_neytral.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Legs/legs_neytral.rsi
+
+- type: entity
+  parent: STClothingLegsBase
+  id: STLegsBlack
+  name: чёрные тактические штаны
+  description: Усиленные на коленях чёрные штаны.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Legs/Jeans/battle_pants_black.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Legs/Jeans/battle_pants_black.rsi
+
+- type: entity
+  parent: STClothingLegsBase
+  id: STLegsBereza
+  name: камуфляжные штаны «Берёзка»
+  description: Армейские штаны в старом советском камуфляже.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Legs/Jeans/bereza.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Legs/Jeans/bereza.rsi
+
+- type: entity
+  parent: STClothingLegsBase
+  id: STLegsTechnician
+  name: штаны техника метро
+  description: Прочные рабочие штаны, пропитанные машинным маслом.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Legs/Anomalist/technician.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Legs/Anomalist/technician.rsi
+
+- type: entity
+  parent: STClothingLegsBase
+  id: STLegsDao
+  name: походные штаны
+  description: Удобные штаны тёмного цвета для долгих переходов по шпалам.
+  suffix: ST
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/Legs/dao_pants.rsi
+    - type: Clothing
+      sprite: _Stalker/Objects/Clothing/Legs/dao_pants.rsi

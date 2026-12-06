@@ -45,6 +45,8 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         {"pocket1", "POCKET1"},
         {"pocket2", "POCKET2"},
         {"suitstorage", "SUITSTORAGE"},
+        {"legs", "LEGS"},
+        {"torso", "TORSO"},
     };
 
     [Dependency] private IResourceCache _cache = default!;

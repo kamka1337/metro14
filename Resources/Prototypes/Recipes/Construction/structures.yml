@@ -96,18 +96,6 @@
 
 - type: construction
   parent: Girder
-  id: ShuttleWall
-  targetNode: shuttleWall
-
-- type: construction
-  parent: Girder
-  id: DiagonalShuttleWall
-  name: construction-recipe-diagonal-shuttle-wall
-  targetNode: diagonalshuttleWall
-  canRotate: true
-
-- type: construction
-  parent: Girder
   id: MeatWall
   targetNode: meatWall
 
@@ -176,11 +164,6 @@
   parent: BaseWindow
   id: ReinforcedPlasmaWindow
   targetNode: reinforcedPlasmaWindow
-
-- type: construction
-  parent: BaseWindow
-  id: ShuttleWindow
-  targetNode: shuttleWindow
 
 - type: construction
   parent: BaseWindowDiagonal
@@ -488,17 +471,6 @@
   parent: Airlock
   id: AirlockGlass
   targetNode: glassAirlock
-
-- type: construction
-  parent: Airlock
-  id: AirlockShuttle
-  graph: AirlockShuttle
-
-- type: construction
-  parent: AirlockShuttle
-  id: AirlockGlassShuttle
-  name: construction-recipe-airlock-glass-shuttle
-  targetNode: airlockGlass
 # endregion Airlocks
 
 # region Windoors

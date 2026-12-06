@@ -1,0 +1,173 @@
+﻿- type: entity
+  parent: BaseMutantPart
+  id: MutantPartBlindDogTail
+  name: blind dog tail
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/blind_dog_tail.rsi
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,0,1
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartPseudodogTail
+  name: pseudodog tail
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/pseudodog_tail.rsi
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,0,1
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartPsiDogTail
+  name: psi dog tail
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/pseudodog_tail.rsi
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,0,1
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartPseudogiantHeart
+  name: pseudogiant heart
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/pseudogiant_heart.rsi
+      scale: 0.4, 0.4
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,2,2
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartOldBoarHoof
+  name: old boar hoof
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/Old_boar_hoof.rsi
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,1,0
+        - 0,1,0,1
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartSeasonedBoarHoof
+  name: seasoned boar hoof
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/Seasoned_boar_hoof.rsi
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,1,0
+        - 0,1,0,1
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartBoarHoof
+  name: boar hoof
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/boar_hoof.rsi
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,1,0
+        - 0,1,0,1
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartFleshEye
+  name: flesh eye
+  components:
+    - type: Tag # ST14-EN: Ritual chasm
+      tags:
+      - STFleshRelated
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/flesh_eye.rsi
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,0,1
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartSnorkFoot
+  name: snork foot
+  components:
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,1,1
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/snork_foot.rsi
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartBloodsuckerTentacles
+  name: bloodsucker tentacles
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/bloodsucker_tentacles.rsi
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,1,1
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartBloodsuckerHead
+  name: bloodsucker head
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/mask/bloodsucker.rsi
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,1,1
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartOraculeEye
+  name: oracule eye
+  components:
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,1,1
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/oracule_eye.rsi
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartZombieHand
+  name: zombie hand
+  components:
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,0,1
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/zombie_hand.rsi
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartLeshiyRoot
+  name: leshiy's root
+  components:
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,0,1
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/leshiy_root.rsi

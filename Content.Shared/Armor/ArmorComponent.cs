@@ -29,6 +29,12 @@ public sealed partial class ArmorComponent : Component
     /// </summary>
     [DataField]
     public bool ShowArmorOnExamine = true;
+
+    /// <summary>
+    /// Armor penetration resistance class (compared against projectileClass).
+    /// </summary>
+    [DataField("armorClass", required: false)]
+    public int? ArmorClass;
 }
 
 /// <summary>

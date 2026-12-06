@@ -1,0 +1,41 @@
+# БИНОКЛИ
+
+- type: entity
+  parent: BaseItem
+  id: Binocularus1
+  name: старый бинокль
+  description: Старый советский армейский бинокль.
+  suffix: Stalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Devices/optic/t1.rsi
+    state: icon
+    scale: 0.8, 0.8
+  - type: Item
+    size: Normal
+    sprite: _Stalker/Objects/Devices/optic/t1.rsi
+  - type: Scope
+    zoom: 1.65
+    delay: 1
+    offset: 14
+    useInHand: true
+
+- type: entity
+  parent: BaseItem
+  id: Binocularus2
+  name: бинокль Т2
+  description: Современный тактический бинокль с просветлённой оптикой повышенной кратности. Позволяет вести наблюдение на дистанции, превышающей возможности снайперских прицелов.
+  suffix: Stalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Devices/optic/t2.rsi
+    state: icon
+    scale: 0.8, 0.8
+  - type: Item
+    size: Normal
+    sprite: _Stalker/Objects/Devices/optic/t2.rsi
+  - type: Scope
+    zoom: 1.85
+    delay: 0.5
+    offset: 17
+    useInHand: true

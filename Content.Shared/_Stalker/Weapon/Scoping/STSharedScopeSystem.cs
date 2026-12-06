@@ -1,0 +1,356 @@
+using System.Numerics;
+using Content.Shared._Stalker.Weapon.Module.Effects;
+using Content.Shared.Actions;
+using Content.Shared.Camera;
+using Content.Shared.DoAfter;
+using Content.Shared.Hands;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction;
+using Content.Shared.Movement.Pulling.Systems;
+using Content.Shared.Movement.Systems;
+using Content.Shared.Popups;
+using Content.Shared.Toggleable;
+using Content.Shared.Weapons.Ranged.Systems;
+using Content.Shared.Wieldable;
+using Content.Shared.Wieldable.Components;
+using Robust.Shared.Containers;
+
+namespace Content.Shared._Stalker.Weapon.Scoping;
+
+/// <remarks>
+/// Portions of this file are derived from the RMC-14 project, specifically from
+/// https://github.com/RMC-14/RMC-14/tree/481a21c95148f5a7bff6ed1609324c836663ca30/Content.Shared/_RMC14/Scoping.
+/// These files have been modified for use in this project.
+/// The original code is licensed under the MIT License:
+/// </remarks>
+public abstract partial class STSharedScopeSystem : EntitySystem
+{
+    [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedContentEyeSystem _contentEye = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+
+    public override void Initialize()
+    {
+        InitializeUser();
+
+        SubscribeLocalEvent<ScopeComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<ScopeComponent, ComponentRemove>(OnShutdown);
+        SubscribeLocalEvent<ScopeComponent, EntityTerminatingEvent>(OnScopeEntityTerminating);
+        SubscribeLocalEvent<ScopeComponent, GotUnequippedHandEvent>(OnUnequip);
+        SubscribeLocalEvent<ScopeComponent, HandDeselectedEvent>(OnDeselectHand);
+        SubscribeLocalEvent<ScopeComponent, ItemUnwieldedEvent>(OnUnwielded);
+        SubscribeLocalEvent<ScopeComponent, GetItemActionsEvent>(OnGetActions);
+        SubscribeLocalEvent<ScopeComponent, ToggleActionEvent>(OnToggleAction);
+        SubscribeLocalEvent<ScopeComponent, ActivateInWorldEvent>(OnActivateInWorld);
+        SubscribeLocalEvent<ScopeComponent, GunShotEvent>(OnGunShot);
+        SubscribeLocalEvent<ScopeComponent, ScopeDoAfterEvent>(OnScopeDoAfter);
+
+        SubscribeLocalEvent<GunScopingComponent, GotUnequippedHandEvent>(OnGunUnequip);
+        SubscribeLocalEvent<GunScopingComponent, HandDeselectedEvent>(OnGunDeselectHand);
+        SubscribeLocalEvent<GunScopingComponent, ItemUnwieldedEvent>(OnGunUnwielded);
+        SubscribeLocalEvent<GunScopingComponent, GunShotEvent>(OnGunGunShot);
+    }
+
+    public void TrySet(Entity<ScopeComponent?> entity, STWeaponModuleScopeEffect? effect, EntityUid? scopeIconEntity = null)
+    {
+        if (effect is not { } scopeEffect)
+        {
+            RemCompDeferred<ScopeComponent>(entity);
+            return;
+        }
+
+        if (!TryComp(entity, out entity.Comp))
+            entity.Comp = EnsureComp<ScopeComponent>(entity);
+
+        entity.Comp.Zoom = scopeEffect.Zoom;
+        entity.Comp.AllowMovement = scopeEffect.AllowMovement;
+        entity.Comp.Offset = scopeEffect.Offset;
+        entity.Comp.Delay = scopeEffect.Delay;
+        entity.Comp.RequireWielding = scopeEffect.RequireWielding;
+        entity.Comp.UseInHand = scopeEffect.UseInHand;
+        entity.Comp.ScopeIconEntity = scopeIconEntity;
+
+        if (entity.Comp.ScopingToggleActionEntity is { } actionEnt)
+            _actionsSystem.SetEntityIcon(actionEnt, scopeIconEntity ?? entity.Owner);
+
+        Dirty(entity);
+    }
+
+    private void OnMapInit(Entity<ScopeComponent> ent, ref MapInitEvent args)
+    {
+        _actionContainer.EnsureAction(ent.Owner, ref ent.Comp.ScopingToggleActionEntity, ent.Comp.ScopingToggleAction);
+        if (ent.Comp.ScopingToggleActionEntity is { } actionEnt)
+            _actionsSystem.SetEntityIcon(actionEnt, ent.Comp.ScopeIconEntity ?? ent.Owner);
+        Dirty(ent.Owner, ent.Comp);
+    }
+
+    private void OnShutdown(Entity<ScopeComponent> ent, ref ComponentRemove args)
+    {
+        if (ent.Comp.User is not { } user)
+            return;
+
+        Unscope(ent);
+        _actionsSystem.RemoveProvidedActions(user, ent.Owner);
+    }
+
+    private void OnScopeEntityTerminating(Entity<ScopeComponent> ent, ref EntityTerminatingEvent args)
+    {
+        Unscope(ent);
+    }
+
+    private void OnUnequip(Entity<ScopeComponent> ent, ref GotUnequippedHandEvent args)
+    {
+        Unscope(ent);
+    }
+
+    private void OnDeselectHand(Entity<ScopeComponent> ent, ref HandDeselectedEvent args)
+    {
+        Unscope(ent);
+    }
+
+    private void OnUnwielded(Entity<ScopeComponent> ent, ref ItemUnwieldedEvent args)
+    {
+        if (ent.Comp.RequireWielding)
+            Unscope(ent);
+    }
+
+    private void OnGetActions(Entity<ScopeComponent> ent, ref GetItemActionsEvent args)
+    {
+        args.AddAction(ref ent.Comp.ScopingToggleActionEntity, ent.Comp.ScopingToggleAction);
+        if (ent.Comp.ScopingToggleActionEntity is { } actionEnt)
+            _actionsSystem.SetEntityIcon(actionEnt, ent.Comp.ScopeIconEntity ?? ent.Owner);
+    }
+
+    private void OnToggleAction(Entity<ScopeComponent> ent, ref ToggleActionEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        args.Handled = true;
+        ToggleScoping(ent, args.Performer);
+    }
+
+    private void OnActivateInWorld(Entity<ScopeComponent> ent, ref ActivateInWorldEvent args)
+    {
+        if (args.Handled || !ent.Comp.UseInHand)
+            return;
+
+        args.Handled = true;
+        ToggleScoping(ent, args.User);
+    }
+
+    private void OnGunShot(Entity<ScopeComponent> ent, ref GunShotEvent args)
+    {
+    }
+
+    private void OnScopeDoAfter(Entity<ScopeComponent> ent, ref ScopeDoAfterEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        args.Handled = true;
+
+        if (args.Cancelled)
+        {
+            DeleteRelay(ent, args.User);
+            return;
+        }
+
+        var user = args.User;
+        if (!CanScopePopup(ent, user))
+        {
+            DeleteRelay(ent, args.User);
+            return;
+        }
+
+        Scope(ent, user, args.Direction);
+    }
+
+    private void OnGunUnequip(Entity<GunScopingComponent> ent, ref GotUnequippedHandEvent args)
+    {
+        UnscopeGun(ent);
+    }
+
+    private void OnGunDeselectHand(Entity<GunScopingComponent> ent, ref HandDeselectedEvent args)
+    {
+        UnscopeGun(ent);
+    }
+
+    private void OnGunUnwielded(Entity<GunScopingComponent> ent, ref ItemUnwieldedEvent args)
+    {
+        UnscopeGun(ent);
+    }
+
+    private void OnGunGunShot(Entity<GunScopingComponent> ent, ref GunShotEvent args)
+    {
+    }
+
+    private bool CanScopePopup(Entity<ScopeComponent> scope, EntityUid user)
+    {
+        var ent = scope.Owner;
+        if (!_hands.TryGetActiveItem(user, out var heldItem) || heldItem != scope.Owner)
+        {
+            var msgError = Loc.GetString("st-action-popup-scoping-user-must-hold", ("scope", ent));
+            _popup.PopupEntity(msgError, user);
+            return false;
+        }
+
+        if (_pulling.IsPulled(user))
+        {
+            var msgError = Loc.GetString("st-action-popup-scoping-user-must-not-pulled", ("scope", ent));
+            _popup.PopupEntity(msgError, user);
+            return false;
+        }
+
+        if (_container.IsEntityInContainer(user))
+        {
+            var msgError = Loc.GetString("st-action-popup-scoping-user-must-not-contained", ("scope", ent));
+            _popup.PopupEntity(msgError, user);
+            return false;
+        }
+
+        if (scope.Comp.RequireWielding &&
+            TryComp(ent, out WieldableComponent? wieldable) &&
+            !wieldable.Wielded)
+        {
+            var msgError = Loc.GetString("st-action-popup-scoping-user-must-wield", ("scope", ent));
+            _popup.PopupEntity(msgError, user);
+            return false;
+        }
+
+        return true;
+    }
+
+    protected virtual Direction? StartScoping(Entity<ScopeComponent> scope, EntityUid user)
+    {
+        if (!CanScopePopup(scope, user))
+            return null;
+
+        // TODO RMC14 make this work properly with rotations
+        var xform = Transform(user);
+        var cardinalDir = xform.LocalRotation.GetCardinalDir();
+        var ev = new ScopeDoAfterEvent(cardinalDir);
+        var doAfter = new DoAfterArgs(EntityManager, user, scope.Comp.Delay, ev, scope, null, scope)
+        {
+            BreakOnMove = !scope.Comp.AllowMovement
+        };
+
+        if (_doAfter.TryStartDoAfter(doAfter))
+            return cardinalDir;
+
+        return null;
+    }
+
+    private void Scope(Entity<ScopeComponent> scope, EntityUid user, Direction direction)
+    {
+        if (TryComp(user, out ScopingComponent? scoping))
+            UserStopScoping((user, scoping));
+
+        scope.Comp.User = user;
+        scope.Comp.ScopingDirection = direction;
+
+        Dirty(scope);
+
+        scoping = EnsureComp<ScopingComponent>(user);
+        scoping.Scope = scope;
+        scoping.AllowMovement = scope.Comp.AllowMovement;
+        Dirty(user, scoping);
+
+        var targetOffset = GetScopeOffset(scope, user);
+        scoping.EyeOffset = targetOffset;
+
+        var msgUser = Loc.GetString("st-action-popup-scoping-user", ("scope", scope.Owner));
+        _popup.PopupEntity(msgUser, user);
+
+        _actionsSystem.SetToggled(scope.Comp.ScopingToggleActionEntity, true);
+        _contentEye.SetZoom(user, Vector2.One * scope.Comp.Zoom, true);
+        UpdateOffset(user);
+    }
+
+    protected virtual bool Unscope(Entity<ScopeComponent> scope)
+    {
+        if (scope.Comp.User is not { } user)
+            return false;
+
+        RemCompDeferred<ScopingComponent>(user);
+
+        scope.Comp.User = null;
+        scope.Comp.ScopingDirection = null;
+        Dirty(scope);
+
+        var msgUser = Loc.GetString("st-action-popup-scoping-stopping-user", ("scope", scope.Owner));
+        _popup.PopupClient(msgUser, user, user);
+
+        _actionsSystem.SetToggled(scope.Comp.ScopingToggleActionEntity, false);
+        _contentEye.ResetZoom(user);
+        return true;
+    }
+
+    private void UnscopeGun(Entity<GunScopingComponent> gun)
+    {
+        if (TryComp(gun.Comp.Scope, out ScopeComponent? scope))
+            Unscope((gun.Comp.Scope.Value, scope));
+    }
+
+    private void ToggleScoping(Entity<ScopeComponent> scope, EntityUid user)
+    {
+        if (HasComp<ScopingComponent>(user))
+        {
+            Unscope(scope);
+
+            if (TryComp(user, out ScopingComponent? scoping))
+                UserStopScoping((user, scoping));
+
+            return;
+        }
+
+        StartScoping(scope, user);
+    }
+
+    protected Vector2 GetScopeOffset(Entity<ScopeComponent> scope, EntityUid user)
+    {
+        var worldRot = _transform.GetWorldRotation(user);
+        var dirVec = worldRot.ToWorldVec();
+        if (dirVec.LengthSquared() < 0.001f)
+            dirVec = new Vector2(0f, -1f);
+        else
+            dirVec = dirVec.Normalized();
+
+        return dirVec * ((scope.Comp.Offset * scope.Comp.Zoom - 1f) / 2f);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var query = EntityQueryEnumerator<ScopingComponent>();
+        while (query.MoveNext(out var user, out var scoping))
+        {
+            if (scoping.Scope is not { } scopeUid || !TryComp<ScopeComponent>(scopeUid, out var scope))
+                continue;
+
+            var targetOffset = GetScopeOffset((scopeUid, scope), user);
+            var lerp = Math.Clamp(frameTime * 12f, 0f, 1f);
+            scoping.EyeOffset = Vector2.Lerp(scoping.EyeOffset, targetOffset, lerp);
+            UpdateOffset(user);
+        }
+    }
+
+    protected virtual void DeleteRelay(Entity<ScopeComponent> scope, EntityUid? user)
+    {
+    }
+
+    private void UpdateOffset(EntityUid user)
+    {
+        var ev = new GetEyeOffsetEvent();
+        RaiseLocalEvent(user, ref ev);
+        _eye.SetOffset(user, ev.Offset);
+    }
+}

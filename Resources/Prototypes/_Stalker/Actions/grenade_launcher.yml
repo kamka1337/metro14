@@ -1,0 +1,23 @@
+- type: entity
+  parent: BaseAction
+  id: STActionFireGP25
+  name: st-action-fire-gp25-name
+  description: st-action-fire-gp25-desc
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 0.5
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Ammunition/Explosives/vog25.rsi
+    layers:
+    - state: vog25
+      map: ["enum.ActionVisuals.Icon"]
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+    repeat: false
+    deselectOnMiss: false
+  - type: WorldTargetAction
+    rotateOnUse: true
+    event: !type:STFireGP25ActionEvent

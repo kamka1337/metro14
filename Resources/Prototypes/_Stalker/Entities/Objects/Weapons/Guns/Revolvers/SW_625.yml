@@ -1,0 +1,46 @@
+
+- type: entity
+  parent: STBaseWeaponGameRevolver
+  id: STWeaponRevolverSWModel625
+  name: S&W Model 625
+  description: Шестизарядный классический револьвер имеет превосходное качество изготовления и под калибром .45 ACP. Отличается от S&W Model 325 низкой отдачей и хорошей скорострельностью.
+  components:
+    - type: Sprite
+      sprite: _Stalker/Objects/Weapons/Guns/Revolvers/s&w_model_625.rsi
+      scale: 0.9, 0.9
+      layers:
+      - state: icon
+        map: ["enum.GunVisualLayers.Base"]
+    - type: Gun
+      minAngle: 0
+      maxAngle: 50
+      fireRate: 3
+      angleIncrease: 7
+      angleDecay: 7
+      projectileSpeed: 60
+      selectedMode: SemiAuto
+      soundGunshot:
+        path: /Audio/_Stalker/Effects/Guns/revolver3.ogg
+        params:
+          volume: -4
+    - type: RevolverAmmoProvider
+      whitelist:
+        tags:
+          - Cartridge45ACP
+          - STSpeedLoader45ACP
+      proto: null
+      capacity: 6
+      chambers: [ null, null, null, null, null, null ]
+      ammoSlots: [ null, null, null, null, null, null ]
+      soundEject:
+        path: /Audio/Weapons/Guns/MagOut/revolver_magout.ogg
+      soundInsert:
+        path: /Audio/Weapons/Guns/MagIn/revolver_magin.ogg
+    - type: StaticPrice
+      price: 30
+    - type: UseDelay
+      delay: 1
+    - type: STWeaponDamageFalloff
+      falloffMultiplier: 0.8
+    - type: STWeaponAccuracy
+      accuracyMultiplier: 1.43

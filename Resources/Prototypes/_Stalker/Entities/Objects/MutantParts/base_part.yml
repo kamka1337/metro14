@@ -1,0 +1,17 @@
+﻿- type: entity
+  parent: BaseItem
+  id: BaseMutantPart
+  suffix: Stalker, Mutant part
+  abstract: true
+  components:
+    - type: Material
+    - type: Sprite
+      state: icon
+    - type: Tag
+      tags:
+        - Khabar
+    - type: Currency
+      price:
+        Roubles: 1
+        Dollar: 1
+        Fangs: 1

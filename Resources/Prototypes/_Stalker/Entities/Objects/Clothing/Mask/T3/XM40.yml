@@ -1,0 +1,34 @@
+﻿- type: entity
+  parent: STClothingMaskGas
+  id: ClothingMaskGasXM40
+  suffix: ST, T3, Rad
+  name: противогаз XM40
+  description: Противогаз комплекта 'Берилл-5М'.
+  components:
+  - type: Tag
+    tags:
+      - BlockMask
+  - type: Sprite
+    sprite: _Stalker/Objects/Clothing/mask/xm40military.rsi
+  - type: Clothing
+    sprite: _Stalker/Objects/Clothing/mask/xm40military.rsi
+  - type: IngestionBlocker
+  - type: IdentityBlocker
+  - type: Armor
+    modifiers:
+      flatReductions:
+       Radiation: 1.5
+       Caustic: 1.5
+      coefficients:
+        Radiation: 0.85
+        Caustic: 0.9
+- type: entity
+  parent: ClothingMaskGasXM40
+  id: ClothingMaskGasXM40Project
+  name: Модифицированный противогаз XМ40
+  description: Фильтрующее средство индивидуальной защиты органов дыхания, глаз и кожи лица человека.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Clothing/mask/gasmask_project.rsi
+  - type: Clothing
+    sprite: _Stalker/Objects/Clothing/mask/gasmask_project.rsi

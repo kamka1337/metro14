@@ -1,0 +1,35 @@
+
+- type: entity
+  abstract: true
+  parent: STBaseWeaponShotgun
+  id: STBaseWeaponShotgunMP133
+  components:
+  - type: GunWieldBonus
+    minAngle: -50
+    maxAngle: -50
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Shotguns/mp-133.rsi
+    scale: 0.7, 0.7
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Shotguns/mp-133.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Shotguns/mp-133.rsi
+  - type: BallisticAmmoProvider
+    capacity: 6
+  - type: Gun
+    minAngle: 55
+    maxAngle: 60
+    fireRate: 1
+    angleIncrease: 15
+    angleDecay: 50
+    projectileSpeed: 60
+  - type: STWeaponDamageFalloff
+    falloffMultiplier: 0.8
+  - type: STWeaponAccuracy
+    accuracyMultiplier: 1.15
+    
+- type: entity
+  parent: STBaseWeaponShotgunMP133
+  id: STWeaponShotgunMP133
+  name: MP-133 Pump-action
+  description: Reliable Russian pump-action shotgun. Popular among rookie stalkers for its simplicity and low cost. 6-round capacity but slow reload.

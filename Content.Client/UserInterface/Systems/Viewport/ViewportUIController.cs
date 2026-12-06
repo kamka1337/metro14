@@ -16,6 +16,7 @@ public sealed partial class ViewportUIController : UIController
     [Dependency] private IPlayerManager _playerMan = default!;
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
+    [Dependency] private IClyde _clyde = default!;
     public static readonly Vector2i ViewportSize = (EyeManager.PixelsPerMeter * 21, EyeManager.PixelsPerMeter * 15);
     public const int ViewportHeight = 15;
     private MainViewport? Viewport => UIManager.ActiveScreen?.GetWidget<MainViewport>();
@@ -50,14 +51,22 @@ public sealed partial class ViewportUIController : UIController
 
         if (verticalfit)
         {
-            width = max;
+            var screenSize = _clyde.ScreenSize;
+            var aspect = screenSize.Y > 0 ? screenSize.X / (float) screenSize.Y : 16f / 9f;
+            var targetWidthPx = Math.Clamp(
+                (int) MathF.Round(EyeManager.PixelsPerMeter * ViewportHeight * aspect),
+                EyeManager.PixelsPerMeter * min,
+                EyeManager.PixelsPerMeter * max);
+            Viewport.Viewport.ViewportSize = (targetWidthPx, EyeManager.PixelsPerMeter * ViewportHeight);
         }
-        else if (width < min || width > max)
+        else
         {
-            width = CCVars.ViewportWidth.DefaultValue;
+            if (width < min || width > max)
+                width = CCVars.ViewportWidth.DefaultValue;
+
+            Viewport.Viewport.ViewportSize = (EyeManager.PixelsPerMeter * width, EyeManager.PixelsPerMeter * ViewportHeight);
         }
 
-        Viewport.Viewport.ViewportSize = (EyeManager.PixelsPerMeter * width, EyeManager.PixelsPerMeter * ViewportHeight);
         Viewport.UpdateCfg();
     }
 

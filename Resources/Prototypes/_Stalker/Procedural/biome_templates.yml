@@ -1,0 +1,41 @@
+- type: biomeTemplate
+  id: STGrasslands
+  layers:
+    # Base surface dirt/grass
+    - !type:BiomeTileLayer
+      threshold: -1.0
+      tile: STFloorPlanetDirt
+    - !type:BiomeTileLayer
+      threshold: -0.35
+      tile: FloorPlanetGreenGrass
+      noise:
+        seed: 0
+        noiseType: OpenSimplex2
+        frequency: 0.04
+        fractalType: FBm
+        octaves: 3
+    - !type:BiomeTileLayer
+      threshold: 0.45
+      tile: FloorPlanetYellowGrass
+      noise:
+        seed: 42
+        noiseType: OpenSimplex2
+        frequency: 0.03
+        fractalType: FBm
+        octaves: 2
+    # Sparse flora decals
+    - !type:BiomeDecalLayer
+      allowedTiles:
+        - FloorPlanetGreenGrass
+        - FloorPlanetYellowGrass
+      divisions: 2
+      threshold: -0.45
+      noise:
+        seed: 0
+        noiseType: Cellular
+        frequency: 1
+      decals:
+        - Florabranch1
+        - Florabranch2
+        - Florabranch3
+        - Florabranch4
