@@ -1,7 +1,7 @@
 using Content.Server.Hands.Systems;
 using Content.Server.Popups;
 using Content.Server.Stack;
-using Content.Shared._Metro.Shop;
+using Content.Shared._Stalker.Shop;
 using Content.Shared.Interaction;
 using Content.Shared.Stacks;
 using Content.Shared.Storage;
@@ -10,9 +10,9 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server._Metro.Shop;
+namespace Content.Server._Stalker.Shop;
 
-public sealed partial class MetroShopSystem : EntitySystem
+public sealed partial class STShopSystem : EntitySystem
 {
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -25,26 +25,26 @@ public sealed partial class MetroShopSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MetroShopComponent, ActivateInWorldEvent>(OnActivate);
-        SubscribeLocalEvent<MetroShopComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<MetroShopComponent, MetroShopRequestStateMessage>(OnRequestState);
-        SubscribeLocalEvent<MetroShopComponent, MetroShopBuyMessage>(OnBuy);
-        SubscribeLocalEvent<MetroShopComponent, MetroShopSellMessage>(OnSell);
+        SubscribeLocalEvent<STShopComponent, ActivateInWorldEvent>(OnActivate);
+        SubscribeLocalEvent<STShopComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<STShopComponent, STShopRequestStateMessage>(OnRequestState);
+        SubscribeLocalEvent<STShopComponent, STShopBuyMessage>(OnBuy);
+        SubscribeLocalEvent<STShopComponent, STShopSellMessage>(OnSell);
     }
 
-    private void OnActivate(Entity<MetroShopComponent> ent, ref ActivateInWorldEvent args)
+    private void OnActivate(Entity<STShopComponent> ent, ref ActivateInWorldEvent args)
     {
         if (args.Handled || !args.Complex)
             return;
 
-        if (!_ui.TryOpenUi(ent.Owner, MetroShopUiKey.Key, args.User))
+        if (!_ui.TryOpenUi(ent.Owner, STShopUiKey.Key, args.User))
             return;
 
         args.Handled = true;
         SendPlayerState(ent, args.User);
     }
 
-    private void OnInteractUsing(Entity<MetroShopComponent> ent, ref InteractUsingEvent args)
+    private void OnInteractUsing(Entity<STShopComponent> ent, ref InteractUsingEvent args)
     {
         if (args.Handled)
             return;
@@ -56,7 +56,7 @@ public sealed partial class MetroShopSystem : EntitySystem
         if (protoId == null)
             return;
 
-        MetroShopBuybackData? buyback = null;
+        STShopBuybackData? buyback = null;
         foreach (var entry in preset.Buyback)
         {
             if (entry.ProductEntity == protoId)
@@ -74,16 +74,16 @@ public sealed partial class MetroShopSystem : EntitySystem
         GiveCurrency(ent, args.User, buyback.Price);
         _popup.PopupEntity($"Продано за {buyback.Price} {ent.Comp.CurrencyName}", ent.Owner, args.User);
 
-        if (_ui.IsUiOpen(ent.Owner, MetroShopUiKey.Key, args.User))
+        if (_ui.IsUiOpen(ent.Owner, STShopUiKey.Key, args.User))
             SendPlayerState(ent, args.User);
     }
 
-    private void OnRequestState(Entity<MetroShopComponent> ent, ref MetroShopRequestStateMessage args)
+    private void OnRequestState(Entity<STShopComponent> ent, ref STShopRequestStateMessage args)
     {
         SendPlayerState(ent, args.Actor);
     }
 
-    private void OnBuy(Entity<MetroShopComponent> ent, ref MetroShopBuyMessage args)
+    private void OnBuy(Entity<STShopComponent> ent, ref STShopBuyMessage args)
     {
         var user = args.Actor;
         if (!_interaction.InRangeUnobstructed(user, ent.Owner))
@@ -92,7 +92,7 @@ public sealed partial class MetroShopSystem : EntitySystem
         if (!_proto.TryIndex(ent.Comp.Preset, out var preset))
             return;
 
-        MetroShopListingData? listing = null;
+        STShopListingData? listing = null;
         foreach (var item in preset.Listings)
         {
             if (item.ProductEntity == args.ProductEntity)
@@ -117,7 +117,7 @@ public sealed partial class MetroShopSystem : EntitySystem
         SendPlayerState(ent, user);
     }
 
-    private void OnSell(Entity<MetroShopComponent> ent, ref MetroShopSellMessage args)
+    private void OnSell(Entity<STShopComponent> ent, ref STShopSellMessage args)
     {
         var user = args.Actor;
         if (!_interaction.InRangeUnobstructed(user, ent.Owner))
@@ -126,7 +126,7 @@ public sealed partial class MetroShopSystem : EntitySystem
         if (!_proto.TryIndex(ent.Comp.Preset, out var preset))
             return;
 
-        MetroShopBuybackData? buyback = null;
+        STShopBuybackData? buyback = null;
         foreach (var entry in preset.Buyback)
         {
             if (entry.ProductEntity == args.ProductEntity)
@@ -162,7 +162,7 @@ public sealed partial class MetroShopSystem : EntitySystem
         SendPlayerState(ent, user);
     }
 
-    private void SendPlayerState(Entity<MetroShopComponent> ent, EntityUid player)
+    private void SendPlayerState(Entity<STShopComponent> ent, EntityUid player)
     {
         if (!_proto.TryIndex(ent.Comp.Preset, out var preset))
             return;
@@ -190,10 +190,10 @@ public sealed partial class MetroShopSystem : EntitySystem
             }
         }
 
-        _ui.ServerSendUiMessage(ent.Owner, MetroShopUiKey.Key, new MetroShopPlayerStateMessage(currency, sellCounts), player);
+        _ui.ServerSendUiMessage(ent.Owner, STShopUiKey.Key, new STShopPlayerStateMessage(currency, sellCounts), player);
     }
 
-    private bool TrySpendCurrency(Entity<MetroShopComponent> ent, EntityUid player, int amount)
+    private bool TrySpendCurrency(Entity<STShopComponent> ent, EntityUid player, int amount)
     {
         if (amount == 0)
             return true;
@@ -228,7 +228,7 @@ public sealed partial class MetroShopSystem : EntitySystem
         return true;
     }
 
-    private void GiveCurrency(Entity<MetroShopComponent> ent, EntityUid player, int amount)
+    private void GiveCurrency(Entity<STShopComponent> ent, EntityUid player, int amount)
     {
         if (amount <= 0)
             return;
@@ -236,7 +236,6 @@ public sealed partial class MetroShopSystem : EntitySystem
         var remaining = amount;
         var maxCount = _proto.Index(ent.Comp.CurrencyStackType).MaxCount ?? 100;
 
-        // Сначала досыпаем в существующие стаки в инвентаре игрока
         foreach (var item in CollectPlayerItems(player))
         {
             if (remaining <= 0)
@@ -254,7 +253,6 @@ public sealed partial class MetroShopSystem : EntitySystem
             remaining -= add;
         }
 
-        // Остаток спавним новыми стаками и выдаём в руки / на пол
         var coords = Transform(player).Coordinates;
         while (remaining > 0)
         {
@@ -289,7 +287,6 @@ public sealed partial class MetroShopSystem : EntitySystem
 
                     result.Add(item);
 
-                    // Заглядываем внутрь рюкзаков/сумок/карманов, но не вытаскиваем патроны из магазинов и оружия
                     if (HasComp<StorageComponent>(item) &&
                         !HasComp<BallisticAmmoProviderComponent>(item) &&
                         TryComp<ContainerManagerComponent>(item, out var nested))

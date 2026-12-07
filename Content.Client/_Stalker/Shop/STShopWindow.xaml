@@ -1,0 +1,28 @@
+<DefaultWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    Title="Торговец"
+    MinSize="680 480"
+    SetSize="760 540">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+        <BoxContainer Margin="8,6,8,6" Orientation="Horizontal" HorizontalExpand="True">
+            <Label Name="BalanceLabel" StyleClasses="LabelBig" HorizontalExpand="True" VerticalAlignment="Center" />
+            <LineEdit Name="SearchBar" MinWidth="220" PlaceHolder="Поиск..." />
+        </BoxContainer>
+        <controls:Separator StyleClasses="HighDivider" />
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" Margin="0,6,0,0">
+            <PanelContainer MinWidth="165" MaxWidth="175" VerticalExpand="True" Margin="0,0,6,0">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#80808012" />
+                </PanelContainer.PanelOverride>
+                <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True" Margin="4">
+                    <BoxContainer Name="CategoryList" Orientation="Vertical" HorizontalExpand="True" />
+                </ScrollContainer>
+            </PanelContainer>
+            <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False" Margin="2,0,4,0">
+                <BoxContainer Name="ItemsList" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="0,0,8,0" />
+            </ScrollContainer>
+        </BoxContainer>
+    </BoxContainer>
+</DefaultWindow>

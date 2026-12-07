@@ -1,58 +1,58 @@
-- type: metroShopCategory
-  id: MetroShopWeapons
+- type: stShopCategory
+  id: STShopWeapons
   name: Оружие
   priority: 1
 
-- type: metroShopCategory
-  id: MetroShopAmmo
+- type: stShopCategory
+  id: STShopAmmo
   name: Боеприпасы
   priority: 2
 
-- type: metroShopCategory
-  id: MetroShopArmor
+- type: stShopCategory
+  id: STShopArmor
   name: Броня
   priority: 3
 
-- type: metroShopCategory
-  id: MetroShopMedicine
+- type: stShopCategory
+  id: STShopMedicine
   name: Медицина
   priority: 4
 
-- type: metroShopCategory
-  id: MetroShopFood
+- type: stShopCategory
+  id: STShopFood
   name: Провизия
   priority: 5
 
-- type: metroShopCategory
-  id: MetroShopGear
+- type: stShopCategory
+  id: STShopGear
   name: Снаряжение
   priority: 6
 
-- type: metroShopPreset
-  id: MetroTraderIgorSanych
+- type: stShopPreset
+  id: STShopIgorSanych
   listings:
     - productEntity: WeaponPistolStalkerPM
-      category: MetroShopWeapons
+      category: STShopWeapons
       price: 35
       priority: 1
     - productEntity: 918PGJBox
-      category: MetroShopAmmo
+      category: STShopAmmo
       price: 12
       priority: 1
     - productEntity: ClothingOuterJacketBandit
-      category: MetroShopArmor
+      category: STShopArmor
       price: 45
       priority: 1
     - productEntity: STMedkitAI2
-      category: MetroShopMedicine
+      category: STShopMedicine
       price: 15
       priority: 1
     - productEntity: STFoodCondensedMilk
-      category: MetroShopFood
+      category: STShopFood
       price: 8
       priority: 1
     - productEntity: STGeigerUniversal
-      category: MetroShopGear
+      category: STShopGear
       price: 20
       priority: 1
   buyback:
@@ -60,17 +60,15 @@
       price: 10
 
 - type: entity
-  id: MetroTraderIgorSanych
+  id: STTraderIgorSanych
   name: Игорь Саныч
-  description: Местный торговец в метро. Принимает армейские патроны 5,45x39 и скупает трофеи.
-  suffix: Metro, Торговец
+  description: Местный торговец. Принимает армейские патроны 5,45x39 и скупает трофеи.
+  suffix: ST, Торговец
   placement:
     mode: SnapgridCenter
   components:
-    - type: Transform
-      noRot: true
     - type: Sprite
-      sprite: _Metro/Mobs/NPCs/igor_sanych.rsi
+      sprite: _Stalker/Mobs/NPCs/igor_sanych.rsi
       state: trader
       drawdepth: Mobs
     - type: Clickable
@@ -90,11 +88,11 @@
             - MobLayer
     - type: UserInterface
       interfaces:
-        enum.MetroShopUiKey.Key:
-          type: MetroShopBoundUserInterface
-    - type: MetroShop
+        enum.STShopUiKey.Key:
+          type: STShopBoundUserInterface
+    - type: STShop
       shopName: Игорь Саныч
-      preset: MetroTraderIgorSanych
+      preset: STShopIgorSanych
       currencyStackType: MetroMilitary545
       currencyEntity: STCartridge545Military
       currencyName: арм. патр.

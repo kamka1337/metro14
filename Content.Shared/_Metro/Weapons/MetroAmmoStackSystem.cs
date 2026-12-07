@@ -5,6 +5,7 @@ using Content.Shared.Stacks;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Shared.Whitelist;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 
 namespace Content.Shared._Metro.Weapons;
@@ -12,6 +13,7 @@ namespace Content.Shared._Metro.Weapons;
 public sealed partial class MetroAmmoStackSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -116,7 +118,7 @@ public sealed partial class MetroAmmoStackSystem : EntitySystem
         var coords = Transform(target).Coordinates;
         var cartridge = Spawn(ent.Comp.CartridgeProto, coords);
 
-        if (!_gun.TryBallisticInsert((target, targetAmmo), cartridge, args.User))
+        if (!_gun.TryBallisticInsert((target, targetAmmo), cartridge, args.User, suppressInsertionSound: true))
         {
             QueueDel(cartridge);
             return;
@@ -124,6 +126,8 @@ public sealed partial class MetroAmmoStackSystem : EntitySystem
 
         if (!_stack.TryUse((ent.Owner, stack), 1))
             return;
+
+        _audio.PlayPvs(targetAmmo.SoundInsert, target);
 
         if (!Deleted(ent.Owner) &&
             stack.Count > 0 &&

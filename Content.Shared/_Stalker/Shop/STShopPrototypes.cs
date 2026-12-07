@@ -1,10 +1,10 @@
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
-namespace Content.Shared._Metro.Shop;
+namespace Content.Shared._Stalker.Shop;
 
-[Prototype]
-public sealed partial class MetroShopCategoryPrototype : IPrototype
+[Prototype("stShopCategory")]
+public sealed partial class STShopCategoryPrototype : IPrototype
 {
     [IdDataField]
     public string ID { get; private set; } = default!;
@@ -16,27 +16,27 @@ public sealed partial class MetroShopCategoryPrototype : IPrototype
     public int Priority { get; private set; }
 }
 
-[Prototype]
-public sealed partial class MetroShopPresetPrototype : IPrototype
+[Prototype("stShopPreset")]
+public sealed partial class STShopPresetPrototype : IPrototype
 {
     [IdDataField]
     public string ID { get; private set; } = default!;
 
     [DataField]
-    public List<MetroShopListingData> Listings { get; private set; } = new();
+    public List<STShopListingData> Listings { get; private set; } = new();
 
     [DataField]
-    public List<MetroShopBuybackData> Buyback { get; private set; } = new();
+    public List<STShopBuybackData> Buyback { get; private set; } = new();
 }
 
 [DataDefinition, Serializable, NetSerializable]
-public sealed partial class MetroShopListingData
+public sealed partial class STShopListingData
 {
     [DataField(required: true)]
     public EntProtoId ProductEntity { get; set; }
 
     [DataField(required: true)]
-    public ProtoId<MetroShopCategoryPrototype> Category { get; set; }
+    public ProtoId<STShopCategoryPrototype> Category { get; set; }
 
     [DataField(required: true)]
     public int Price { get; set; }
@@ -46,7 +46,7 @@ public sealed partial class MetroShopListingData
 }
 
 [DataDefinition, Serializable, NetSerializable]
-public sealed partial class MetroShopBuybackData
+public sealed partial class STShopBuybackData
 {
     [DataField(required: true)]
     public EntProtoId ProductEntity { get; set; }

@@ -3,16 +3,16 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
-namespace Content.Shared._Metro.Shop;
+namespace Content.Shared._Stalker.Shop;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-public sealed partial class MetroShopComponent : Component
+public sealed partial class STShopComponent : Component
 {
     [DataField, AutoNetworkedField]
     public string ShopName = "Торговец";
 
     [DataField(required: true), AutoNetworkedField]
-    public ProtoId<MetroShopPresetPrototype> Preset;
+    public ProtoId<STShopPresetPrototype> Preset;
 
     [DataField, AutoNetworkedField]
     public ProtoId<StackPrototype> CurrencyStackType = "MetroMilitary545";
@@ -25,23 +25,23 @@ public sealed partial class MetroShopComponent : Component
 }
 
 [Serializable, NetSerializable]
-public enum MetroShopUiKey : byte
+public enum STShopUiKey : byte
 {
     Key
 }
 
 [Serializable, NetSerializable]
-public sealed class MetroShopRequestStateMessage : BoundUserInterfaceMessage
+public sealed class STShopRequestStateMessage : BoundUserInterfaceMessage
 {
 }
 
 [Serializable, NetSerializable]
-public sealed class MetroShopPlayerStateMessage : BoundUserInterfaceMessage
+public sealed class STShopPlayerStateMessage : BoundUserInterfaceMessage
 {
     public readonly int PlayerCurrency;
     public readonly Dictionary<EntProtoId, int> PlayerSellableCounts;
 
-    public MetroShopPlayerStateMessage(int playerCurrency, Dictionary<EntProtoId, int> playerSellableCounts)
+    public STShopPlayerStateMessage(int playerCurrency, Dictionary<EntProtoId, int> playerSellableCounts)
     {
         PlayerCurrency = playerCurrency;
         PlayerSellableCounts = playerSellableCounts;
@@ -49,22 +49,22 @@ public sealed class MetroShopPlayerStateMessage : BoundUserInterfaceMessage
 }
 
 [Serializable, NetSerializable]
-public sealed class MetroShopBuyMessage : BoundUserInterfaceMessage
+public sealed class STShopBuyMessage : BoundUserInterfaceMessage
 {
     public readonly EntProtoId ProductEntity;
 
-    public MetroShopBuyMessage(EntProtoId productEntity)
+    public STShopBuyMessage(EntProtoId productEntity)
     {
         ProductEntity = productEntity;
     }
 }
 
 [Serializable, NetSerializable]
-public sealed class MetroShopSellMessage : BoundUserInterfaceMessage
+public sealed class STShopSellMessage : BoundUserInterfaceMessage
 {
     public readonly EntProtoId ProductEntity;
 
-    public MetroShopSellMessage(EntProtoId productEntity)
+    public STShopSellMessage(EntProtoId productEntity)
     {
         ProductEntity = productEntity;
     }

@@ -3,12 +3,12 @@ using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.XAML;
 
-namespace Content.Client._Metro.Shop;
+namespace Content.Client._Stalker.Shop;
 
 [GenerateTypedNameReferences]
-public sealed partial class MetroShopItemControl : Control
+public sealed partial class STShopItemControl : Control
 {
-    public MetroShopItemControl(
+    public STShopItemControl(
         string name,
         string description,
         string priceText,
