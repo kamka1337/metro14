@@ -1,0 +1,100 @@
+- type: metroShopCategory
+  id: MetroShopWeapons
+  name: Оружие
+  priority: 1
+
+- type: metroShopCategory
+  id: MetroShopAmmo
+  name: Боеприпасы
+  priority: 2
+
+- type: metroShopCategory
+  id: MetroShopArmor
+  name: Броня
+  priority: 3
+
+- type: metroShopCategory
+  id: MetroShopMedicine
+  name: Медицина
+  priority: 4
+
+- type: metroShopCategory
+  id: MetroShopFood
+  name: Провизия
+  priority: 5
+
+- type: metroShopCategory
+  id: MetroShopGear
+  name: Снаряжение
+  priority: 6
+
+- type: metroShopPreset
+  id: MetroTraderIgorSanych
+  listings:
+    - productEntity: WeaponPistolStalkerPM
+      category: MetroShopWeapons
+      price: 35
+      priority: 1
+    - productEntity: 918PGJBox
+      category: MetroShopAmmo
+      price: 12
+      priority: 1
+    - productEntity: ClothingOuterJacketBandit
+      category: MetroShopArmor
+      price: 45
+      priority: 1
+    - productEntity: STMedkitAI2
+      category: MetroShopMedicine
+      price: 15
+      priority: 1
+    - productEntity: STFoodCondensedMilk
+      category: MetroShopFood
+      price: 8
+      priority: 1
+    - productEntity: STGeigerUniversal
+      category: MetroShopGear
+      price: 20
+      priority: 1
+  buyback:
+    - productEntity: MutantPartBlindDogTail
+      price: 10
+
+- type: entity
+  id: MetroTraderIgorSanych
+  name: Игорь Саныч
+  description: Местный торговец в метро. Принимает армейские патроны 5,45x39 и скупает трофеи.
+  suffix: Metro, Торговец
+  placement:
+    mode: SnapgridCenter
+  components:
+    - type: Transform
+      noRot: true
+    - type: Sprite
+      sprite: _Metro/Mobs/NPCs/igor_sanych.rsi
+      state: trader
+      drawdepth: Mobs
+    - type: Clickable
+    - type: InteractionOutline
+    - type: Physics
+      bodyType: Static
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeCircle
+            radius: 0.35
+          density: 155
+          mask:
+            - MobMask
+          layer:
+            - MobLayer
+    - type: UserInterface
+      interfaces:
+        enum.MetroShopUiKey.Key:
+          type: MetroShopBoundUserInterface
+    - type: MetroShop
+      shopName: Игорь Саныч
+      preset: MetroTraderIgorSanych
+      currencyStackType: MetroMilitary545
+      currencyEntity: STCartridge545Military
+      currencyName: арм. патр.

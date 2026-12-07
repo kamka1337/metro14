@@ -1,3 +1,4 @@
+using Content.Shared._Metro.Weapons;
 using Content.Shared.DoAfter;
 using Content.Shared.Emp;
 using Content.Shared.Examine;
@@ -58,7 +59,7 @@ public abstract partial class SharedGunSystem
 
     private void OnBallisticInteractUsing(Entity<BallisticAmmoProviderComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || HasComp<MetroAmmoStackComponent>(args.Used))
             return;
 
         if (TryBallisticInsert(ent, args.Used, args.User))

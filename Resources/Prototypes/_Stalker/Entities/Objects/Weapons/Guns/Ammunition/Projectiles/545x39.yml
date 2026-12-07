@@ -82,3 +82,17 @@
         Piercing: 18
   - type: StaminaDamageOnCollide
     damage: 0
+
+- type: entity
+  id: Bullet545Military
+  name: пуля (5,45x39 армейская)
+  parent: Bullet545FMJ
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    projectileClass: 6
+    damage:
+      types:
+        Piercing: 34
+  - type: StaminaDamageOnCollide
+    damage: 0

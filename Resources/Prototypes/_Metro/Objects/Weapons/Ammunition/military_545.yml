@@ -1,0 +1,104 @@
+- type: currency
+  id: Military545
+  displayName: Армейские патроны 5,45x39
+  cash:
+    1: STCartridge545Military
+    5: STCartridge545Military5
+    10: STCartridge545Military10
+    25: STCartridge545Military25
+    50: STCartridge545Military50
+    100: STCartridge545Military100
+  canWithdraw: true
+
+- type: stack
+  id: MetroMilitary545
+  name: stack-metro-military-545
+  icon: { sprite: _Metro/Objects/Weapons/Guns/Ammunition/military_545.rsi, state: ammo_1 }
+  spawn: STCartridge545Military
+  maxCount: 100
+
+- type: entity
+  parent: BaseSTCartridge545
+  id: STCartridge545Military
+  name: Армейские патроны 5,45x39
+  description: Довоенные армейские бронебойные патроны калибра 5,45×39 мм. Главная твёрдая валюта метро и грозный боеприпас, пробивающий 6 класс защиты.
+  suffix: Metro, 1 шт.
+  components:
+  - type: Item
+    size: Tiny
+    shape:
+    - 0,0,0,0
+  - type: Sprite
+    sprite: _Metro/Objects/Weapons/Guns/Ammunition/military_545.rsi
+    state: ammo_1
+    layers:
+    - state: ammo_1
+      map: ["base"]
+  - type: Stack
+    stackType: MetroMilitary545
+    count: 1
+    baseLayer: base
+    layerStates:
+    - ammo_1
+    - ammo_5
+    - ammo_10
+    - ammo_25
+    - ammo_50
+    - ammo_100
+    layerFunction: Threshold
+  - type: StackLayerThreshold
+    thresholds: [5, 10, 25, 50, 100]
+  - type: Currency
+    price:
+      Military545: 1
+  - type: CartridgeAmmo
+    proto: Bullet545Military
+    deleteOnSpawn: true
+  - type: MetroAmmoStack
+    cartridgeProto: STCartridge545Military
+    fillDelay: 0.2
+
+- type: entity
+  parent: STCartridge545Military
+  id: STCartridge545Military5
+  suffix: Metro, 5 шт.
+  components:
+  - type: Stack
+    stackType: MetroMilitary545
+    count: 5
+
+- type: entity
+  parent: STCartridge545Military
+  id: STCartridge545Military10
+  suffix: Metro, 10 шт.
+  components:
+  - type: Stack
+    stackType: MetroMilitary545
+    count: 10
+
+- type: entity
+  parent: STCartridge545Military
+  id: STCartridge545Military25
+  suffix: Metro, 25 шт.
+  components:
+  - type: Stack
+    stackType: MetroMilitary545
+    count: 25
+
+- type: entity
+  parent: STCartridge545Military
+  id: STCartridge545Military50
+  suffix: Metro, 50 шт.
+  components:
+  - type: Stack
+    stackType: MetroMilitary545
+    count: 50
+
+- type: entity
+  parent: STCartridge545Military
+  id: STCartridge545Military100
+  suffix: Metro, 100 шт.
+  components:
+  - type: Stack
+    stackType: MetroMilitary545
+    count: 100

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Metro14",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "ammo_1"
+    },
+    {
+      "name": "ammo_5"
+    },
+    {
+      "name": "ammo_10"
+    },
+    {
+      "name": "ammo_25"
+    },
+    {
+      "name": "ammo_50"
+    },
+    {
+      "name": "ammo_100"
+    }
+  ]
+}
