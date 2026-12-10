@@ -4,6 +4,9 @@
   id: ClothingOuterBase
   components:
   - type: Clothing
+    equipDelay: 5
+    unequipDelay: 5
+    equipWhileMoving: true
     slots:
     - outerClothing
   - type: Sprite
@@ -17,6 +20,9 @@
   - type: Item
     size: Huge
   - type: Clothing
+    equipDelay: 5
+    unequipDelay: 5
+    equipWhileMoving: true
     slots:
     - outerClothing
   - type: ClothingSpeedModifier

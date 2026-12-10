@@ -1,0 +1,19 @@
+﻿<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="Рация"
+                      MinSize="160 180"
+                      SetSize="160 180">
+    <BoxContainer Orientation="Vertical"
+                  HorizontalExpand="True"
+                  VerticalExpand="True"
+                  Margin="6 4 6 6">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" HorizontalAlignment="Center" VerticalExpand="True">
+            <Label Text="Частота:" HorizontalAlignment="Center"/>
+            <LineEdit Name="ChannelInput" MinWidth="120" HorizontalExpand="True"/>
+        </BoxContainer>
+        <BoxContainer Orientation="Vertical" HorizontalAlignment="Center" HorizontalExpand="True" Margin="0 4 0 0" VerticalExpand="True">
+            <Button Name="MicButton" ToggleMode="True" Text="Микрофон" MinWidth="120" HorizontalExpand="True"/>
+            <Button Name="SpeakerButton" ToggleMode="True" Text="Динамик" MinWidth="120" HorizontalExpand="True" Margin="0 2 0 0"/>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

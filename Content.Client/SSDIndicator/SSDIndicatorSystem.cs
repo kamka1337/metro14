@@ -25,13 +25,5 @@ public sealed partial class SSDIndicatorSystem : EntitySystem
 
     private void OnGetStatusIcon(EntityUid uid, SSDIndicatorComponent component, ref GetStatusIconsEvent args)
     {
-        if (component.IsSSD &&
-            _cfg.GetCVar(CCVars.ICShowSSDIndicator) &&
-            !_mobState.IsDead(uid) &&
-            !HasComp<ActiveNPCComponent>(uid) &&
-            HasComp<MindExaminableComponent>(uid))
-        {
-            args.StatusIcons.Add(ProtoMan.Index(component.Icon));
-        }
     }
 }

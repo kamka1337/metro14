@@ -2,7 +2,7 @@
   parent: BaseItem
   id: STBaseWeaponGameRevolver
   name: STBaseWeaponGameRevolver
-  description: A rooty tooty point and shooty.
+  description: Безотказный револьвер для самообороны в туннелях.
   suffix: ST, Revolver, револьвер
   abstract: true
   components:
@@ -18,9 +18,12 @@
     - Sidearm
   - type: Clothing
     sprite: Objects/Weapons/Guns/Revolvers/deckard.rsi
+    unequipDelay: 4
+    equipWhileMoving: true
     quickEquip: false
     slots:
     - suitStorage
+    - Back2
     - Belt
   - type: Gun
     projectileSpeed: 60

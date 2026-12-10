@@ -1,2 +1,2 @@
 ent-STBaseWeaponPistol = STBasePistol
-    .desc = A rooty tooty point and shooty.
+    .desc = Компактный пистолет для ближнего боя в узких переходах.

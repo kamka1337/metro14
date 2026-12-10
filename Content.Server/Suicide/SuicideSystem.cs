@@ -38,43 +38,7 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
     /// </summary>
     public bool Suicide(EntityUid victim)
     {
-        // Can't suicide if we're already dead
-        if (!TryComp<MobStateComponent>(victim, out var mobState) || _mobState.IsDead(victim, mobState))
-            return false;
-
-        _adminLogger.Add(LogType.Mind, $"{ToPrettyString(victim):player} is attempting to suicide");
-
-        ICommonSession? session = null;
-
-        if (TryComp<ActorComponent>(victim, out var actor))
-            session = actor.PlayerSession;
-
-        var suicideGhostEvent = new SuicideGhostEvent(victim);
-
-        RaiseLocalEvent(victim, suicideGhostEvent);
-
-        // Suicide is considered a fail if the user wasn't able to ghost
-        // Suiciding with the CannotSuicide tag will ghost the player but not kill the body
-        if (!suicideGhostEvent.Handled || _tagSystem.HasTag(victim, CannotSuicideTag))
-            return false;
-
-        // TODO: fix this
-        // This is a handled event, but the result is never used
-        // It looks like TriggerOnMobstateChange is supposed to prevent you from suiciding
-        var suicideEvent = new SuicideEvent(victim);
-        RaiseLocalEvent(victim, suicideEvent);
-
-        // Since the player is already dead the log will not contain their username.
-        if (session != null)
-        {
-            _adminLogger.Add(LogType.Mind, $"{session:player} suicided.");
-        }
-        else
-        {
-            _adminLogger.Add(LogType.Mind, $"{ToPrettyString(victim):player} suicided.");
-        }
-
-        return true;
+        return false;
     }
 
     /// <summary>

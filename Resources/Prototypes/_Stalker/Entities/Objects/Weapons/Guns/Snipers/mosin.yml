@@ -47,4 +47,4 @@
   parent: STBaseWeaponSniperMosin
   id: STWeaponSniperMosin
   name: Mosin-Nagant Rifle
-  description: The legendary Mosin-Nagant bolt-action rifle chambered in 7.62x54mmR. While slow to reload and limited by its 5-round capacity, its stopping power makes it a formidable choice when modern weapons aren't available in the Zone.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.

@@ -29,7 +29,7 @@ public sealed partial class ContentAudioSystem
     /// <summary>
     /// EntityUid of lobby restart sound component.
     /// </summary>
-    private EntityUid? _lobbyRoundRestartAudioStream;
+    private EntityUid? _lobbyRoundRestartAudioStream = null;
 
     /// <summary>
     /// Shuffled list of soundtrack file-names.
@@ -215,21 +215,7 @@ public sealed partial class ContentAudioSystem
 
     private void PlayRestartSound(RoundRestartCleanupEvent ev)
     {
-        if (!_configManager.GetCVar(CCVars.RestartSoundsEnabled))
-            return;
-
-        var file = _gameTicker.RestartSound;
-        if (ResolvedSoundSpecifier.IsNullOrEmpty(file))
-        {
-            return;
-        }
-
-        _lobbyRoundRestartAudioStream = _audio.PlayGlobal(
-            file,
-            Filter.Local(),
-            false,
-            _roundEndSoundEffectParams.AddVolume(_roundEndSoundEffectParams.Volume + SharedAudioSystem.GainToVolume(_configManager.GetCVar(CCVars.LobbyMusicVolume)))
-        )?.Entity;
+        return;
     }
 
     private void ShutdownLobbyMusic()

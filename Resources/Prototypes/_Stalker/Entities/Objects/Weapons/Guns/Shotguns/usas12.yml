@@ -76,13 +76,13 @@
   parent: STBaseWeaponShotgunUSAS
   id: STWeaponShotgunUSAS
   name: USAS-12 Auto Shotgun
-  description: Military-grade automatic shotgun with terrifying firepower. Considered overkill in the Zone - can literally 'erase' targets. Only used by experienced stalkers.
+  description: Дробовик для ближней дистанции, эффективен против мутантов.
 
 - type: entity
   parent: STBaseWeaponShotgunUSAS
   id: STWeaponShotgunUSASCovenant
   name: USAS-12 "Covenant"
-  description: Exclusive USAS-12 variant with unique camouflage used by Covenant faction. Retains all devastating power of original.
+  description: Дробовик для ближней дистанции, эффективен против мутантов.
   components:
     - type: Clothing
       sprite: _Stalker/Objects/Weapons/Guns/Shotguns/usas/covenant_usas.rsi

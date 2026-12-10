@@ -2,7 +2,7 @@
   parent: STBaseWeaponShotgunUSAS
   id: STWeaponShotgunAA
   name: AA-12
-  description: Automatic Shotgun.
+  description: Дробовик для ближней дистанции, эффективен против мутантов.
   suffix: ST, Shotgun, Кастомка
   components:
     - type: Clothing
@@ -41,7 +41,7 @@
   parent: STWeaponShotgunAA
   id: STWeaponShotgunAArchangel
   name: АА-12 'Архангел'
-  description: Изготовленное по спецзаказу автоматическое ружье-дробовик, которым вооружены Архангелы - лучшие войны Братства Серафимов. Является редким оружием не только у фанатиков, но и во всей Зоне. Крайне грозный аргумент не только в охоте на крупную дичь, но и на человека!
+  description: Изготовленное по спецзаказу автоматическое ружье-дробовик, которым вооружены Архангелы - лучшие войны Братства Серафимов.
   suffix: ST, Кастомка, Covenant
   components:
     - type: Clothing

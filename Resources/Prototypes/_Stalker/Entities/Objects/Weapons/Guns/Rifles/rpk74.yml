@@ -2,7 +2,7 @@
   parent: STBaseWeaponRifleAKS74
   id: STWeaponRifleRPK74
   name: RPK-74
-  description: The Kalashnikov light machine gun based on the AK-74.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: GunWieldBonus
     minAngle: -45

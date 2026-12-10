@@ -9,7 +9,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/wood.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/wood.rsi
@@ -20,7 +20,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: wood
 
 - type: entity
@@ -33,11 +52,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/wood.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/wood.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/wood.rsi
+    sprite: _Stalker/Structures/Walls/wood.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Wood
@@ -45,7 +64,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: wood
 
 - type: entity
@@ -59,7 +97,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/siding.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/siding.rsi
@@ -70,7 +108,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: siding
 
 - type: entity
@@ -83,11 +140,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/siding.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/siding.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/siding.rsi
+    sprite: _Stalker/Structures/Walls/siding.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Wood
@@ -95,7 +152,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: siding
 
 - type: entity
@@ -109,7 +185,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/brick.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/brick.rsi
@@ -120,7 +196,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: brick
 
 - type: entity
@@ -133,11 +228,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/brick.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/brick.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/brick.rsi
+    sprite: _Stalker/Structures/Walls/brick.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: FlimsyMetallic
@@ -145,7 +240,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: brick
 
 - type: entity
@@ -159,7 +273,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/bunker.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/bunker.rsi
@@ -170,7 +284,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: bunker
 
 - type: entity
@@ -183,11 +316,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/bunker.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/bunker.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/bunker.rsi
+    sprite: _Stalker/Structures/Walls/bunker.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: StrongMetallic
@@ -195,7 +328,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: bunker
 
 - type: entity
@@ -209,7 +361,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/dungeon.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/dungeon.rsi
@@ -220,7 +372,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: dungeon
 
 - type: entity
@@ -233,11 +404,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/dungeon.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/dungeon.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/dungeon.rsi
+    sprite: _Stalker/Structures/Walls/dungeon.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: StrongMetallic
@@ -245,7 +416,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: dungeon
 
 - type: entity
@@ -259,7 +449,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/metal.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/metal.rsi
@@ -270,7 +460,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: metal
 
 - type: entity
@@ -283,11 +492,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/metal.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/metal.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/metal.rsi
+    sprite: _Stalker/Structures/Walls/metal.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic
@@ -295,7 +504,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: metal
 
 - type: entity
@@ -309,7 +537,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/rustmetal.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/rustmetal.rsi
@@ -320,7 +548,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: rustmetal
 
 - type: entity
@@ -333,11 +580,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/rustmetal.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/rustmetal.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/rustmetal.rsi
+    sprite: _Stalker/Structures/Walls/rustmetal.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic
@@ -345,7 +592,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: rustmetal
 
 - type: entity
@@ -359,7 +625,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/scrap.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/scrap.rsi
@@ -370,7 +636,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: scrap
 
 - type: entity
@@ -383,11 +668,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/scrap.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/scrap.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/scrap.rsi
+    sprite: _Stalker/Structures/Walls/scrap.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic
@@ -395,7 +680,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: scrap
 
 - type: entity
@@ -409,7 +713,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/sewer.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/sewer.rsi
@@ -420,7 +724,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: sewer
 
 - type: entity
@@ -433,11 +756,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/sewer.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/sewer.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/sewer.rsi
+    sprite: _Stalker/Structures/Walls/sewer.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic
@@ -445,7 +768,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: sewer
 
 - type: entity
@@ -459,7 +801,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/rmetal.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/rmetal.rsi
@@ -470,7 +812,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: rmetal
 
 - type: entity
@@ -483,11 +844,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/rmetal.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/rmetal.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/rmetal.rsi
+    sprite: _Stalker/Structures/Walls/rmetal.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: StrongMetallic
@@ -495,7 +856,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: rmetal
 
 - type: entity
@@ -509,7 +889,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/rrmetal.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/rrmetal.rsi
@@ -520,7 +900,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: rrmetal
 
 - type: entity
@@ -533,11 +932,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/rrmetal.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/rrmetal.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/rrmetal.rsi
+    sprite: _Stalker/Structures/Walls/rrmetal.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: StrongMetallic
@@ -545,7 +944,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: rrmetal
 
 - type: entity
@@ -559,7 +977,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/vault.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/vault.rsi
@@ -570,7 +988,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: vault
 
 - type: entity
@@ -583,11 +1020,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/vault.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/vault.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/vault.rsi
+    sprite: _Stalker/Structures/Walls/vault.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: StrongMetallic
@@ -595,7 +1032,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: vault
 
 - type: entity
@@ -610,7 +1066,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/concrete.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/concrete.rsi
@@ -621,7 +1077,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: concrete
 
 - type: entity
@@ -635,11 +1110,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/concrete.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/concrete.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/concrete.rsi
+    sprite: _Stalker/Structures/Walls/concrete.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic
@@ -647,7 +1122,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: concrete
 
 - type: entity
@@ -661,7 +1155,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/rock.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/rock.rsi
@@ -672,7 +1166,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: rock
 
 - type: entity
@@ -685,11 +1198,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/rock.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/rock.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/rock.rsi
+    sprite: _Stalker/Structures/Walls/rock.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: FlimsyMetallic
@@ -697,7 +1210,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: rock
 
 - type: entity
@@ -711,7 +1243,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/prison.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/prison.rsi
@@ -722,7 +1254,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: prison
 
 - type: entity
@@ -735,11 +1286,11 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/prison.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/prison.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/prison.rsi
+    sprite: _Stalker/Structures/Walls/prison.rsi
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic
@@ -747,7 +1298,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: prison
 
 - type: entity
@@ -762,7 +1332,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/concrete.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/concrete.rsi
@@ -770,7 +1340,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: concrete
   - type: Destructible
     thresholds:
@@ -795,16 +1384,35 @@
     tags:
       - Wall
   - type: Sprite
-    sprite: _Stalker/Structures/Walls/new_walls/concrete.rsi
-    drawdepth: WallTops
+    sprite: _Stalker/Structures/Walls/concrete.rsi
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
-    sprite: _Stalker/Structures/Walls/new_walls/concrete.rsi
+    sprite: _Stalker/Structures/Walls/concrete.rsi
   - type: IconSmooth
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: concrete
   - type: Destructible
     thresholds:
@@ -832,7 +1440,26 @@
       key: walls
       states:
       - !type:CornerSpriteSmoothing
-        mask: [ walls ]
+        mask:
+        - walls
+        - walls-material
+        - walls-exo
+        - walls-shuttle
+        - walls-plastitanium
+        - walls-marble
+        - windows
+        - windows-reinf
+        - windows-tinted
+        - windows-plasma
+        - windows-plasma-reinf
+        - windows-uranium
+        - windows-uranium-reinf
+        - windows-exo
+        - windows-shuttle
+        - windows-plastitanium
+        - windows-regal
+        - grilles
+        - doors
         base: rock
 
 - type: entity
@@ -848,7 +1475,26 @@
       key: walls
       states:
       - !type:CornerSpriteSmoothing
-        mask: [ walls ]
+        mask:
+        - walls
+        - walls-material
+        - walls-exo
+        - walls-shuttle
+        - walls-plastitanium
+        - walls-marble
+        - windows
+        - windows-reinf
+        - windows-tinted
+        - windows-plasma
+        - windows-plasma-reinf
+        - windows-uranium
+        - windows-uranium-reinf
+        - windows-exo
+        - windows-shuttle
+        - windows-plastitanium
+        - windows-regal
+        - grilles
+        - doors
         base: rock
     - type: Destructible
       thresholds:
@@ -873,7 +1519,7 @@
       - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/metal.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/metal.rsi
@@ -884,7 +1530,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: metal
 
 - type: entity
@@ -904,7 +1569,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: wall_lava
 
 - type: entity
@@ -939,7 +1623,7 @@
     - Wall
   - type: Sprite
     sprite: _Stalker/Structures/Walls/tent.rsi
-    drawdepth: WallTops
+    drawdepth: Walls
   - type: SpriteFade
   - type: Icon
     sprite: _Stalker/Structures/Walls/tent.rsi
@@ -950,5 +1634,24 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls ]
+      mask:
+      - walls
+      - walls-material
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-marble
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - grilles
+      - doors
       base: brick

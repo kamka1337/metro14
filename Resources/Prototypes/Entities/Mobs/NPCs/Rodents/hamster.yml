@@ -46,9 +46,7 @@
   - type: MobStateActions
     actions:
       Critical:
-      - ActionCritSuccumb
       - ActionCritFakeDeath
-      - ActionCritLastWords
   - type: Deathgasp
   - type: DamageStateVisuals
     states:

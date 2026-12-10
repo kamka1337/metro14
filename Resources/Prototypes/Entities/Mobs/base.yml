@@ -84,9 +84,7 @@
   - type: MobStateActions
     actions:
       Critical:
-      - ActionCritSuccumb
       - ActionCritFakeDeath
-      - ActionCritLastWords
   - type: StoreDamageTakenOnMind
   - type: Deathgasp
   - type: HealthExaminable

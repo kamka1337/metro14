@@ -2,7 +2,7 @@
   name: STBasePistol
   parent: STBaseWeaponGun
   id: STBaseWeaponPistol
-  description: A rooty tooty point and shooty.
+  description: Компактный пистолет для ближнего боя в узких переходах.
   abstract: true
   components:
   - type: Sprite

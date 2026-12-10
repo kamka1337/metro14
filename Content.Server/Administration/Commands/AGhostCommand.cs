@@ -3,6 +3,7 @@ using Content.Server.GameTicking;
 using Content.Server.Ghost;
 using Content.Server.Mind;
 using Content.Shared.Administration;
+using Content.Shared.GameTicking;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Ghost.Systems;
 using Content.Shared.Mind;
@@ -96,10 +97,15 @@ public sealed partial class AGhostCommand : LocalizedCommands
         var canReturn = mind.CurrentEntity != null
                         && !_entities.HasComponent<GhostComponent>(mind.CurrentEntity);
 
-        if (player!.AttachedEntity == null
-            || !transformSystem.TryGetMapOrGridCoordinates(player.AttachedEntity.Value, out var coordinates))
+        if (!canReturn ||
+            !gameTicker.PlayerGameStatuses.TryGetValue(player!.UserId, out var playerStatus) ||
+            playerStatus != PlayerGameStatus.JoinedGame ||
+            player.AttachedEntity == null ||
+            _entities.HasComponent<GhostComponent>(player.AttachedEntity.Value) ||
+            !transformSystem.TryGetMapOrGridCoordinates(player.AttachedEntity.Value, out var coordinates))
         {
-            coordinates = gameTicker.GetObserverSpawnPoint();
+            shell.WriteError("Вы можете зайти в aghost только находясь в раунде за персонажа.");
+            return;
         }
 
         var ghost = _entities.SpawnEntity(ServerGameTicker.AdminObserverPrototypeName, coordinates.Value);

@@ -68,13 +68,13 @@
   parent: STBaseWeaponRifleSVDS
   id: STWeaponSniperSVDS
   name: SVDS (Dragunov Sniper Rifle)
-  description: A modernized folding version of the legendary SVD sniper rifle, chambered in 7.62x54mmR. Features improved ergonomics and comes equipped with a medium-range scope. A favorite among Zone marksmen for its reliability and stopping power.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.
 - type: entity
   parent: STBaseWeaponRifleSVDS
   id: STWeaponSniperSVDSGrass
   name: SVDS Ghillie Sniper Rifle
   suffix: ST, Кастомка
-  description: A carefully modified SVDS with camouflage netting and minor tuning for maximum concealment in the Zone's wilderness. The 7.62x54mmR rounds ensure no mutant walks away from a well-placed shot.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Snipers/SVDS/srdcGrass.rsi
@@ -86,7 +86,7 @@
   parent: STBaseWeaponRifleSVDS
   id: STWeaponSniperSVDSCovenant
   name: Covenant SVDS Sniper Rifle
-  description: A custom SVDS variant used by Covenant faction snipers. Features unique camouflage and faction markings while retaining all the deadly precision of the original. Chambered in 7.62x54mmR.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Snipers/SVDS/covenant.rsi
@@ -99,7 +99,7 @@
   id: STWeaponSniperSVU
   name: SVU Compact Sniper Rifle
   suffix: ST, Кастомка
-  description: A bullpup conversion of the SVDS designed for urban operations in the Zone. The shortened barrel reduces range but improves handling in tight spaces, while still delivering 7.62x54mmR stopping power.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Snipers/SVU/base.rsi
@@ -112,7 +112,7 @@
   parent: STBaseWeaponRifleSVDS
   id: STWeaponSniperSVUSeraphim
   name: Seraphim SVU Sniper Rifle
-  description: An elite SVU variant used by the mysterious Seraphim faction. Features advanced modifications and distinctive white finish, making it both deadly and recognizable in the Zone's harsh environment.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Snipers/SVU/seraphim.rsi
@@ -126,7 +126,7 @@
   id: STWeaponRifleSVDSWood
   name: Selfmade chatter
   suffix: ST, Кастомка
-  description: A selfmade rifle for an SVD magazine. Oblique, but wildly lethal.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.
   components:
     - type: GunWieldBonus
       minAngle: -48
@@ -179,7 +179,7 @@
   id: STWeaponSniperSVUTop
   name: СВУ "Топь"
   suffix: ST, Кастомка
-  description: Снайперская винтовка укороченная — самозарядная снайперская винтовка компоновки булл-пап, разработанная ЦКИБ СОО на основе СВД. Разработка предназначенной для воздушно-десантных войск СССР укороченной снайперской винтовки на базе СВД началась в ЦКИБ СОО в 1977 году. В 1979 году демонстрационные образцы винтовки СВУ конструктора Л. В. Бондарева были предложены частям ВДВ, однако до их производства дело тогда не дошло. В 1991 году было начато серийное производство СВУ, первые серийные винтовки поступили на вооружение 106-й гвардейской воздушно-десантной дивизии, где они прошли войсковые испытания. Ствол оснащён массивным маскирующим дульным устройством, разработанным конструктором Л. В. Бондарёвым. Глушитель обеспечивает снижение уровня звука выстрела на 10-12 % по сравнению с СВД, практически полностью устраняет дульное пламя и рассеивает звук выстрела таким образом, что определить точную позицию стрелка становится невозможным. Фурнитура выполнена из полиамида. У данного образца подавляющая часть корпуса, включая приклад, обмотана камуфляжной лентой, а на прицеле и дульном устройстве намотана дополнительная обмотка, разбивающая силуэт оружия на фоне растительности.
+  description: Снайперская винтовка укороченная - самозарядная снайперская винтовка компоновки булл-пап, разработанная ЦКИБ СОО на основе СВД.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Snipers/SVU/Top.rsi
@@ -192,7 +192,7 @@
   parent: STBaseWeaponRifleSVDS
   id: STWeaponSniperPP2000Pearl
   name: РР-2000
-  description: Пушка созданная либо отчаянным гением, либо шизофреником. Судя по всему ствол был создан путем сварки нескольких таких же стволов... Стоп, почему у него съемный барабан?! На цевье выцарапана неразборчивая подпись создателя.
+  description: Пушка созданная либо отчаянным гением, либо шизофреником. Судя по всему ствол был создан путем сварки нескольких таких же стволов...
   components:
   - type: GunWieldBonus
     minAngle: -50

@@ -76,7 +76,7 @@
   parent: STBaseWeaponRifleAKM
   id: STWeaponRifleAKM
   name: AKM "Zone Legend"
-  description: Improved modernization of Kalashnikov rifle chambered in 7.62x39mm. Found everywhere in the Zone - from rookies to veterans. Symbol of reliability in toughest conditions.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
 
 - type: entity
   parent: STBaseWeaponRifleAKM
@@ -136,7 +136,7 @@
   parent: STBaseWeaponRifleAKM
   id: STWeaponRifleAKMC
   name: AKMC
-  description: Improved modernization of Kalashnikov rifle chambered in 7.62x39mm. Found everywhere in the Zone - from rookies to veterans. Symbol of reliability in toughest conditions.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/akms.rsi
@@ -153,7 +153,7 @@
   id: STBaseWeaponRifleAKMPSO1M
   name: AKM-Pso1m
   suffix: ST, Кастомка
-  description: Improved modernization of Kalashnikov rifle chambered in 7.62x39mm. Found everywhere in the Zone - from rookies to veterans. Symbol of reliability in toughest conditions.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: Gun
     minAngle: 45

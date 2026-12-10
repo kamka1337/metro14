@@ -64,7 +64,7 @@
   parent: STBaseWeaponRifleL85
   id: STWeaponRifleL85
   name: L85
-  description: После того, как в армии Соединённого Королевства эта винтовка была заменена на более современную, она в большом количестве всплыла на чёрном рынке, а затем и в Зоне. Главными достоинствами данного оружия являются штатный 4-кратный оптический прицел и высокая точность первого выстрела. При стрельбе очередями точность боя резко падает, а основные механизмы демонстрируют недостаточную надёжность.
+  description: После того, как в армии Соединённого Королевства эта винтовка была заменена на более современную, она в большом количестве всплыла на чёрном рынке, а затем и в метро.
   components:
   - type: Gun
     soundGunshot:
@@ -74,7 +74,7 @@
   parent: STBaseWeaponRifleL85
   id: STWeaponRifleL85WhiteStrawberry
   name: L85 (Raspberry Tea)
-  description: Exotic version in raspberry camouflage. Allegedly custom-ordered for urban operations. In the Zone considered either a sign of bad taste or subtle irony.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/l85_straberry.rsi

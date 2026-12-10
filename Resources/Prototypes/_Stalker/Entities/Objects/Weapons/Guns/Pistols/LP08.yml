@@ -3,7 +3,7 @@
   id: WeaponPistolStalkerLP08
   name: Люгер
   suffix: ST
-  description: Люгер 9x19 — как мини-арсенал в кармане. Компактный, быстрый и готов к приключениям!
+  description: Люгер 9x19 - как мини-арсенал в кармане. Компактный, быстрый и готов к приключениям!
   components:
     - type: Wieldable
     - type: Sprite

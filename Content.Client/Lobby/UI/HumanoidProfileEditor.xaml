@@ -124,6 +124,8 @@
                                 <Label Text="{Loc 'humanoid-profile-editor-eyes-label'}" />
                                 <humanoid:EyeColorPicker Name="EyeColorPicker" />
                             </BoxContainer>
+                            <!-- Hair & Facial Hair -->
+                            <humanoid:MarkingPicker Name="HairMarkings" HorizontalExpand="True" MinSize="0 360" Margin="10 0 10 10" />
                         </BoxContainer>
                     </ScrollContainer>
                 </BoxContainer>

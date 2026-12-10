@@ -102,6 +102,14 @@
       dependsOnComponents:
       - type: AllowSuitStorage
       displayName: Suit Storage
+    - name: back2
+      slotTexture: suit_storage
+      slotFlags: BACK2
+      slotGroup: MainHotbar
+      stripTime: 3
+      uiWindowPos: 3,0
+      strippingWindowPos: 2,6
+      displayName: Weapon 2
     - name: id
       slotTexture: id
       fullTextureName: template_small

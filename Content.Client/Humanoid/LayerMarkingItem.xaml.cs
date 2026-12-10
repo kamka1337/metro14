@@ -186,6 +186,8 @@ public sealed partial class LayerMarkingItem : BoxContainer, ISearchableControl
             var colorChannel = new LayerMarkingColorChannel();
             colorChannel.SetLayerText(labelText);
             colorChannel.SetColor(marking.MarkingColors[i]);
+            if (_layer is HumanoidVisualLayers.Hair or HumanoidVisualLayers.FacialHair)
+                colorChannel.SetNaturalHairPaletteOnly();
             colorChannel.Visible = !layer.ForcedColoring; // may be iffy to keep invisible sliders, but whatever
             colorChannel.OnColorChanged += _ =>
             {

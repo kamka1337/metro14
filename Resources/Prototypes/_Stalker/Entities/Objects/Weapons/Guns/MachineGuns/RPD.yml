@@ -47,7 +47,7 @@
   parent: STBaseWeaponMachineGunRPD
   id: STWeaponMachineGunRPD
   name: RPD (Light Machine Gun)
-  description: Soviet light machine gun (1944). Prized in the Zone for reliability and 7.62x39mm firepower. Heavy but can saturate large areas with lead.
+  description: Тяжёлый пулемёт для обороны блокпостов и подавления противника.
 
 
 - type: entity

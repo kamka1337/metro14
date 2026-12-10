@@ -562,7 +562,7 @@ public sealed partial class ServerGameTicker
 
         // This ordering mechanism isn't great (no ordering of minds) but functions
         var listOfPlayerInfoFinal = listOfPlayerInfo.OrderBy(pi => pi.PlayerOOCName).ToArray();
-        var sound = RoundEndSoundCollection == null ? null : Audio.ResolveSound(new SoundCollectionSpecifier(RoundEndSoundCollection));
+        ResolvedSoundSpecifier? sound = null;
 
         var roundEndMessageEvent = new RoundEndMessageEvent(
             gamemodeTitle,
@@ -772,10 +772,7 @@ public sealed partial class ServerGameTicker
         var proto = Random.Pick(options);
 
         if (proto.Message != null)
-            _chatSystem.DispatchGlobalAnnouncement(Loc.GetString(proto.Message), playSound: true);
-
-        if (proto.Sound != null)
-            Audio.PlayGlobal(proto.Sound, Filter.Broadcast(), true);
+            _chatSystem.DispatchGlobalAnnouncement(Loc.GetString(proto.Message), playSound: false);
     }
 
     private async void SendRoundStartedDiscordMessage()

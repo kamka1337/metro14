@@ -62,13 +62,13 @@
   parent: STBaseWeaponSMGPP91
   id: STWeaponSMGPP91
   name: PP-91 "Kedr" SMG
-  description: The PP-91 "Kedr" compact submachine gun chambered in 9x19mm Makarov. Features an integrated suppressor and simple blowback operation, making it ideal for covert operations in the Zone despite reduced muzzle velocity.
+  description: Скорострельный пистолет-пулемёт для тесных коридоров станций.
 
 - type: entity
   parent: STBaseWeaponSMGPP91
   id: STWeaponSMGPP91Anomaly
   name: PP-91 "Kedr" Anomalous
-  description: An anomalously modified PP-91 exhibiting impossible ballistic characteristics - reduced weight, increased rate of fire, and supernatural accuracy. Handle with extreme caution.
+  description: Скорострельный пистолет-пулемёт для тесных коридоров станций.
   components:
   - type: Item
     size: Small

@@ -63,7 +63,7 @@
   parent: STBaseWeaponRifleAKS74
   id: STWeaponRifleAKS74
   name: AKS-74
-  description: classical folding assault rifle chambered in 5.45x39mm. Main weapon of military and stalkers in the Zone. Reliable as hammer but requires skill for accurate fire
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: Sprite
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/aks74.rsi
@@ -123,7 +123,7 @@
   parent: STBaseWeaponRifleAKS74
   id: STWeaponRifleAK74M
   name: AK-74M "Modern"
-  description: Modern modification with polymer furniture and optics rail. Valued in the Zone for versatility and improved ergonomics.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: GunWieldBonus
     minAngle: -45
@@ -136,9 +136,9 @@
     projectileSpeed: 60
     fireRate: 6.5
   - type: Clothing
-    sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/ak74m.rsi
   - type: Item
-    sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/ak74m.rsi
   - type: Sprite
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
   - type: STWeaponDamageFalloff
@@ -150,15 +150,15 @@
   parent: STBaseWeaponRifleAKS74
   id: STWeaponRifleSaiga545
   name: saiga 5.45 "Hunter"
-  description: Civilian version of AK-74M with fixed stock. Popular among stalkers for reliability and ammo availability.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: GunWieldBonus
     minAngle: -40
     maxAngle: -40
   - type: Clothing
-    sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/ak74m.rsi
   - type: Item
-    sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/ak74m.rsi
   - type: Sprite
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/ak74m.rsi
   - type: Gun
@@ -180,7 +180,7 @@
   parent: STWeaponRifleSaiga545
   id: STWeaponRifleSaiga545Auto
   name: saiga 5.45 "Hunter"
-  description: Civilian version of AK-74M with fixed stock. Popular among stalkers for reliability and ammo availability.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: Gun
     minAngle: 45
@@ -199,7 +199,7 @@
   id: STWeaponRifleA545
   name: A-545 "Balalaika"
   suffix: ST, Кастомка
-  description: Assault rifle with balanced recoil system. Rare in the Zone, usually comes with military expeditions. Nicknamed 'Balalaika' for distinctive sound.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/A-545.rsi
@@ -232,7 +232,7 @@
   parent: STBaseWeaponRifleAKS74
   id: STWeaponRifleAKS74Green
   name: AKS-74 (Forest)
-  description: Variant with green polymer furniture. Ideal for operations in northern forest areas of the Zone.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aks74-green.rsi
@@ -245,7 +245,7 @@
   id: STWeaponRifleZastavaM92
   name: Zastava M92
   suffix: ST, Кастомка
-  description: Yugoslav and Serbian assault rifle. Variant of the Zastava M85 assault rifle chambered for the 7.62 × 39 mm cartridge. It has a recoil capacitor, a PS-2 sight, and a handle.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/zastava_m92.rsi
@@ -351,7 +351,7 @@
   parent: STBaseWeaponRifleAKS74U
   id: STWeaponRifleAKS74USERAPH
   name: Мученик
-  description: Неподлежащие ремонту АК и АКСу обретают новую жизнь, проходя через руки техников Братства Серафимов, превращаясь в оружие Мучеников Братства. Ненадежное, не точное и не эффективное, но все же его используют Серафимы-Смертники дабы вступить в последнюю схватку во имя своего Бога.
+  description: Неподлежащие ремонту АК и АКСу обретают новую жизнь, проходя через руки техников Братства Серафимов, превращаясь в оружие Мучеников Братства.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/aks74u-seraph.rsi
@@ -365,7 +365,7 @@
   id: STWeaponRifleAM17
   name: AM-17
   suffix: ST, Кастомка
-  description: Russian compact assault rifle developed by the Kalashnikov Concern. This rifle was created to replace the AKS-74U assault rifles in special forces of the Russian Armed Forces and the Ministry of Internal Affairs.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: GunWieldBonus
     minAngle: -45
@@ -394,7 +394,7 @@
   id: STWeaponRifleVelociraptor
   name: Velociraptor .300
   suffix: ST
-  description: Специальная модификация на базе автомата АК под патрон .300 Blackout производства компании Aklys Defense. В ней стандартный ствол заменен на модифицированный ствол с интегральным глушителем, что позволило добиться существенного снижения звуковой сигнатуры.
+  description: Специальная модификация на базе автомата АК под патрон .300 Blackout производства компании Aklys Defense.
   components:
   - type: GunWieldBonus
     minAngle: -45
@@ -452,7 +452,7 @@
   suffix: ST
   parent: STBaseWeaponRifle
   id: STWeaponRifleStalkerAK105SwampThing
-  description: АК-105 — автомат Калашникова «сотой серии» малогабаритный. Разработан под патрон 5,45х39 мм для российской армии и правоохранительных органов. Этот автомат модифицирован под нужды Чистого Неба и используется оперативниками группировки в самых разных уголках Зоны.
+  description: АК-105 - автомат Калашникова сотой серии малогабаритный. Разработан под патрон 5,45х39 мм для российской армии и правоохранительных органов.
   components:
   - type: GunWieldBonus
     minAngle: -40

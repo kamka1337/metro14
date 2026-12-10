@@ -49,9 +49,7 @@
   - type: MobStateActions
     actions:
       Critical:
-      - ActionCritSuccumb
       - ActionCritFakeDeath
-      - ActionCritLastWords
   - type: ReplacementAccent
     accent: genericAggressive
   - type: MovementSpeedModifier # Slightly faster than regular mobs

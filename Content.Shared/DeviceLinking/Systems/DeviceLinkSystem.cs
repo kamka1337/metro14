@@ -157,7 +157,7 @@ public sealed partial class DeviceLinkSystem : EntitySystem
         {
             if (_deviceLinkSourceQuery.TryComp(sourceUid, out var source))
                 RemoveSinkFromSourceInternal((sourceUid, source), sink);
-            else if (!EntityManager.ShuttingDown)
+            else if (!EntityManager.ShuttingDown && Exists(sourceUid) && !TerminatingOrDeleted(sourceUid))
                 Log.Error($"Device sink {ToPrettyString(sink)} source list contains invalid entity: {ToPrettyString(sourceUid)}");
         }
     }

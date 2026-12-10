@@ -3,7 +3,7 @@
   parent: STBaseWeaponGun
   id: STBaseWeaponSniper
   name: sniper
-  description: A rooty tooty point and shooty.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.
   suffix: Weapon, Sniper
   components:
   - type: Sprite

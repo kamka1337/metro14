@@ -64,14 +64,14 @@
   parent: STBaseWeaponSniperVSS
   id: STWeaponSniperVSS
   name: VSS Vintorez
-  description: «Special Sniper Rifle» is designed for silent and flameless sniper shooting during special operations when it is necessary to keep the shooter's position secret. Its ammunition provides high armor-piercing and stopping effects; in addition, this weapon is equipped with an integrated silencer and optics. Despite the small-capacity magazine, it is highly valued by stalkers.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.
 
 - type: entity
   parent: STBaseWeaponSniperVSS
   id: STWeaponSniperVSSOracle
   name: VSS Vintorez (Oracle)
   suffix: ST, Кастомка
-  description: Carefully modified version of the Air Force “Vintorez” with improved characteristics and appearance. There are many marks and various scuffs on the rifle, as well as traces of careful care.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Snipers/VSS/swamp.rsi
@@ -85,7 +85,7 @@
   id: STWeaponSniperHK417
   name: HK417
   suffix: ST, Кастомка
-  description: The Marksman rifle is a 7.62x51 mm rifle based on the HK416.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Snipers/hk417.rsi
@@ -135,7 +135,7 @@
   id: STWeaponSniperVSK94
   name: VSK-94
   suffix: ST, Кастомка
-  description: A Russian sniper rifle based on the 9A-91 small-sized assault rifle developed by the Tula Design Bureau.
+  description: Снайперская винтовка для точной стрельбы на длинных перегонах.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Snipers/inhands/VSK.rsi

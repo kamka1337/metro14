@@ -60,13 +60,13 @@
   parent: STBaseWeaponSMGMP5
   id: STWeaponSMGMP5
   name: H&K MP-5
-  description: The legendary Heckler & Koch MP-5 submachine gun chambered in 9x19mm Parabellum. Renowned for its precision and reliability, it remains a favorite among Zone operatives despite newer designs.
+  description: Скорострельный пистолет-пулемёт для тесных коридоров станций.
 
 - type: entity
   parent: STBaseWeaponSMGMP5
   id: STWeaponSMGMP5Celebra
   name: H&K MP-5 "Celebra"
-  description: Custom MP-5 variant with distinctive Poisk faction markings. Features unique blue finish while maintaining all the reliability of the original design.
+  description: Скорострельный пистолет-пулемёт для тесных коридоров станций.
   components:
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/SMGs/mp5/mp5Selebra.rsi
@@ -102,13 +102,13 @@
   parent: STBaseWeaponSMGVector9
   id: STWeaponSMGVector9
   name: KRISS Vector 9mm
-  description: Next-generation submachine gun with unique delayed blowback system delivering exceptional controllability during high-rate fire. Chambered in 9x19mm Parabellum.
+  description: Скорострельный пистолет-пулемёт для тесных коридоров станций.
 
 - type: entity
   parent: STBaseWeaponSMGVector9
   id: STWeaponSMGVector9Black
   name: KRISS Vector 9mm (Black)
-  description: Tactical black variant maintaining all advanced recoil mitigation features in sleek low-visibility package.
+  description: Скорострельный пистолет-пулемёт для тесных коридоров станций.
   components:
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/SMGs/vector_black.rsi
@@ -122,7 +122,7 @@
   parent: STBaseWeaponSMGVector9
   id: STWeaponSMGVector9Forest
   name: KRISS Vector 9mm (Forest Camo)
-  description: Woodland camouflage version optimized for northern forested areas of the Zone.
+  description: Скорострельный пистолет-пулемёт для тесных коридоров станций.
   components:
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/SMGs/vector_forest.rsi

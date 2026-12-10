@@ -32,13 +32,13 @@
   parent: STBaseWeaponShotgunSawedOf
   id: STWeaponShotgunSawedOf
   name: Sawed-off Shotgun
-  description: Crudely shortened double-barreled shotgun. The weapon of choice for rookie stalkers - cheap, angry and fits under a trenchcoat. Only effective point-blank.
+  description: Дробовик для ближней дистанции, эффективен против мутантов.
 
 - type: entity
   parent: STBaseWeaponShotgunSawedOf
   id: STWeaponShotgunSawedOfAnomaly
   name: Anomalous Sawed-off
-  description: Anomaly-tainted sawed-off shotgun. Barrels glow faintly and capacity defies physics. 'The Zone loves to distort even simple weapons'.
+  description: Дробовик для ближней дистанции, эффективен против мутантов.
   components:
   - type: Item
     size: Normal

@@ -23,6 +23,11 @@
   id: STClothingOuterBase
   suffix: ST
   abstract: true
+  components:
+  - type: Clothing
+    equipDelay: 5
+    unequipDelay: 5
+    equipWhileMoving: true
 - type: entity
   parent: ClothingMaskGas
   id: STClothingMaskGas
@@ -42,6 +47,11 @@
   id: STClothingOuterBaseLarge
   suffix: ST
   abstract: true
+  components:
+  - type: Clothing
+    equipDelay: 5
+    unequipDelay: 5
+    equipWhileMoving: true
 - type: entity
   parent: STClothingOuterBaseLarge
   id: STClothingOuterBaseLargeToggleable
@@ -57,6 +67,11 @@
   id: STClothingOuterArmorBodyBase
   abstract: true
   suffix: ST
+  components:
+  - type: Clothing
+    equipDelay: 5
+    unequipDelay: 5
+    equipWhileMoving: true
 
 - type: entity
   parent: STClothingOuterArmorBodyBase
@@ -296,6 +311,10 @@
   suffix: ST
   abstract: true
   components:
+    - type: Clothing
+      equipDelay: 5
+      unequipDelay: 5
+      equipWhileMoving: true
     - type: ClothingSpeedModifier
       walkModifier: 1
       sprintModifier: 1

@@ -38,11 +38,6 @@ public sealed partial class CritMobActionsSystem : EntitySystem
 
     private void OnSuccumb(EntityUid uid, MobStateActionsComponent component, CritSuccumbEvent args)
     {
-        if (!TryComp<ActorComponent>(uid, out var actor) || !_mobState.IsCritical(uid))
-            return;
-
-        _host.ExecuteCommand(actor.PlayerSession, "ghost");
-        args.Handled = true;
     }
 
     private void OnFakeDeath(EntityUid uid, MobStateActionsComponent component, CritFakeDeathEvent args)
@@ -61,31 +56,5 @@ public sealed partial class CritMobActionsSystem : EntitySystem
 
     private void OnLastWords(EntityUid uid, MobStateActionsComponent component, CritLastWordsEvent args)
     {
-        if (!TryComp<ActorComponent>(uid, out var actor))
-            return;
-
-        _quickDialog.OpenDialog(actor.PlayerSession, Loc.GetString("action-name-crit-last-words"), "",
-            (string lastWords) =>
-            {
-                // if a person is gibbed/deleted, they can't say last words
-                if (Deleted(uid))
-                    return;
-
-                // Intentionally does not check for muteness
-                if (actor.PlayerSession.AttachedEntity != uid
-                    || !_mobState.IsCritical(uid))
-                    return;
-
-                if (lastWords.Length > MaxLastWordsLength)
-                {
-                    lastWords = lastWords.Substring(0, MaxLastWordsLength);
-                }
-                lastWords += "...";
-
-                _chat.TrySendInGameICMessage(uid, lastWords, InGameICChatType.Whisper, ChatTransmitRange.Normal, checkRadioPrefix: false, ignoreActionBlocker: true);
-                _host.ExecuteCommand(actor.PlayerSession, "ghost");
-            });
-
-        args.Handled = true;
     }
 }

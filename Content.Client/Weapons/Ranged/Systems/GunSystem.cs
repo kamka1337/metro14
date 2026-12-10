@@ -4,6 +4,7 @@ using Content.Client.Animations;
 using Content.Client.Clickable;
 using Content.Client.Items;
 using Content.Client.Weapons.Ranged.Components;
+using Content.Shared._Zona14.Weapon.Effects;
 using Content.Shared.Camera;
 using Content.Shared.CCVar;
 using Content.Shared.CombatMode;
@@ -269,6 +270,8 @@ public sealed partial class GunSystem : SharedGunSystem
 
                     if (IsClientSide(ent!.Value))
                         Del(ent.Value);
+                    else if (cartridge.DeleteOnSpawn)
+                        RemoveShootable(ent.Value);
 
                     break;
                 case AmmoComponent newAmmo:
@@ -309,6 +312,10 @@ public sealed partial class GunSystem : SharedGunSystem
             return;
         }
 
+        // Zona14: Notify gunshot smoke/effect systems on the gun entity.
+        var gunEffectEv = new STGunshotMuzzleEffectEvent(message.Angle, tracked);
+        RaiseLocalEvent(gunUid, ref gunEffectEv);
+
         var gunXform = Transform(gunUid);
         var gridUid = gunXform.GridUid;
         EntityCoordinates coordinates;
@@ -336,9 +343,9 @@ public sealed partial class GunSystem : SharedGunSystem
             track.Offset = Vector2.UnitX / 2f;
         }
 
-        var lifetime = 0.4f;
+        var lifetime = 0.05f;
 
-        if (TryComp<TimedDespawnComponent>(gunUid, out var despawn))
+        if (TryComp<TimedDespawnComponent>(ent, out var despawn))
         {
             lifetime = despawn.Lifetime;
         }

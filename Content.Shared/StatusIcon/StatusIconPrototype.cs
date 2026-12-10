@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared.Stealth.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
@@ -25,6 +26,12 @@ public partial class StatusIconData : IComparable<StatusIconData>
     /// </summary>
     [DataField]
     public int Priority = 10;
+
+    /// <summary>
+    /// Scale multiplier applied when rendering the icon.
+    /// </summary>
+    [DataField]
+    public Vector2 Scale = Vector2.One;
 
     /// <summary>
     /// Whether or not to hide the icon to ghosts

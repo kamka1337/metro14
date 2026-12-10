@@ -2,7 +2,7 @@
   parent: STBaseWeaponGameRevolver
   id: WeaponGameRevolverMateba
   name: Game Mateba
-  description: The iconic sidearm of the dreaded death squads. Uses .44 Remington Magnum ammo.
+  description: Безотказный револьвер для самообороны в туннелях.
   suffix: ST, Revolver
   components:
   - type: Sprite
@@ -36,7 +36,7 @@
   parent: WeaponGameRevolverMateba
   id: WeaponRevolverJoker
   name: Mateba Joker
-  description: A modified version of the "Mateba Autorevolver" revolver used by anomalists as a Joker in their sleeve. Uses .44 Remington Magnum ammunition.
+  description: Безотказный револьвер для самообороны в туннелях.
   suffix: ST, Revolver, Anomalists
   components:
   - type: Sprite

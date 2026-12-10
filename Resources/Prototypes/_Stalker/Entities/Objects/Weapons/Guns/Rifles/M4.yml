@@ -80,14 +80,14 @@
   parent: STBaseWeaponRifleM4
   id: STWeaponRifleM4
   name: Colt M4 "Cobra"
-  description: American assault rifle that became an icon of modern warfare. Appears in the Zone with western mercenaries and military expeditions. Lightweight, accurate and reliable in any conditions.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
 
 - type: entity
   parent: STBaseWeaponRifleM4
   id: STWeaponRifleHK416
   name: HK416
   suffix: ST, Кастомка
-  description: German M4 upgrade with G36's gas system. Considered a weapon of true professionals in the Zone - silent and lethal. Rumored to use special armor-piercing rounds.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: GunWieldBonus
     minAngle: -48
@@ -118,7 +118,7 @@
   parent: STBaseWeaponRifleM4
   id: STWeaponRifleLR300v1
   name: LR-300
-  description: Лёгкая винтовка с дальностью эффективного огня до 300 метров. Благодаря исключительно ровному спуску, высокой эргономике и небольшому весу данное оружие отличается высокой точностью боя, хотя высокая чувствительность к загрязнению делает её не всегда пригодной для использования в сложных полевых условиях.
+  description: Лёгкая винтовка с дальностью эффективного огня до 300 метров.
   components:
   - type: GunWieldBonus
     minAngle: -45
@@ -151,7 +151,7 @@
   parent: STWeaponRifleLR300v1
   id: STWeaponRifleLR300v2
   name: LR-300
-  description: Новая ступень в развитии семейства знаменитой М-16. Благодаря исключительно ровному спуску, высокой эргономике и небольшому весу данное оружие отличается высокой точностью боя, хотя высокая чувствительность к загрязнению делает его малопригодным для использования в сложных условиях.
+  description: Новая ступень в развитии семейства знаменитой М-16.
   components:
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/lr-300-alt.rsi
@@ -167,7 +167,7 @@
   parent: STWeaponRifleLR300v1
   id: STWeaponRifleLR300White
   name: LR-300
-  description: Новая ступень в развитии семейства знаменитой М-16. Благодаря исключительно ровному спуску, высокой эргономике и небольшому весу данное оружие отличается высокой точностью боя, хотя высокая чувствительность к загрязнению делает его малопригодным для использования в сложных условиях.
+  description: Новая ступень в развитии семейства знаменитой М-16.
   components:
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/lr-300-white.rsi
@@ -181,7 +181,7 @@
   id: STWeaponRifleSCARL
   name: SCAR-L
   suffix: ST, Кастомка
-  description: Belgian battle rifle chambered in 5.56 NATO. Rare in the Zone, mostly used by western mercenaries. Powerful but maintenance-heavy weapon.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: GunWieldBonus
     minAngle: -45

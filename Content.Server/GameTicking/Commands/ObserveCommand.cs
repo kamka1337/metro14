@@ -17,36 +17,7 @@ namespace Content.Server.GameTicking.Commands
 
         public void Execute(IConsoleShell shell, string argStr, string[] args)
         {
-            if (shell.Player is not { } player)
-            {
-                shell.WriteError(Loc.GetString("shell-cannot-run-command-from-server"));
-                return;
-            }
-
-            var ticker = _e.System<ServerGameTicker>();
-
-            if (ticker.RunLevel == GameRunLevel.PreRoundLobby)
-            {
-                shell.WriteError("Wait until the round starts.");
-                return;
-            }
-
-            var isAdminCommand = args.Length > 0 && args[0].ToLower() == "admin";
-
-            if (!isAdminCommand && _adminManager.IsAdmin(player))
-            {
-                _adminManager.DeAdmin(player);
-            }
-
-            if (ticker.PlayerGameStatuses.TryGetValue(player.UserId, out var status) &&
-                status != PlayerGameStatus.JoinedGame)
-            {
-                ticker.JoinAsObserver(player);
-            }
-            else
-            {
-                shell.WriteError($"{player.Name} is not in the lobby.   This incident will be reported.");
-            }
+            shell.WriteError("Observing is disabled.");
         }
     }
 }

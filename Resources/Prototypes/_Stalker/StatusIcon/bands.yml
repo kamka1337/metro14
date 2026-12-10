@@ -1,0 +1,23 @@
+- type: statusIcon
+  id: fourth
+  isShaded: true
+  priority: 12
+  scale: 0.375, 0.375
+  showTo:
+    components:
+    - Bands
+  icon:
+    sprite: /Textures/_Metro/Interface/Factions/fourth.rsi
+    state: icon
+
+- type: statusIcon
+  id: redline
+  isShaded: true
+  priority: 12
+  scale: 0.375, 0.375
+  showTo:
+    components:
+    - Bands
+  icon:
+    sprite: /Textures/_Metro/Interface/Factions/redline.rsi
+    state: icon

@@ -79,7 +79,7 @@
   parent: STBaseWeaponShotgunSaiga12
   id: STWeaponShotgunSaiga12Auto
   name: Saiga-12
-  description: Semi-automatic AK-based shotgun, favored by stalkers for its reliability and firepower. Chambered in 12 gauge, perfect for close-quarters mutant encounters.
+  description: Дробовик для ближней дистанции, эффективен против мутантов.
   components:
   - type: Gun
     selectedMode: FullAuto
@@ -91,13 +91,13 @@
   parent: STBaseWeaponShotgunSaiga12
   id: STWeaponShotgunSaiga12
   name: Saiga-12
-  description: Semi-automatic AK-based shotgun, favored by stalkers for its reliability and firepower. Chambered in 12 gauge, perfect for close-quarters mutant encounters.
+  description: Дробовик для ближней дистанции, эффективен против мутантов.
 
 - type: entity
   parent: STWeaponShotgunSaiga12
   id: STWeaponShotgunSaiga12Seraphim
   name: Saiga-12 "Seraphim"
-  description: Lightweight Saiga-12 variant with Seraphim faction camouflage. Retains all original advantages while offering improved ergonomics.
+  description: Дробовик для ближней дистанции, эффективен против мутантов.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Shotguns/saiga/saiga-sera.rsi

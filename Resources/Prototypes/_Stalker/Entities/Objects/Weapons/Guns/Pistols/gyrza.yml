@@ -3,7 +3,7 @@
   parent: STBaseWeaponPistol
   id: WeaponPistolGyrzaTactikal
   suffix: ST, Кастомка
-  description: Пистолет, разработанный для силовых подразделений специального назначения по программе НИОКР «Грач».
+  description: Пистолет, разработанный для силовых подразделений специального назначения по программе НИОКР Грач.
   components:
     - type: Sprite
       scale: 0.8, 0.8

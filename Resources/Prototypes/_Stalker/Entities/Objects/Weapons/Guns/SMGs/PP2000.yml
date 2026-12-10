@@ -60,13 +60,13 @@
   parent: STBaseWeaponSMGPP2000
   id: STWeaponSMGPP2000
   name: PP-2000
-  description: A Russian 9mm submachine gun developed by a team of designers at the Tula Instrument-Making Design Bureau.
+  description: Скорострельный пистолет-пулемёт для тесных коридоров станций.
 
 - type: entity
   parent: STBaseWeaponSMGPP2000
   id: STWeaponSMGOTS126
   name: OTS-126
-  description: Civilian version of the PP-2000.
+  description: Скорострельный пистолет-пулемёт для тесных коридоров станций.
   components:
   - type: GunWieldBonus
     minAngle: -45

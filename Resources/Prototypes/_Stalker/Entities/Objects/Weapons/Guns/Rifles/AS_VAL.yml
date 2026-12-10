@@ -60,13 +60,13 @@
   parent: STBaseWeaponRifleASVAL
   id: STWeaponRifleASVAL
   name: AS-VAL
-  description: This weapon was created on the basis of the special sniper rifle VSS "Vintorez" as a silent weapon for special forces. It allows the shooter to effectively fire at an enemy protected by a bulletproof vest, without revealing his position. One of the main features is the use of an integrated silencer and 9 × 39 mm cartridges with a heavy bullet.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
 
 - type: entity
   parent: STBaseWeaponRifleASVAL
   id: STWeaponRifleASVALSelebra
   name: AS-VAL "Selebra"
-  description: Custom AS VAL with "Poisk" camouflage pattern. Often used by experienced lone stalkers who prefer to work quietly and efficiently.
+  description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/val_poisk.rsi

@@ -3,7 +3,7 @@
   parent: STBaseWeaponGun
   id: STBaseWeaponSMG
   name: smg
-  description: A rooty tooty point and shooty.
+  description: Скорострельный пистолет-пулемёт для тесных коридоров станций.
   suffix: Weapon, SMG
   components:
   - type: Clothing

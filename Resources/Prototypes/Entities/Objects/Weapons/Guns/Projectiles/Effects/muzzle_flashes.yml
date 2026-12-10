@@ -10,7 +10,7 @@
       sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
       state: muzzle_bullet
   - type: TimedDespawn
-    lifetime: 0.4
+    lifetime: 0.05
   - type: Tag
     tags:
     - HideContextMenu

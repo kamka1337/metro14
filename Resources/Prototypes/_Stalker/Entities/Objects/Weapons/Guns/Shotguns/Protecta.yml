@@ -30,14 +30,14 @@
   parent: STBaseWeaponShotgunProtecta
   id: STWeaponShotgunProtecta
   name: Protecta Revolver Shotgun
-  description: South African revolver-type shotgun with 12-round capacity. A rarity in the Zone, likely smuggled via black market. Powerful and unusual choice for eccentric stalkers.
+  description: Дробовик для ближней дистанции, эффективен против мутантов.
 
 - type: entity
   parent: STBaseWeaponShotgunProtecta
   id: STweaponShotgunPRETecta
   name: Protecta "Stalker"
   suffix: ST, Кастомка
-  description: Modified Protecta with wooden stock and cloth wraps. Zone craftsmen attempted to adapt this exotic weapon for local conditions.
+  description: Дробовик для ближней дистанции, эффективен против мутантов.
   components:
     - type: Sprite
       sprite: _Stalker/Objects/Weapons/Guns/Shotguns/pRetecta.rsi

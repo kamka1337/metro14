@@ -1,6 +1,6 @@
 ent-WeaponGameRevolverMateba = Game Mateba
-    .desc = The iconic sidearm of the dreaded death squads. Uses .44 Remington Magnum ammo.
+    .desc = Безотказный револьвер для самообороны в туннелях.
     .suffix = ST, Revolver
 ent-WeaponRevolverJoker = Mateba Joker
-    .desc = A modified version of the "Mateba Autorevolver" revolver used by anomalists as a Joker in their sleeve. Uses .44 Remington Magnum ammunition.
+    .desc = Безотказный револьвер для самообороны в туннелях.
     .suffix = ST, Revolver, Anomalists

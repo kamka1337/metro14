@@ -1,3 +1,3 @@
 ent-STBaseWeaponGameRevolver = STBaseWeaponGameRevolver
-    .desc = A rooty tooty point and shooty.
+    .desc = Безотказный револьвер для самообороны в туннелях.
     .suffix = ST, Revolver, револьвер

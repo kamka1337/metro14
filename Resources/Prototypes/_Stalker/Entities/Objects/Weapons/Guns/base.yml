@@ -10,8 +10,11 @@
   # without this, YOU CAN add modules but NO EFFECT
   - type: Clothing
     equipDelay: 1
+    unequipDelay: 4
+    equipWhileMoving: true
     slots:
     - Back
+    - Back2
     - SuitStorage
     quickEquip: false
   - type: Item
@@ -58,3 +61,8 @@
     magState: mag
     steps: 1
     zeroVisible: true
+  - type: STGunshotSmoke
+    effectProto: STEffectGunshotSmokeAKM
+    secondaryEffectProto: STEffectGunshotSmokeWisp
+    muzzleOffset: 0.56
+    secondaryOffset: 0.44

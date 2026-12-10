@@ -10,6 +10,9 @@
   - type: Item
     size: Colossal
   - type: Clothing
+    equipDelay: 5
+    unequipDelay: 5
+    equipWhileMoving: true
     quickEquip: false
     slots:
     - back
