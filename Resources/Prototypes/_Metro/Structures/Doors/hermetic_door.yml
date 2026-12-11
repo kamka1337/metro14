@@ -1,0 +1,98 @@
+- type: entity
+  id: MetroHermeticDoor
+  name: гермозатвор
+  description: Массивный стальной гермозатвор метро. Открывается только с пульта или кнопки.
+  suffix: Metro14
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Rotatable
+  - type: Clickable
+  - type: InteractionOutline
+  - type: AnimationPlayer
+  - type: Sprite
+    noRot: false
+    sprite: _Metro/Structures/Doors/hermetic_door.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.5,-0.45,1.5,0.45"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - AirlockLayer
+  - type: Door
+    bumpOpen: false
+    clickOpen: false
+    canPry: false
+    closeTimeOne: 0.05
+    closeTimeTwo: 1.8
+    openTimeOne: 1.8
+    openTimeTwo: 0.05
+    openingAnimationTime: 1.8
+    closingAnimationTime: 1.8
+    crushDamage:
+      types:
+        Blunt: 30
+    openSound:
+      path: /Audio/Machines/blastdoor.ogg
+    closeSound:
+      path: /Audio/Machines/blastdoor.ogg
+  - type: Occluder
+    polygon:
+    - -1.5, 0.5
+    - 1.5, 0.5
+    - 1.5, -0.5
+    - -1.5, -0.5
+  - type: Appearance
+  - type: RadiationBlocker
+    resistance: 10
+  - type: Airtight
+  - type: DoorSignalControl
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+  - type: WirelessNetwork
+    range: 200
+  - type: DeviceLinkSink
+    ports:
+    - Toggle
+    - Open
+    - Close
+
+- type: entity
+  id: MetroHermeticDoorButton
+  parent: BaseWallmount
+  name: кнопка гермозатвора
+  description: Кнопка управления гермозатвором. Соединяется мультитулом.
+  suffix: Metro14
+  components:
+  - type: Sprite
+    sprite: _Metro/Structures/Wallmounts/hermetic_button.rsi
+    state: on
+  - type: Clickable
+  - type: InteractionOutline
+  - type: SignalSwitch
+    onPort: Pressed
+    offPort: Pressed
+    statusPort: Pressed
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+  - type: WirelessNetwork
+    range: 200
+  - type: DeviceLinkSource
+    ports:
+    - Pressed
+    lastSignals:
+      Pressed: false
+  - type: UseDelay
+    delay: 1.0
