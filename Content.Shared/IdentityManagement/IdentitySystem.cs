@@ -1,4 +1,6 @@
+using Content.Shared._Stalker_EN.AnonymousAlias;
 using Content.Shared.Access.Systems;
+using Robust.Shared.Utility;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Clothing;
 using Content.Shared.CriminalRecords.Systems;
@@ -243,6 +245,15 @@ public sealed partial class IdentitySystem : EntitySystem
         var ev = new SeeIdentityAttemptEvent();
 
         RaiseLocalEvent(target, ev);
+        if (ev.Cancelled &&
+            ev.NameOverride == null &&
+            representation.PresumedName == null &&
+            TryComp<STAnonymousAliasComponent>(target, out var alias) &&
+            !string.IsNullOrEmpty(alias.Alias))
+        {
+            return FormattedMessage.EscapeText(alias.Alias);
+        }
+
         return representation.ToStringKnown(!ev.Cancelled, ev.NameOverride);
     }
 

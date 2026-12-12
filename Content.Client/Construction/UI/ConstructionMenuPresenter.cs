@@ -184,7 +184,7 @@ namespace Content.Client.Construction.UI
 
             foreach (var recipe in _prototypeManager.EnumeratePrototypes<ConstructionPrototype>())
             {
-                if (recipe.Hide)
+                if (recipe.Hide || (!recipe.ID.StartsWith("ST") && !recipe.ID.StartsWith("Metro")))
                     continue;
 
                 if (_playerManager.LocalSession == null
@@ -401,6 +401,9 @@ namespace Content.Client.Construction.UI
 
             foreach (var prototype in _prototypeManager.EnumeratePrototypes<ConstructionPrototype>())
             {
+                if (prototype.Hide || (!prototype.ID.StartsWith("ST") && !prototype.ID.StartsWith("Metro")))
+                    continue;
+
                 var category = prototype.Category;
 
                 if (!string.IsNullOrEmpty(category))

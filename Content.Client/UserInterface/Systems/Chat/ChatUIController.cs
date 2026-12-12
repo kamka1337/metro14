@@ -14,7 +14,9 @@ using Content.Client.Mind;
 using Content.Client.UserInterface.Screens;
 using Content.Client.UserInterface.Systems.Chat.Widgets;
 using Content.Client.UserInterface.Systems.Gameplay;
+using Content.Shared._Stalker_EN.AnonymousAlias;
 using Content.Shared.Administration;
+using Content.Shared.IdentityManagement.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.Codewords;
@@ -828,8 +830,20 @@ public sealed partial class ChatUIController : UIController
         // color the name unless it's something like "the old man"
         if ((msg.Channel == ChatChannel.Local || msg.Channel == ChatChannel.Whisper) && _chatNameColorsEnabled)
         {
-            var grammar = _ent.GetComponentOrNull<GrammarComponent>(_ent.GetEntity(msg.SenderEntity));
-            if (grammar != null && grammar.ProperNoun == true)
+            var senderEnt = _ent.GetEntity(msg.SenderEntity);
+            var grammar = _ent.GetComponentOrNull<GrammarComponent>(senderEnt);
+            if (_ent.TryGetComponent<STAnonymousAliasComponent>(senderEnt, out var aliasComp)
+                && aliasComp.AliasColor != null
+                && !string.IsNullOrEmpty(aliasComp.Alias)
+                && _ent.TryGetComponent<IdentityComponent>(senderEnt, out var identity)
+                && identity.IdentityEntitySlot?.ContainedEntity is { } identEnt
+                && _ent.TryGetComponent<GrammarComponent>(identEnt, out var identGrammar)
+                && identGrammar.ProperNoun == false)
+            {
+                msg.WrappedMessage = SharedChatSystem.InjectTagInsideTag(
+                    msg, "Name", "color", aliasComp.AliasColor.Value.ToHex());
+            }
+            else if (grammar != null && grammar.ProperNoun == true)
                 msg.WrappedMessage = SharedChatSystem.InjectTagInsideTag(msg, "Name", "color", GetNameColor(SharedChatSystem.GetStringInsideTag(msg, "Name")));
         }
 

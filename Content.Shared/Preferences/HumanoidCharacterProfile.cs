@@ -101,6 +101,30 @@ namespace Content.Shared.Preferences
         [DataField]
         public Gender Gender { get; private set; } = Gender.Male;
 
+        [DataField]
+        public string STAliasAdjective { get; set; } = string.Empty;
+
+        [DataField]
+        public string STAliasNoun { get; set; } = string.Empty;
+
+        [DataField]
+        public string STAliasColor { get; set; } = string.Empty;
+
+        public HumanoidCharacterProfile WithSTAliasAdjective(string adjective)
+        {
+            return new(this) { STAliasAdjective = adjective };
+        }
+
+        public HumanoidCharacterProfile WithSTAliasNoun(string noun)
+        {
+            return new(this) { STAliasNoun = noun };
+        }
+
+        public HumanoidCharacterProfile WithSTAliasColor(string color)
+        {
+            return new(this) { STAliasColor = color };
+        }
+
         /// <summary>
         /// Stores markings, eye colors, etc for the profile.
         /// </summary>

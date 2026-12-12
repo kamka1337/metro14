@@ -21,6 +21,12 @@
   - type: Icon
     sprite: _Stalker/Structures/sandbags.rsi
     state: full
+  - type: IconSmooth
+    key: sandbag
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ sandbag ]
+      base: state_
   - type: STProjectilePassThrough
     pointBlankRange: 1.5
     pointBlankChance: 1.0

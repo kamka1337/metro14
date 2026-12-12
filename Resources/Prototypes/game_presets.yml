@@ -79,8 +79,7 @@
   name: extended-title
   showInVote: true
   description: extended-description
-  rules:
-    - BasicRoundstartVariation
+  rules: []
 
 - type: gamePreset
   id: Extended
@@ -90,8 +89,7 @@
   name: extended-title
   showInVote: false #2boring2vote
   description: extended-description
-  rules:
-  - BasicRoundstartVariation
+  rules: []
 
 - type: gamePreset
   id: Greenshift

@@ -1,7 +1,7 @@
 - type: entity
   id: MetroHermeticDoor
   name: гермозатвор
-  description: Массивный стальной гермозатвор метро. Открывается только с пульта или кнопки.
+  description: Массивный стальной гермозатвор метро.
   suffix: Metro14
   placement:
     mode: SnapgridCenter
@@ -36,18 +36,18 @@
     clickOpen: false
     canPry: false
     closeTimeOne: 0.05
-    closeTimeTwo: 1.8
-    openTimeOne: 1.8
+    closeTimeTwo: 9.95
+    openTimeOne: 9.95
     openTimeTwo: 0.05
-    openingAnimationTime: 1.8
-    closingAnimationTime: 1.8
+    openingAnimationTime: 10.0
+    closingAnimationTime: 10.0
     crushDamage:
       types:
         Blunt: 30
     openSound:
-      path: /Audio/Machines/blastdoor.ogg
+      path: /Audio/Effects/hydraulic_press.ogg
     closeSound:
-      path: /Audio/Machines/blastdoor.ogg
+      path: /Audio/Effects/hydraulic_press.ogg
   - type: Occluder
     polygon:
     - -1.5, 0.5
@@ -59,10 +59,6 @@
     resistance: 10
   - type: Airtight
   - type: DoorSignalControl
-  - type: DeviceNetwork
-    deviceNetId: Wireless
-  - type: WirelessNetwork
-    range: 200
   - type: DeviceLinkSink
     ports:
     - Toggle
@@ -73,7 +69,7 @@
   id: MetroHermeticDoorButton
   parent: BaseWallmount
   name: кнопка гермозатвора
-  description: Кнопка управления гермозатвором. Соединяется мультитулом.
+  description: Кнопка управления гермозатвором.
   suffix: Metro14
   components:
   - type: Sprite
@@ -85,10 +81,6 @@
     onPort: Pressed
     offPort: Pressed
     statusPort: Pressed
-  - type: DeviceNetwork
-    deviceNetId: Wireless
-  - type: WirelessNetwork
-    range: 200
   - type: DeviceLinkSource
     ports:
     - Pressed
