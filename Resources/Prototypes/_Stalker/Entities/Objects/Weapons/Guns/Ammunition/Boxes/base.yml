@@ -6,6 +6,8 @@
   categories: [ HideSpawnMenu ]
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.5
   - type: BallisticAmmoProvider
     mayTransfer: true
     fillDelay: 0.2
@@ -35,6 +37,8 @@
   categories: [ HideSpawnMenu ]
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 20
   - type: BallisticAmmoProvider
     fillDelay: 0.2
     mayTransfer: true

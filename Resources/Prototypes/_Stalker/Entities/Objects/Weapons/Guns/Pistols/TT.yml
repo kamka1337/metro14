@@ -5,6 +5,8 @@
   suffix: ST
   description: Легендарный пистолет калибра 7.62х25, разработанный в СССР и прошедший множество войн.
   components:
+  - type: STWeight
+    self: 0.5
   - type: Sprite
     scale: 0.8, 0.8
     sprite: _Stalker/Objects/Weapons/Guns/Pistols/tt.rsi

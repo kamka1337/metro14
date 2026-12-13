@@ -5,6 +5,8 @@
   name: Ruger Redhawk .44 Magnum
   description: Шестизарядный надежный револьвер на калибре .44 Magnum. Имеет хорошую точность и малую отдачу, является популярным среди различных группировок.
   components:
+    - type: STWeight
+      self: 1.58
     - type: Sprite
       sprite: _Stalker/Objects/Weapons/Guns/Revolvers/ruger_redhawk_45acp.rsi
       scale: 0.9, 0.9

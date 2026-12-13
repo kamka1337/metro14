@@ -6,6 +6,8 @@
   id: STWeaponRifleStalkerAK12
   description: Данная модель является вершиной развития системы АК и отличается от предыдущих поколений продуманной эргономикой, адаптацией к всесуточному применению и повышенной точностью и кучностью стрельбы.
   components:
+  - type: STWeight
+    self: 3.5
   - type: GunWieldBonus
     minAngle: -45
     maxAngle: -50
@@ -84,6 +86,8 @@
   description: Вариация АК-12 под взводный ручной пулемёт.
   suffix: ST, Кастомка
   components:
+  - type: STWeight
+    self: 5
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/rpk16.rsi
   - type: Sprite

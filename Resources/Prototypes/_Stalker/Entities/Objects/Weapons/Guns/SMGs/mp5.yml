@@ -3,6 +3,8 @@
   parent: STBaseWeaponSMG
   id: STBaseWeaponSMGMP5
   components:
+  - type: STWeight
+    self: 3.1
   - type: GunWieldBonus
     minAngle: -40
     maxAngle: -45
@@ -81,6 +83,8 @@
   id: STBaseWeaponSMGVector9
   suffix: ST, Кастомка
   components:
+  - type: STWeight
+    self: 2
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/SMGs/vector.rsi
     shape:

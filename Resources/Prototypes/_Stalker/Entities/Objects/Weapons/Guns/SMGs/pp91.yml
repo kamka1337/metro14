@@ -3,6 +3,8 @@
   parent: STBaseWeaponSMG
   id: STBaseWeaponSMGPP91
   components:
+  - type: STWeight
+    self: 2.3
   - type: GunWieldBonus
     minAngle: -42
     maxAngle: -45
@@ -70,6 +72,8 @@
   name: PP-91 "Kedr" Anomalous
   description: Скорострельный пистолет-пулемёт для тесных коридоров станций.
   components:
+  - type: STWeight
+    self: -5
   - type: Item
     size: Small
     shape:

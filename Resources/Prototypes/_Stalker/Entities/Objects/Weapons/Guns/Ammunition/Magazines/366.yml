@@ -5,6 +5,8 @@
   parent: Base545Mag10
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.2
     - type: Tag
       tags:
         - MagazineVPO209

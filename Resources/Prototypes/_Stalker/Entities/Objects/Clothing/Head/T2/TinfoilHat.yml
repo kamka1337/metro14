@@ -6,6 +6,8 @@
   description: защищает от вышек 5G
   suffix: ST, T2, Env
   components:
+  - type: STWeight
+    self: 0.5
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/Head/Hats/tinfoil.rsi
   - type: Clothing

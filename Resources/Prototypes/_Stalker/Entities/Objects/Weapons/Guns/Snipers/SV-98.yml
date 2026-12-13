@@ -3,6 +3,8 @@
   parent: STBaseWeaponSniper
   id: STBaseWeaponRifleSV98
   components:
+  - type: STWeight
+    self: 8
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -70

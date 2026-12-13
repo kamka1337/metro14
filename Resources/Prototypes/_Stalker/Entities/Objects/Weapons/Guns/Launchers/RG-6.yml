@@ -4,6 +4,8 @@
   name: РГ-6
   suffix: ST, Event
   components:
+  - type: STWeight
+    self: 5.6
   - type: Sprite
     sprite: _Stalker/Objects/Weapons/Guns/Launchers/rg6.rsi
     layers:

@@ -3,6 +3,8 @@
   parent: STBaseWeaponShotgunAuto
   id: STBaseWeaponShotgunSaiga12
   components:
+  - type: STWeight
+    self: 3.6
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -50
@@ -157,6 +159,8 @@
   suffix: ST, Кастомка
   description: Российское гладкоствольное самозарядное ружьё, разработанное на основе конструкции ручного пулемёта Калашникова.
   components:
+  - type: STWeight
+    self: 3.6
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -50

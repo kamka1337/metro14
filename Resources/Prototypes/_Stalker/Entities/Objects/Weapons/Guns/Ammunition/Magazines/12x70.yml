@@ -5,6 +5,8 @@
   parent: Base545Mag10
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.2
   - type: Tag
     tags:
       - MagazineSaiga
@@ -70,6 +72,8 @@
   parent: Base1270Mag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.4
   - type: BallisticAmmoProvider
     capacity: 10
   - type: Item
@@ -107,6 +111,8 @@
   parent: Base1270Mag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.5
   - type: BallisticAmmoProvider
     capacity: 20
   - type: Item
@@ -145,6 +151,8 @@
   suffix: Stalker
   abstract: true
   components:
+  - type: STWeight
+    self: 0.7
   - type: Tag
     tags:
     - MagazineUSAS
@@ -175,6 +183,8 @@
   description: USAS 12x70 magazine for AK shotguns. Capacity of fractions is 10. Sold empty.
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.4
   - type: BallisticAmmoProvider
     capacity: 10
   - type: Sprite
@@ -192,6 +202,8 @@
   description: USAS 12x70 drum for AK shotguns. Capacity of fractions is 20. Sold empty.
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.4
   - type: BallisticAmmoProvider
     capacity: 20
   - type: Sprite
@@ -209,6 +221,8 @@
   description: AA 12x70 magazine for shotguns.
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.9
   - type: Sprite
     scale: 0.8, 0.8
     sprite: _Stalker/Objects/Weapons/Guns/Ammunition/Magazines/1270/aa12/9.rsi
@@ -249,6 +263,8 @@
   description: AA 12x70 magazine for shotguns.
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 2
   - type: Sprite
     scale: 1, 1
     sprite: _Stalker/Objects/Weapons/Guns/Ammunition/Magazines/1270/aa12/20.rsi
@@ -286,6 +302,8 @@
   description: AA 12x70 magazine for shotguns.
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 3.2
   - type: Sprite
     scale: 1, 1
     sprite: _Stalker/Objects/Weapons/Guns/Ammunition/Magazines/1270/aa12/20.rsi

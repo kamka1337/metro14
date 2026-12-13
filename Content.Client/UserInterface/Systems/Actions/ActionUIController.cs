@@ -258,7 +258,23 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (_actions.Contains(action))
             return;
 
-        _actions.Add(action);
+        // Insert before the first existing action with a strictly higher Priority value
+        // so lower-priority-number actions (e.g. Combat Mode at -100) precede default actions (0)
+        // regardless of component/network arrival order.
+        var insertIndex = _actions.Count;
+        for (var i = 0; i < _actions.Count; i++)
+        {
+            if (_actions[i] is not { } existingId)
+                continue;
+
+            if (_actionsSystem.GetAction(existingId) is { } existing && existing.Comp.Priority > action.Comp.Priority)
+            {
+                insertIndex = i;
+                break;
+            }
+        }
+
+        _actions.Insert(insertIndex, action);
     }
 
     private void OnActionRemoved(EntityUid actionId)

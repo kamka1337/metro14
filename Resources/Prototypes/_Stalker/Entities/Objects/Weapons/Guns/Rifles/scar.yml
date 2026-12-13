@@ -4,6 +4,8 @@
   id: STBaseWeaponRifleSCARH
   suffix: ST
   components:
+  - type: STWeight
+    self: 4.5
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -55
@@ -95,6 +97,8 @@
   suffix: ST, Кастомка
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 4.5
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -50
@@ -124,6 +128,8 @@
   suffix: ST, Кастомка
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 4.5
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -50
@@ -185,6 +191,8 @@
   suffix: ST, Кастомка
   description: Разработка Концерна Калашников под требования иностранных заказчиков, испытывающих потребность в мощном и надёжном ручном автоматическом оружии под патрон 7,62x51.
   components:
+  - type: STWeight
+    self: 4.5
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -60

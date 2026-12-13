@@ -4,6 +4,8 @@
   id: STBaseWeaponMachineGun
   suffix: Weapon, Machine Gun
   components:
+  - type: STWeight
+    self: 7.4
   - type: Item
     shape:
     - 0,0,8,1

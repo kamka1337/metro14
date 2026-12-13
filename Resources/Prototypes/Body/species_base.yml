@@ -170,6 +170,7 @@
   - BaseSpeciesMobNoCrawl
   - BaseMobDestructible
   - BaseHungerThirstSlowdown
+  - MobWeight
   id: BaseSpeciesMobOrganicNoCrawl
   save: false
   components:
@@ -234,6 +235,8 @@
   - type: FireVisuals
     alternateState: Standing
   - type: StunVisuals
+  - type: STWeight
+    self: 70
 
 - type: entity
   abstract: true

@@ -3,6 +3,8 @@
   parent: STBaseWeaponShotgun
   id: STBaseWeaponShotgunTOZ34
   components:
+  - type: STWeight
+    self: 3.2
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -50
@@ -81,6 +83,8 @@
   name: Anomalous TOZ-34
   description: Дробовик для ближней дистанции, эффективен против мутантов.
   components:
+  - type: STWeight
+    self: 2.8
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/Shotguns/toz/anomaly_toz_34.rsi
   - type: Sprite
@@ -98,6 +102,8 @@
   description: Дробовик для ближней дистанции, эффективен против мутантов.
   suffix: ST, Кастомка
   components:
+  - type: STWeight
+    self: 5
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/Shotguns/toz/toz_shiza.rsi
   - type: Sprite

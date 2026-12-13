@@ -3,6 +3,8 @@
   parent: STBaseWeaponSniper
   id: STBaseWeaponSniperSKS
   components:
+  - type: STWeight
+    self: 4
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -45

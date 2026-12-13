@@ -4,7 +4,7 @@
   id: STClothingTorsoBase
   components:
     - type: Clothing
-      slots: [ TORSO ]
+      slots: [ TORSO, INNERCLOTHING ]
 
 - type: entity
   abstract: true

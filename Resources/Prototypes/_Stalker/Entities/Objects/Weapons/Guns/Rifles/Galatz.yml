@@ -3,6 +3,8 @@
   parent: STBaseWeaponRifle
   id: STBaseWeaponRifleGalatz
   components:
+  - type: STWeight
+    self: 3.5
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -55

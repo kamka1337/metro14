@@ -97,6 +97,8 @@
   description: Куртка сталкера приобрела немного допольнительной защиты от фиизического урона, так и от аномалий. Но к сожалению ткань не выглядит такой прочной.
   suffix: ST, T1, Universal
   components:
+  - type: STWeight
+    self: 2
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/jacket_stalker.rsi
   - type: Clothing
@@ -142,6 +144,8 @@
   description: Куртка сталкера белого цвета приобрела немного допольнительной защиты от фиизического урона, так и от аномалий. Но к сожалению ткань не выглядит такой прочной.
   suffix: ST, T1, Universal
   components:
+  - type: STWeight
+    self: 2
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/jacket_stalker_white.rsi
   - type: Clothing

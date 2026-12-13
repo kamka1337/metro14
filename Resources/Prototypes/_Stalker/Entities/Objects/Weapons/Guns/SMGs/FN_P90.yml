@@ -3,6 +3,8 @@
   parent: STBaseWeaponSMG
   id: STBaseWeaponSMGFNP90
   components:
+  - type: STWeight
+    self: 3.5
   - type: GunWieldBonus
     minAngle: -40
     maxAngle: -45

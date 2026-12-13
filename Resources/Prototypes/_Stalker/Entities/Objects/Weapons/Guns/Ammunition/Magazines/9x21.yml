@@ -7,6 +7,8 @@
   parent: BaseGlockMag10
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.2
     - type: Tag
       tags:
         - MagazineSR1
@@ -38,6 +40,8 @@
   parent: BaseMP5Mag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.1
   - type: Tag
     tags:
       - MagazineSR2M
@@ -76,6 +80,8 @@
   parent: BaseMP5Mag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.1
   - type: Tag
     tags:
       - MagazineSR2M

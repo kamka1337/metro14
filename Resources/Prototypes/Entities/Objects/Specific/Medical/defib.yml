@@ -5,6 +5,8 @@
   description: CLEAR! Zzzzat!
   abstract: true
   components:
+    - type: STWeight
+      self: 1.5
     - type: Sprite
       sprite: Objects/Specific/Medical/defib.rsi
       layers:

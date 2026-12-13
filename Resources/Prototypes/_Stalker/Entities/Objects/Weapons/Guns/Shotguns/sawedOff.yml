@@ -3,6 +3,8 @@
   parent: STBaseWeaponShotgunCompact
   id: STBaseWeaponShotgunSawedOf
   components:
+  - type: STWeight
+    self: 2
   - type: Sprite
     sprite: _Stalker_EN/Objects/Weapons/Guns/Shotguns/SawnOff_TOZ_34.rsi
   - type: Clothing
@@ -40,6 +42,8 @@
   name: Anomalous Sawed-off
   description: Дробовик для ближней дистанции, эффективен против мутантов.
   components:
+  - type: STWeight
+    self: 1
   - type: Item
     size: Normal
     shape:

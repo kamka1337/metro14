@@ -5,6 +5,8 @@
   id: STWeaponRifleStalkerAK104
   description: Данная модель входит в так называемую сотую серию автоматов Калашникова и отличается полной заменой деревянных частей на полимерные и наличием боковой планки для установки прицелов.
   components:
+  - type: STWeight
+    self: 4.3
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -50

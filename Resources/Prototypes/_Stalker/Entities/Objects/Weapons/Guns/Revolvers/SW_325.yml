@@ -5,6 +5,8 @@
   name: S&W Model 325
   description: Шестизарядный популярный револьвер среди любителей оружия на калибре .45 ACP. Составляет около 4 дюймов длины ствола, обеспечивая удобство ношения и хорошую точность стрельбы.
   components:
+    - type: STWeight
+      self: 1.58
     - type: Sprite
       sprite: _Stalker/Objects/Weapons/Guns/Revolvers/s&w_model_325.rsi
       scale: 0.9, 0.9

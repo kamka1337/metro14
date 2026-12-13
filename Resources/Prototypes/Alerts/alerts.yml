@@ -23,6 +23,7 @@
     - category: Temperature
     - category: Hunger
     - category: Thirst
+    - alertType: StalkerWeight
     - alertType: Magboots
     - alertType: Rooted
     - alertType: Pacified
@@ -507,3 +508,12 @@
     state: critical
   name: Debug6
   description: Debug
+
+- type: alert
+  id: StalkerWeight
+  icons:
+    - /Textures/_Stalker/Interface/Alerts/Weight/weight1.png
+    - /Textures/_Stalker/Interface/Alerts/Weight/weight2.png
+  maxSeverity: 2
+  name: stalker-alert-weight-name
+  description: stalker-alert-weight-desc

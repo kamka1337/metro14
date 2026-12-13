@@ -118,6 +118,8 @@
   name: сварочная маска 'Буйвол'
   description: Сварочная маска, превращенная в оружие. Металл, рога, оранжевые полосы - все кричит об агрессии. Смотреть в лицо такому противнику - уже наполовину проиграть.
   components:
+  - type: STWeight
+    self: 3
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/mask/tegilla_rene.rsi
   - type: Clothing

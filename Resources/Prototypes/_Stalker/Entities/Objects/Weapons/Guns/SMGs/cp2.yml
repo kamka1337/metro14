@@ -6,6 +6,8 @@
   id: STWeaponSMGStalkerCP2Veresk
   description: Компактный пистолет-пулемет, разработанный под мощный бронебойный патрон 9x21мм по заказу ФСБ и ФСО РФ.
   components:
+    - type: STWeight
+      self: 2.6
     - type: GunWieldBonus
       minAngle: -40
       maxAngle: -40
@@ -92,6 +94,8 @@
   id: STWeaponSMGStalkerCP2Veresk921
   description: Компактный пистолет-пулемет, разработанный под мощный бронебойный патрон 9x21мм по заказу ФСБ и ФСО РФ. Теперь с оригинальным калибром!
   components:
+    - type: STWeight
+      self: 2.2
     - type: Item
       sprite: _Stalker/Objects/Weapons/Guns/SMGs/cp2.rsi
       size: Large

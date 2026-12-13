@@ -5,6 +5,8 @@
   description: Драгоценная довоенная банка сгущённого молока.
   suffix: ST
   components:
+    - type: STWeight
+      self: 0.4
     - type: Sprite
       sprite: _Stalker/Objects/Counsumable/Food/Tins/condensed_milk.rsi
       state: icon
@@ -16,6 +18,8 @@
   description: Слегка заветренная палка колбасы — обычная еда в тоннелях.
   suffix: ST
   components:
+    - type: STWeight
+      self: 0.35
     - type: Sprite
       sprite: _Stalker/Objects/Counsumable/Food/sausages.rsi
       state: s1
@@ -27,6 +31,8 @@
   description: Ломоть серого хлеба с куском мяса.
   suffix: ST
   components:
+    - type: STWeight
+      self: 0.25
     - type: Sprite
       sprite: _Stalker/Objects/Counsumable/Food/meat_buterbread.rsi
       state: icon
@@ -38,6 +44,8 @@
   description: Старая стеклянная бутылка со сладкой газировкой.
   suffix: ST
   components:
+    - type: STWeight
+      self: 0.55
     - type: Sprite
       sprite: _Stalker/Objects/Counsumable/Drinks/lemonade.rsi
       state: icon

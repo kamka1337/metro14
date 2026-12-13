@@ -5,6 +5,8 @@
   name: S&W PC 325 TR
   description: Шестизарядный револьвер для опытных стрелков с хорошими характеристиками скорострела под калибр .45 ACP. Большой разброс из-за отдачи, рекомендуется стрелять на дальних дистанциях не торопясь.
   components:
+    - type: STWeight
+      self: 1.58
     - type: Sprite
       sprite: _Stalker/Objects/Weapons/Guns/Revolvers/s&w_pc_325_tr.rsi
       scale: 0.9, 0.9

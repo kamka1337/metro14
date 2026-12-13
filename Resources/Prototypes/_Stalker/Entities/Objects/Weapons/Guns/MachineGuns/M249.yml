@@ -3,6 +3,8 @@
   parent: STBaseWeaponMachineGun
   id: STBaseWeaponMachineGunM249SAW
   components:
+  - type: STWeight
+    self: 6.9
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/MGs/m249.rsi
     shape:

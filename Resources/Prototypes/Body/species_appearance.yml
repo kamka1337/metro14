@@ -22,6 +22,8 @@
 
     # Clothing
     - map: ["jumpsuit"]
+    - map: ["legs"]
+    - map: ["torso"]
 
     # Extremities
     - map: ["enum.HumanoidVisualLayers.LFoot"]
@@ -37,6 +39,7 @@
     - map: [ "shoes" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ] # Corvax-Shit-Fix
+    - map: [ "cloak" ]
     - map: [ "eyes" ]
     - map: [ "belt" ]
     - map: [ "id" ]

@@ -5,6 +5,8 @@
   name: Chiappa Rhino 60DS
   description: Шестизарядный уникальный револьвер который отличается инновационным дизайном и высокой эффективностью на калибре .45 ACP. Имеет низкую отдачу и гораздо меньший разброс.
   components:
+    - type: STWeight
+      self: 1.58
     - type: Sprite
       sprite: _Stalker/Objects/Weapons/Guns/Revolvers/chiappa_rhino_60ds.rsi
       scale: 0.9, 0.9

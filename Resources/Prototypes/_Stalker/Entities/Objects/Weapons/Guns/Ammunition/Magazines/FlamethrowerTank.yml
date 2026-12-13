@@ -5,6 +5,8 @@
   suffix: ST, Full
   parent: BaseItem
   components:
+  - type: STWeight
+    self: 4.5
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/Ammunition/Magazines/FlamethrowerTank.rsi
     size: Small

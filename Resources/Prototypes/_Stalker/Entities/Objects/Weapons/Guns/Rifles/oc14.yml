@@ -3,6 +3,8 @@
   parent: STBaseWeaponRifle
   id: STBaseWeaponRifleOC14
   components:
+  - type: STWeight
+    self: 4
   - type: GunWieldBonus
     minAngle: -48
     maxAngle: -50
@@ -101,6 +103,8 @@
   name: OC-14 «Groza» 9x39
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 4
   - type: GunWieldBonus
     minAngle: -48
     maxAngle: -50
@@ -149,6 +153,8 @@
   name: OC-14 «Liturgia»
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 4
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/groza_liturgia.rsi
   - type: Sprite

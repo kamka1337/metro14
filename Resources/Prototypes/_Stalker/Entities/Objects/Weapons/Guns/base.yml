@@ -4,6 +4,8 @@
   name: A gun
   abstract: true
   components:
+  - type: STWeight
+    self: 2.7
   - type: AmmoCounter
   - type: Appearance
   # Allows guns to get effects from modules,

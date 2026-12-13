@@ -5,6 +5,8 @@
   name: S&W Model 625
   description: Шестизарядный классический револьвер имеет превосходное качество изготовления и под калибром .45 ACP. Отличается от S&W Model 325 низкой отдачей и хорошей скорострельностью.
   components:
+    - type: STWeight
+      self: 1.58
     - type: Sprite
       sprite: _Stalker/Objects/Weapons/Guns/Revolvers/s&w_model_625.rsi
       scale: 0.9, 0.9

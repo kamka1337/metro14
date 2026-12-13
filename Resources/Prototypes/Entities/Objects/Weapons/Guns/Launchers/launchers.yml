@@ -5,6 +5,8 @@
   name: BaseWeaponLauncher
   description: A rooty tooty point and shooty.
   components:
+  - type: STWeight
+    self: 5.5
   - type: Sprite
   - type: ContainerContainer
     containers:
@@ -36,6 +38,8 @@
   name: China Lake
   description: PLOOP.
   components:
+  - type: STWeight
+    self: 5.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Launchers/china_lake.rsi
     layers:
@@ -71,6 +75,8 @@
   name: hydra
   description: PLOOP... FSSSSSS...
   components:
+  - type: STWeight
+    self: 5.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Launchers/hydra_launcher.rsi
     layers:
@@ -115,6 +121,8 @@
   name: RPG-7
   description: A modified ancient rocket-propelled grenade launcher.
   components:
+  - type: STWeight
+    self: 5.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Launchers/rocket.rsi
     layers:
@@ -148,6 +156,8 @@
   name: XB GML-78 # Xenoborg Guided Missile Launcher 78
   description: A guided missile launcher.
   components:
+  - type: STWeight
+    self: 5.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Launchers/xenoborg_guided_missile_launcher.rsi
     layers:
@@ -189,6 +199,8 @@
   name: multiple rocket launcher
   description: A modified ancient rocket-propelled grenade launcher.
   components:
+  - type: STWeight
+    self: 5.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Launchers/rocket.rsi
     layers:
@@ -224,6 +236,8 @@
   name: XB MRL-97-D # Xenoborg Multi Rocket Launcher 97 D (Demolition)
   description: A alien rocket launcher fitted with special demolition rockets.
   components:
+  - type: STWeight
+    self: 5.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Launchers/xb_mlr.rsi
     layers:
@@ -267,6 +281,8 @@
   name: pirate cannon
   description: Kaboom!
   components:
+  - type: STWeight
+    self: 5.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Launchers/pirate_cannon.rsi
     layers:
@@ -298,6 +314,8 @@
   id: WeaponGrapplingGun
   name: grappling gun
   components:
+  - type: STWeight
+    self: 5.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Launchers/grappling_gun.rsi
     layers:

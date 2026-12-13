@@ -3,6 +3,8 @@
   parent: STBaseWeaponSniper
   id: STBaseWeaponRifleSVDS
   components:
+  - type: STWeight
+    self: 5
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -70
@@ -128,6 +130,8 @@
   suffix: ST, Кастомка
   description: Снайперская винтовка для точной стрельбы на длинных перегонах.
   components:
+    - type: STWeight
+      self: 4
     - type: GunWieldBonus
       minAngle: -48
       maxAngle: -70
@@ -194,6 +198,8 @@
   name: РР-2000
   description: Пушка созданная либо отчаянным гением, либо шизофреником. Судя по всему ствол был создан путем сварки нескольких таких же стволов...
   components:
+  - type: STWeight
+    self: 5
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -70
@@ -254,6 +260,8 @@
   name: ТКПД
   description: Модернизированная версия СВДК калибра 9.3x64, оружие отличается высокой точностью, эффективно подавляя цели на средних дистанциях.
   components:
+  - type: STWeight
+    self: 5
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -70
@@ -321,6 +329,8 @@
   name: DVL-10
   description:
   components:
+  - type: STWeight
+    self: 5
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -70

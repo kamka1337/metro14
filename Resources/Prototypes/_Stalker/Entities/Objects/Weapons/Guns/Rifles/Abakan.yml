@@ -5,6 +5,8 @@
   id: STWeaponRifleStalkerAbakan
   description: Оружие элитных войск советской армии. Был разработан в качестве замены устаревшему АКС.
   components:
+  - type: STWeight
+    self: 4.5
   - type: GunWieldBonus
     minAngle: -53
     maxAngle: -65
@@ -40,6 +42,8 @@
   id: STWeaponRifleStalkerAek971
   description: Советский автомат, разработанный в 1978 году на заводе имени Дегтярёва в Коврове под руководством Станислава Ивановича Кокшарова на основе автоматов систем Константинова.
   components:
+  - type: STWeight
+    self: 3
   - type: GunWieldBonus
     minAngle: -43
     maxAngle: -60

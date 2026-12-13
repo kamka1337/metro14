@@ -5,6 +5,8 @@
   suffix: ST
   description: Пистолет ГШ-18 был разработан в конце 1990-х годов в тульском Конструкторском бюро приборостроения (КБП).
   components:
+    - type: STWeight
+      self: 1
     - type: Sprite
       scale: 0.8, 0.8
       sprite: _Stalker/Objects/Weapons/Guns/Pistols/gsh-18.rsi

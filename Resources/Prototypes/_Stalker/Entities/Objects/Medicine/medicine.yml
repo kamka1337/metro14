@@ -5,6 +5,8 @@
   description: Обычная гражданская аптечка первой помощи.
   suffix: ST
   components:
+    - type: STWeight
+      self: 0.4
     - type: Sprite
       sprite: _Stalker/Objects/Medicine/medkit/ai1.rsi
       state: medkit-1
@@ -19,6 +21,8 @@
   description: Классическая оранжевая индивидуальная аптечка ГО.
   suffix: ST
   components:
+    - type: STWeight
+      self: 0.45
     - type: Sprite
       sprite: _Stalker/Objects/Medicine/medkit/ai2.rsi
       state: medkit-2
@@ -33,6 +37,8 @@
   description: Военный медицинский набор для перевязки и обезболивания.
   suffix: ST
   components:
+    - type: STWeight
+      self: 0.65
     - type: Sprite
       sprite: _Stalker/Objects/Medicine/medkit/ai3.rsi
       state: medkit-3
@@ -47,6 +53,8 @@
   description: Специализированный комплект с антирадом и стимуляторами.
   suffix: ST
   components:
+    - type: STWeight
+      self: 0.75
     - type: Sprite
       sprite: _Stalker/Objects/Medicine/medkit/ai4.rsi
       state: medkit-4
@@ -61,6 +69,8 @@
   description: Таблетки для снижения лучевой нагрузки после вылазки на поверхность.
   suffix: ST
   components:
+    - type: STWeight
+      self: 0.08
     - type: Sprite
       sprite: _Stalker/Objects/Medicine/pillboxes/antirad.rsi
       state: icon
@@ -72,6 +82,8 @@
   description: Армейский тонизирующий препарат в пластиковом пенале.
   suffix: ST
   components:
+    - type: STWeight
+      self: 0.08
     - type: Sprite
       sprite: _Stalker/Objects/Medicine/pillboxes/probud.rsi
       state: icon

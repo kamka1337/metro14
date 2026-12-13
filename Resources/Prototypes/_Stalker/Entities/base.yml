@@ -8,3 +8,5 @@
   parent: BaseItem
   id: STBaseItem
   categories: [ HideSpawnMenu ]
+  components:
+    - type: STWeight

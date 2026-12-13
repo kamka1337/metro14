@@ -5,6 +5,8 @@
   id: STWeaponLauncherRocket
   description: Оружие возмездия СОПа
   components:
+  - type: STWeight
+    self: 5
   - type: Sprite
     sprite: _Stalker/Objects/Weapons/Guns/Launchers/rpg-7.rsi
     layers:

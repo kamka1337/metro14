@@ -7,6 +7,8 @@
   abstract: true
   suffix: ST, T4, Universal
   components:
+  - type: STWeight
+    self: 13
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/berill5m_military.rsi
   - type: Clothing

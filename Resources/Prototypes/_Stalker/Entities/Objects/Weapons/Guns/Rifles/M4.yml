@@ -3,6 +3,8 @@
   parent: STBaseWeaponRifle
   id: STBaseWeaponRifleM4
   components:
+  - type: STWeight
+    self: 3.5
   - type: GunWieldBonus
     minAngle: -45
     maxAngle: -40
@@ -89,6 +91,8 @@
   suffix: ST, Кастомка
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 3
   - type: GunWieldBonus
     minAngle: -48
     maxAngle: -50
@@ -120,6 +124,8 @@
   name: LR-300
   description: Лёгкая винтовка с дальностью эффективного огня до 300 метров.
   components:
+  - type: STWeight
+    self: 3.3
   - type: GunWieldBonus
     minAngle: -45
     maxAngle: -50
@@ -183,6 +189,8 @@
   suffix: ST, Кастомка
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 3.2
   - type: GunWieldBonus
     minAngle: -45
     maxAngle: -40

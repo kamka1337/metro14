@@ -5,6 +5,8 @@
   description: A rooty tooty point and shooty.
   abstract: true
   components:
+  - type: STWeight
+    self: 3.5
   - type: Sprite
     layers:
     - state: icon
@@ -54,6 +56,8 @@
   id: WeaponShotgunBulldog
   description: An automatic magazine-fed shotgun for close-quarters combat. Kicks like a mule on steroids. Uses .50 shotgun shells.
   components:
+  - type: STWeight
+    self: 3.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Shotguns/bulldog.rsi
     layers:
@@ -114,6 +118,8 @@
   id: WeaponShotgunDoubleBarreled
   description: An immortal classic. Uses .50 shotgun shells.
   components:
+  - type: STWeight
+    self: 3.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Shotguns/db_shotgun.rsi
   - type: Item
@@ -270,6 +276,8 @@
   suffix: Pirate
   description: Deadly at close range.
   components:
+  - type: STWeight
+    self: 3.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Shotguns/blunderbuss.rsi
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
@@ -286,6 +294,8 @@
   id: WeaponShotgunImprovised
   description: A shitty, hand-made shotgun that uses .50 shotgun shells. It can only hold one round in the chamber.
   components:
+  - type: STWeight
+    self: 3.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Shotguns/improvised_shotgun.rsi
   - type: Clothing
@@ -319,6 +329,8 @@
   name: Hushpup
   description: An obscure modification of the Enforcer, fitted with an experimental muffler. Great for those with a strict moral code. Uses .50 shotgun shells.
   components:
+  - type: STWeight
+    self: 3.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Shotguns/hushpup.rsi
   - type: Clothing

@@ -4,6 +4,8 @@
   name: Арбалет Серафимов
   description: Сконструированый из жести, болтов, тетивы и приклада от СВД арбалет туннельных охотников.
   components:
+  - type: STWeight
+    self: 3.5
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Snipers/arbalet.rsi
   - type: Item

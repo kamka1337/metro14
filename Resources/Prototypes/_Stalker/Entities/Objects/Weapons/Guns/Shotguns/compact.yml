@@ -3,6 +3,8 @@
   parent: STBaseWeaponShotgun # Не знаю зачем вы заменили базу в прошлый раз, но это ломает отображение спрайтов. 
   id: STBaseWeaponShotgunCompact
   components:
+  - type: STWeight
+    self: 1
   - type: Sprite
     sprite: _Stalker/Objects/Weapons/Guns/Shotguns/pistol_shotgun.rsi
     scale: 0.7, 0.7

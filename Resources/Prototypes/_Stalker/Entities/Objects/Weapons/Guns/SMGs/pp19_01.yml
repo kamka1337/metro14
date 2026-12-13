@@ -3,6 +3,8 @@
   parent: STBaseWeaponSMG
   id: STBaseWeaponSMGPP1901
   components:
+    - type: STWeight
+      self: 2.8
     - type: GunWieldBonus
       minAngle: -39
       maxAngle: -45

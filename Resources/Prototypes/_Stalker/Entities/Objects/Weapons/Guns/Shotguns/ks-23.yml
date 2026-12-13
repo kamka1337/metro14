@@ -5,6 +5,8 @@
   name: КС-23
   description: Советский и Российский карабин Калибра 23 мм.
   components:
+  - type: STWeight
+    self: 4
   - type: BallisticAmmoProvider
     capacity: 4
     whitelist:
@@ -45,6 +47,8 @@
   name: КС-23М
   description: Советский и Российский карабин Калибра 23 мм.
   components:
+  - type: STWeight
+    self: 2.9 # Less weight
   - type: Sprite
     sprite: _Stalker/Objects/Weapons/Guns/Shotguns/ks23/ks-23m.rsi
   - type: Clothing

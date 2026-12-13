@@ -5,6 +5,8 @@
   parent: BasePPSHMag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.1
   - type: MagazineVisuals
     steps: 7
   - type: Tag
@@ -61,6 +63,8 @@
   parent: BaseItem
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.3
   - type: Sprite
     scale: 0.8, 0.8
     sprite: _Stalker/Objects/Weapons/Guns/Ammunition/Magazines/725/ppsh_magazine.rsi
@@ -126,6 +130,8 @@
   parent: BasePPSHMag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.85
   - type: Item
     size: Normal
     shape:

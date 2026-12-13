@@ -3,6 +3,8 @@
   parent: STBaseWeaponRifle
   id: STBaseWeaponRifleFAL
   components:
+  - type: STWeight
+    self: 4.5
   - type: GunWieldBonus
     minAngle: -48
     maxAngle: -55

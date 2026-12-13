@@ -1,0 +1,260 @@
+# === ВЕРХНЯЯ ОДЕЖДА / БРОНЯ (OUTERCLOTHING) ===
+
+- type: entity
+  parent: STClothingOuterBase
+  id: MetroClothingOuter6B13Black
+  name: чёрный бронежилет 6Б13 Метромахта
+  description: Тяжёлый штурмовой бронежилет, перекрашенный в чёрный цвет для ударных подразделений Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 10.5
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/6b13_black.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/6b13_black.rsi
+
+- type: entity
+  parent: STClothingOuterBase
+  id: MetroClothingOuter6B2Black
+  name: чёрный бронежилет 6Б2 Метромахта
+  description: Довоенный бронежилет 6Б2, выкрашенный в чёрный цвет для бойцов Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 5.4
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/6b2_black.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/6b2_black.rsi
+
+- type: entity
+  parent: STClothingOuterBase
+  id: MetroClothingOuterT3Armor
+  name: тяжёлый бронежилет
+  description: Усиленный защитный бронежилет с дополнительными наплечниками и нагрудной плитой. Надёжный выбор для опасных вылазок в тоннели.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 7.5
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/t3armor.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/t3armor.rsi
+
+- type: entity
+  parent: STClothingOuterBase
+  id: MetroClothingOuterOfficerMundir
+  name: офицерский мундир Метромахта
+  description: Парадно-полевой мундир командного состава Метромахта из плотного тёмного сукна.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 1.8
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/officer_mundir.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/officer_mundir.rsi
+
+- type: entity
+  parent: STClothingOuterBase
+  id: MetroClothingOuterSoldatKurtka
+  name: солдатская куртка Метромахта
+  description: Плотная полевая куртка рядового состава Метромахта, защищающая от сырости и сквозняков тоннелей.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 1.6
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/soldat_kurtka.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/soldat_kurtka.rsi
+
+# === ПЛАЩИ (CLOAK) ===
+
+- type: entity
+  parent: STClothingCapeBase
+  id: MetroClothingCloakOfficerPlash
+  name: офицерский плащ Метромахта
+  description: Длинный тёмный плащ командного состава Метромахта, накидываемый поверх формы или брони.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 2.0
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/cloak/officer_plash.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/cloak/officer_plash.rsi
+
+# === ВЕРХ / ФУТБОЛКА (TORSO) ===
+
+- type: entity
+  parent: STClothingTorsoBase
+  id: MetroClothingTorsoBlackTurtleneck
+  name: чёрная водолазка Метромахта
+  description: Плотная чёрная водолазка с высоким воротом, входящая в стандартное обмундирование Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.4
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Torso/black_turtleneck.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Torso/black_turtleneck.rsi
+
+- type: entity
+  parent: STClothingTorsoBase
+  id: MetroClothingTorsoOfficerKurtka
+  name: офицерский китель Метромахта
+  description: Строгий тёмный китель офицера Метромахта, носимый под мундир или бронежилет.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.7
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Torso/officer_kurtka.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Torso/officer_kurtka.rsi
+
+# === ШТАНЫ (LEGS) ===
+
+- type: entity
+  parent: STClothingLegsBase
+  id: MetroClothingLegsGray
+  name: серые штаны Метромахта
+  description: Прочные полевые брюки серого цвета из стандартного комплекта формы Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.7
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Legs/gray_legs.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Legs/gray_legs.rsi
+
+- type: entity
+  parent: STClothingLegsBase
+  id: MetroClothingLegsLightBrown
+  name: светло-коричневые штаны Метромахта
+  description: Плотные форменные брюки светло-коричневого оттенка, распространённые среди гарнизонов Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.7
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Legs/light_brown_legs.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Legs/light_brown_legs.rsi
+
+# === ГОЛОВНЫЕ УБОРЫ И ШЛЕМЫ (HEAD) ===
+
+- type: entity
+  parent: ClothingHeadBase
+  id: MetroClothingHeadGrayAssaultHelmet
+  name: серый штурмовой шлем Метромахта
+  description: Закрытый штурмовой шлем серого цвета для бойцов передовых отрядов Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 2.2
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Head/gray_assault_helmet.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Head/gray_assault_helmet.rsi
+    equipDelay: 3
+    unequipDelay: 3
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - HeadTop
+    - HeadSide
+
+- type: entity
+  parent: ClothingHeadBase
+  id: MetroClothingHeadGrayCap
+  name: серое кепи Метромахта
+  description: Форменное серое кепи с жёстким козырьком, часть повседневного обмундирования Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.2
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Head/gray_cap.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Head/gray_cap.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: MetroClothingHeadGrayOfficerFurazhka
+  name: офицерская фуражка Метромахта
+  description: Серая фуражка с высокой тульей и кокардой, знак принадлежности к командному составу Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.3
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Head/gray_officer_furazhka.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Head/gray_officer_furazhka.rsi
+
+# === МАСКИ И ПРОТИВОГАЗЫ (MASK) ===
+
+- type: entity
+  parent: STClothingMaskGas
+  id: MetroClothingMaskFourlinse
+  name: четырёхлинзовый противогаз Метромахта
+  description: Специализированный противогаз с четырьмя раздельными окулярами, обеспечивающий широкий обзор в бою и на поверхности.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 1.1
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/mask/fourlinse_mask.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/mask/fourlinse_mask.rsi
+
+# === ПЕРЧАТКИ (GLOVES) ===
+
+- type: entity
+  parent: ClothingHandsBase
+  id: MetroClothingHandsBlackGloves
+  name: чёрные тактические перчатки
+  description: Прочные чёрные перчатки с усиленными накладками на костяшках для работы с оружием и снаряжением.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.2
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/gloves/black_gloves.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/gloves/black_gloves.rsi
+
+# === ПОЯСА / РПС (BELT) ===
+
+- type: entity
+  parent: ClothingBeltBase
+  id: MetroClothingBeltRPSBlack
+  name: чёрная РПС Метромахта
+  description: Чёрная ременно-плечевая система с подсумками для боеприпасов и снаряжения, используемая бойцами Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 1.2
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/belt/rps_black.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/belt/rps_black.rsi
+
+- type: entity
+  parent: ClothingBeltBase
+  id: MetroClothingBeltRPSWhite
+  name: белая РПС Метромахта
+  description: Светлая ременно-плечевая система с подсумками для патронов и полевого снаряжения.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 1.2
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/belt/rps_white.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/belt/rps_white.rsi

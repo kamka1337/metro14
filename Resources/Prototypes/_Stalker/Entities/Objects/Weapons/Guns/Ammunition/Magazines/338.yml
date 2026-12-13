@@ -5,6 +5,8 @@
   parent: Base545Mag10
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 1
     - type: Tag
       tags:
         - Magazine338
@@ -45,6 +47,8 @@
   parent: Base545Mag10
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 1
   - type: Tag
     tags:
     - Magazine338DVL

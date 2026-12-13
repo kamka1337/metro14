@@ -5,6 +5,8 @@
   description: самозарядный пистолет, разработанный в Швеции, в 1980-х годах и выпущенный на рынок в 1984-м году.
   suffix: ST
   components:
+  - type: STWeight
+    self: 1
   - type: Sprite
     scale: 0.8, 0.8
     sprite: _Stalker/Objects/Weapons/Guns/Pistols/tec-9.rsi

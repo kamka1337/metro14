@@ -5,6 +5,8 @@
   description: 40-мм ручной однозарядный гранатомет, созданный на базе подствольного гранатомета ГП-30 Обувка
   suffix: ST
   components:
+  - type: STWeight
+    self: 5.6
   - type: Sprite
     sprite: _Stalker/Objects/Weapons/Guns/Launchers/rgm40.rsi
     layers:

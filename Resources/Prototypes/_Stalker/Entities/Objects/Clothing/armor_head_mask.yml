@@ -6,6 +6,8 @@
   suffix: ST, T2, PvP
   abstract: true
   components:
+  - type: STWeight
+    self: 5.4
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/base_armor.rsi
   - type: Clothing
@@ -31,6 +33,8 @@
   suffix: ST, T4, PvP
   abstract: true
   components:
+  - type: STWeight
+    self: 10.5
   - type: Armor
     armorClass: 4
     modifiers:

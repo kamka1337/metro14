@@ -3,6 +3,8 @@
   parent: STBaseWeaponSMG
   id: STBaseWeaponSMGThompson
   components:
+  - type: STWeight
+    self: 4.9
   - type: Item
     size: Large
     sprite: _Stalker/Objects/Weapons/Guns/SMGs/tommygun.rsi

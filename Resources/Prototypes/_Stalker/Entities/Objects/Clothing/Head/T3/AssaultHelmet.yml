@@ -129,6 +129,8 @@
   name: Экзошлем "СФЕРА S-10"
   description: Шлем предоставляющий неплохие боевые показатели, так же благодаря встроенному противогазу шлем может похвастаться довольно хорошей радиозащитой. По остальным характеристикам, в частности аномальным всё довольно плохо.
   components:
+  - type: STWeight
+    self: 2.1
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/hats/skywalker_helmet.rsi
   - type: Clothing

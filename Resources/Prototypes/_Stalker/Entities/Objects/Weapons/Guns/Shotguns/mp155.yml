@@ -4,6 +4,8 @@
   parent: STBaseWeaponShotgun
   id: STBaseWeaponShotgunMP155T
   components:
+  - type: STWeight
+    self: 3
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -50

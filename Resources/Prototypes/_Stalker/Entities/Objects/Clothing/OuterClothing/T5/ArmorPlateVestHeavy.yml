@@ -7,6 +7,8 @@
   abstract: true
   suffix: ST, T5, PvP
   components:
+  - type: STWeight
+    self: 19
   - type: Armor
     armorClass: 5
     modifiers:

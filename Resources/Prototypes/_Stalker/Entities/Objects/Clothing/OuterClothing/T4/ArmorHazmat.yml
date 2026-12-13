@@ -6,6 +6,8 @@
   suffix: ST, T4, Env
   description: Кустарно улучшенный ХАЗМАТ с применением аномальных материалов, обеспечивающий хорошую защиту по всем фронтам. Следует использовать с встроенным шлемом.
   components:
+    - type: STWeight
+      self: 12
     - type: Sprite
       sprite: _Stalker/Objects/Clothing/outerClothing/armored_hazmat.rsi
     - type: Clothing

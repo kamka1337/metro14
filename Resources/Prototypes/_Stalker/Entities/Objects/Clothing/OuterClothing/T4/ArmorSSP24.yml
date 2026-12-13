@@ -6,6 +6,8 @@
   abstract: true
   suffix: ST, T4, Env
   components:
+  - type: STWeight
+    self: 7
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/ssp24.rsi
   - type: Clothing

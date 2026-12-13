@@ -3,6 +3,8 @@
   parent: STBaseWeaponShotgun
   id: STBaseWeaponShotgunSPAS
   components:
+  - type: STWeight
+    self: 4.4
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -50

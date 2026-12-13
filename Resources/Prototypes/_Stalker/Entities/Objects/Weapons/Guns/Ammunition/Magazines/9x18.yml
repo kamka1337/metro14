@@ -5,6 +5,8 @@
   parent: BaseItem
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.15
   - type: Tag
     tags:
       - MagazinePM
@@ -41,6 +43,8 @@
   parent: BaseItem
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.15
     - type: Tag
       tags:
         - MagazineAPS
@@ -78,6 +82,8 @@
   parent: VityazMag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.35
   - type: Tag
     tags:
       - MagazineBizon
@@ -116,6 +122,8 @@
   parent: BizonMag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.2
   - type: Tag
     tags:
       - MagazineVz61

@@ -3,6 +3,8 @@
   parent: STBaseWeaponRifle
   id: STBaseWeaponRifleAKM
   components:
+  - type: STWeight
+    self: 3.5
   - type: GunWieldBonus
     minAngle: -53
     maxAngle: -55
@@ -138,6 +140,8 @@
   name: AKMC
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 2.7
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/akms.rsi
   - type: Item

@@ -5,6 +5,8 @@
   id: WeaponPistolStalkerGlock
   description: Один из самых популярных пистолетов в США под 9x19.
   components:
+    - type: STWeight
+      self: 1
     - type: Sprite
       scale: 0.8, 0.8
       sprite: _Stalker/Objects/Weapons/Guns/Pistols/glock.rsi

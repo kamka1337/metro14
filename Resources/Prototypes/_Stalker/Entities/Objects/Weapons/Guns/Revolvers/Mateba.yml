@@ -5,6 +5,8 @@
   description: Безотказный револьвер для самообороны в туннелях.
   suffix: ST, Revolver
   components:
+  - type: STWeight
+    self: 1.57
   - type: Sprite
     sprite: Objects/Weapons/Guns/Revolvers/mateba.rsi
   - type: Clothing

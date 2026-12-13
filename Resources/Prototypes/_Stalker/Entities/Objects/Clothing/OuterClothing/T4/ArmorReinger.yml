@@ -7,6 +7,8 @@
   description: Надёжная броня III типа, обеспечивающая хорошую защиту практически от всего, в комплект входит шлем рейнджера который также имеет дополнительную защиту.
   categories: [ HideSpawnMenu ]
   components:
+  - type: STWeight
+    self: -20
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/armor_reinger.rsi
   - type: Clothing

@@ -6,6 +6,8 @@
   suffix: Stalker
   abstract: true
   components:
+    - type: STWeight
+      self: 0.01
     - type: Tag
       tags:
         - Cartridge

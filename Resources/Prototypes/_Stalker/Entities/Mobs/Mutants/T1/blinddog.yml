@@ -77,6 +77,8 @@
   name: слепой пёс
   description: Мелкий слепой пёс, примесь бультерьера с радиацией.
   components:
+    - type: STWeight
+      self: 5
     - type: HTN
       rootTask:
         task: STBlindDogSmallCompound
@@ -129,6 +131,8 @@
   name: слепой пёс
   description: Худощавый, высокий слепой пёс с длинными лапами, которые позволяют ему разгоняться до больших скоростей.
   components:
+    - type: STWeight
+      self: 15
     - type: HTN
       rootTask:
         task: STBlindDogTallCompound
@@ -181,6 +185,8 @@
   name: слепой пёс
   description: Слепой пёс средних габаритов, 80% кожи отсутствует на теле.
   components:
+    - type: STWeight
+      self: 25
     - type: HTN
       rootTask:
         task: STBlindDogRedCompound
@@ -217,6 +223,8 @@
   name: глава стаи слепой пёс
   description: Белый, огромный слепой пёс, походящий на примесь собаки и белого медведя, — вожак стаи.
   components:
+    - type: STWeight
+      self: 85
     - type: HTN
       rootTask:
         task: STBlindDogWhiteCompound

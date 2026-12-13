@@ -5,6 +5,8 @@
   parent: BaseItem
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.5
   - type: Tag
     tags:
       - Magazine545
@@ -69,6 +71,8 @@
   parent: Base545Mag10
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.15
   - type: BallisticAmmoProvider
     capacity: 20
   - type: Item
@@ -105,6 +109,8 @@
   parent: Base545Mag10
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.25
   - type: BallisticAmmoProvider
     capacity: 30
   - type: Item
@@ -152,6 +158,8 @@
   parent: Base545Mag10
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.35
   - type: BallisticAmmoProvider
     capacity: 45
   - type: Item
@@ -188,6 +196,8 @@
   parent: Base545Mag10
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.5
   - type: BallisticAmmoProvider
     capacity: 60
   - type: Item
@@ -227,3 +237,102 @@
   - type: BallisticAmmoProvider
     proto: STCartridge545PC
     capacity: 60
+
+- type: entity
+  id: Base545MagVSV
+  name: магазин ВСВ
+  description: Магазин 5,45x39 для ВСВ. Вместимость пуль 20. Продают пустым.
+  parent: Base545Mag10
+  suffix: Stalker
+  components:
+  - type: Tag
+    tags:
+      - MagazineVSK
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+        - STCartridge545
+    capacity: 20
+  - type: Item
+    size: Small
+    shape:
+      - 0,0,0,1
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+      storagebase: !type:Container
+        ents: [ ]
+      item_slot: !type:ContainerSlot { }
+  - type: Sprite
+    scale: 0.8, 0.8
+    sprite: _Stalker/Objects/Weapons/Guns/Ammunition/Magazines/vsk.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  id: Chechnya545MagVSV
+  name: магазин ВСВ (20) ПС
+  parent: Base545MagVSV
+  suffix: Chechnya
+  components:
+  - type: BallisticAmmoProvider
+    proto: STCartridge545PC
+    capacity: 20
+
+- type: entity
+  id: Base545MagUblyudok
+  name: магазин Ублюдка
+  description: Магазин 5,45x39 для автомата Ублюдок. Вместимость пуль 30. Продают пустым.
+  parent: Base545Mag10
+  suffix: Stalker
+  components:
+  - type: Tag
+    tags:
+      - MagazineUblyudok
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+        - STCartridge545
+    capacity: 30
+  - type: Item
+    size: Small
+    shape:
+      - 0,0,0,1
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+      storagebase: !type:Container
+        ents: [ ]
+      item_slot: !type:ContainerSlot { }
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Ammunition/Magazines/ublyudok.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  id: Chechnya545MagUblyudok
+  name: магазин Ублюдка (30) ПС
+  parent: Base545MagUblyudok
+  suffix: Chechnya
+  components:
+  - type: BallisticAmmoProvider
+    proto: STCartridge545PC
+    capacity: 30

@@ -3,6 +3,8 @@
   parent: STBaseWeaponRifle
   id: STBaseWeaponRifleSIG
   components:
+  - type: STWeight
+    self: 4
   - type: GunWieldBonus
     minAngle: -45
     maxAngle: -50
@@ -93,6 +95,8 @@
   suffix: ST, Кастомка
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 5
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/sigsniper.rsi
   - type: Sprite

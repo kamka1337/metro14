@@ -4,6 +4,8 @@
   name: RPK-74
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 5.5
   - type: GunWieldBonus
     minAngle: -45
     maxAngle: -45

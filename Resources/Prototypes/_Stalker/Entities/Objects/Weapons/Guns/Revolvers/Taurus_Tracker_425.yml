@@ -5,6 +5,8 @@
   name: Taurus Tracker 455
   description: Пятизарядный револьвер, не самый лучший, но более надежный под калибр .45 ACP. Скорострельность немного хуже, но разброс ниже, однако преимущества все равно крайне малы из-за большой отдачи.
   components:
+    - type: STWeight
+      self: 1.58
     - type: Sprite
       sprite: _Stalker/Objects/Weapons/Guns/Revolvers/taurus_tracker_455.rsi
       scale: 0.9, 0.9

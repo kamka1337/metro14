@@ -3,6 +3,8 @@
   parent: STBaseWeaponSniper
   id: STBaseWeaponSniperVSS
   components:
+  - type: STWeight
+    self: 2
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -55
@@ -133,7 +135,7 @@
 - type: entity
   parent: STBaseWeaponSniperVSS
   id: STWeaponSniperVSK94
-  name: VSK-94
+  name: ВСВ
   suffix: ST, Кастомка
   description: Снайперская винтовка для точной стрельбы на длинных перегонах.
   components:
@@ -161,7 +163,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: Base939MagVSK
+        startingItem: Base545MagVSV
         insertSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagIn/rifle_magin.ogg
         ejectSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagOut/rifle_magout.ogg
         priority: 3
@@ -174,7 +176,7 @@
         priority: 1
         whitelist:
           tags:
-          - STCartridge939
+          - STCartridge545
   - type: Scope
     zoom: 1.65
     offset: 14

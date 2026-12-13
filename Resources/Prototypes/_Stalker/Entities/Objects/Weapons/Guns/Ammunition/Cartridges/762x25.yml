@@ -6,6 +6,8 @@
   parent: BaseCartridge
   abstract: true
   components:
+  - type: STWeight
+    self: 0.008
   - type: Tag
     tags:
     - Cartridge

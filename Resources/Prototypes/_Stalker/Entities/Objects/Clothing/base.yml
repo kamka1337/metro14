@@ -311,6 +311,8 @@
   suffix: ST
   abstract: true
   components:
+    - type: STWeight
+      self: 1.5
     - type: Clothing
       equipDelay: 5
       unequipDelay: 5

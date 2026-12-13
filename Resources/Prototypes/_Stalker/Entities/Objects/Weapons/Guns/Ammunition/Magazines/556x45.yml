@@ -68,6 +68,8 @@
   parent: Base556Mag10
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.25
   - type: BallisticAmmoProvider
     capacity: 20
   - type: Item
@@ -115,6 +117,8 @@
   parent: Base556Mag10
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.3
   - type: BallisticAmmoProvider
     capacity: 30
   - type: Item
@@ -162,6 +166,8 @@
   parent: Base556Mag10
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.35
   - type: BallisticAmmoProvider
     capacity: 45
   - type: Item
@@ -209,6 +215,8 @@
   parent: Base556Mag10
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.5
   - type: BallisticAmmoProvider
     capacity: 60
   - type: Item
@@ -255,6 +263,8 @@
   description: Короб 5,56 для пулемёта M249. Вместимость пуль 100. Продают пустым.
   parent: MagazineLightRifleBox
   components:
+    - type: STWeight
+      self: 1.5
     - type: Tag
       tags:
         - Box556

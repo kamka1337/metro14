@@ -3,6 +3,8 @@
   parent: STBaseWeaponMachineGun
   id: STBaseWeaponMachineGunRPD
   components:
+  - type: STWeight
+    self: 7
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -50

@@ -5,6 +5,8 @@
   parent: BaseMP5Mag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.1
   - type: Tag
     tags:
     - MagazineAS12

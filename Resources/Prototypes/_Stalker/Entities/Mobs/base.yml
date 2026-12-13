@@ -12,6 +12,9 @@
   id: MobWeight
   save: false
   abstract: true
+  components:
+    - type: STWeight
+    - type: STWeightMaximumModifier
 - type: entity
   id: MobAnomalyTarget
   save: false

@@ -69,6 +69,13 @@
       uiWindowPos: 1,3
       strippingWindowPos: 1,0
       displayName: Head
+    - name: cloak
+      slotTexture: cloak
+      slotFlags: CLOAK
+      stripTime: 5
+      uiWindowPos: 2,3
+      strippingWindowPos: 2,1
+      displayName: Cloak
     - name: pocket1
       slotTexture: pocket
       fullTextureName: template_small

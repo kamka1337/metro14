@@ -5,6 +5,8 @@
   abstract: true
   suffix: ST, T2, PvE
   components:
+  - type: STWeight
+    self: 5
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/zarya_stalker.rsi
   - type: Clothing
@@ -75,6 +77,8 @@
   name: комбинезон «Турист»
   description:  Разработанный НИИЧАЗ комбинезон, предназначенный для походов за периметр. В целом крайне недостаточен для глубоких рейдов и серьёзных операций в узлах Зоны, но способен значительно облегчить ношу владельца.
   components:
+  - type: STWeight
+    self: -7
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/zarya_tourist.rsi
   - type: Clothing

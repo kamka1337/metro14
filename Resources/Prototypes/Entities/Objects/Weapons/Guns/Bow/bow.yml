@@ -5,6 +5,8 @@
   description: The original rooty tooty point and shooty.
   abstract: true
   components:
+  - type: STWeight
+    self: 1.5
   - type: Sprite
     sprite: Objects/Weapons/Guns/Bow/bow.rsi
   - type: Item
@@ -51,6 +53,8 @@
   parent: [BaseCorvaxContraband433DepartmentsSecurity, BaseBow] # Corvax-Contraband
   name: improvised shortbow
   components:
+  - type: STWeight
+    self: 1.5
   - type: Sprite
     layers:
     - state: unwielded

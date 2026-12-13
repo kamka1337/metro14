@@ -8,6 +8,8 @@
   categories: [ HideSpawnMenu ]
   abstract: true
   components:
+  - type: STWeight
+    self: 10
   - type: Item
     size: Ginormous
   - type: Sprite
@@ -496,6 +498,8 @@
   name: костюм "Сева" Серафимов
   description: "Разработанный Киевским НИИ костюм замкнутого цикла, предназначенный специально для работы в условиях Зоны. Имеет встроенный бронежилет. Имеет встроенный бронежилет и усиленную защиту по всем параметрам."
   components:
+    - type: STWeight
+      self: 12
     - type: Armor
       armorClass: 1
       modifiers:
@@ -703,6 +707,8 @@
   name: костюм "СЕВА" 'Ржавчина'
   description: Эта "СЕВА" видела слишком многое в Зоне. Коричневая резина, баллон цвета хаки, оранжевая мазня и когтистая царапина на шлеме. Ренегаты говорят, что это отметина удачи… или проклятье.
   components:
+    - type: STWeight
+      self: 12
     - type: Armor
       armorClass: 1
       modifiers:

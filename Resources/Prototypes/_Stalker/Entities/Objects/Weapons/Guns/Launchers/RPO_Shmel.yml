@@ -5,6 +5,8 @@
   id: STWeaponLauncherRocketShmel
   description: Советский одноразовый реактивный пехотный огнемёт, использующий термобарический боеприпас.
   components:
+  - type: STWeight
+    self: 11.0
   - type: Wieldable
   - type: GunRequiresWield
   - type: BallisticAmmoProvider

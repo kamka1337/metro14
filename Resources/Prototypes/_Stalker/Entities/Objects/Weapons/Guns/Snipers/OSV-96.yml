@@ -3,6 +3,8 @@
   parent: STBaseWeaponSniper
   id: STBaseWeaponRifleOSV96
   components:
+  - type: STWeight
+    self: 5
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Snipers/osv-96.rsi
   - type: Item

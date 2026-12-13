@@ -7,6 +7,8 @@
   description: Элитная боевая броня... Из будущего?? В любом случае, она явно имеет аномальные свойства.
   categories: [ HideSpawnMenu ]
   components:
+  - type: STWeight
+    self: -50
   - type: Armor
     armorClass: 5
     modifiers:

@@ -5,6 +5,8 @@
   suffix: ST
   description: Это распространённый в метро пистолет советского производства. Вряд ли можно найти более доступное и неприхотливое оружие для бойца-новичка.
   components:
+  - type: STWeight
+    self: 0.5
   - type: Sprite
     scale: 0.8, 0.8
     sprite: _Stalker/Objects/Weapons/Guns/Pistols/Pm.rsi
@@ -73,6 +75,8 @@
   suffix: ST
   description: Пистолет ПМм теперь под калибром 9х19 на магазине Glock-19, увеличена удобность и повышена скорострельность. Пострадала незначительно отдача и скорость пули.
   components:
+    - type: STWeight
+      self: 0.5
     - type: Item
       size: Normal
     - type: Gun

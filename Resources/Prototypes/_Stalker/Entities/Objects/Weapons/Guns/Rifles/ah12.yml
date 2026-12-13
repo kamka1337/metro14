@@ -3,6 +3,8 @@
   parent: STBaseWeaponRifle
   id: STBaseWeaponRifleAH12
   components:
+  - type: STWeight
+    self: 2.2
   - type: Item
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/ah12.rsi
     shape:

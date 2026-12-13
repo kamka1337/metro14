@@ -127,6 +127,8 @@
   suffix: ST, T5, UNIVERSAL, Project
   description: Массивный экзо-костюм способный практически защищать валдельца от разлиных излучений, благодрая лучшим высокотехнологичным материалам.
   components:
+  - type: STWeight
+    self: 22
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/exoseva_project.rsi
     state: icon

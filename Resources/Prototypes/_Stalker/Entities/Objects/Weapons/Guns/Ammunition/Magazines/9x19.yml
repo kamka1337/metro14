@@ -5,6 +5,8 @@
   parent: BaseItem
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.2
   - type: Tag
     tags:
       - MagazineMP5
@@ -70,6 +72,8 @@
   parent: BaseItem
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.2
   - type: Tag
     tags:
       - MagazinePP2000
@@ -135,6 +139,8 @@
   parent: BaseItem
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.2
   - type: Tag
     tags:
       - MagazineOTS126
@@ -200,6 +206,8 @@
   parent: BaseMP5Mag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.5
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
@@ -236,6 +244,8 @@
   parent: BaseMP5Mag
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.1
     - type: Tag
       tags:
         - MagazineGlock
@@ -285,6 +295,8 @@
   parent: BaseGlockMag10
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.2
     - type: BallisticAmmoProvider
       mayTransfer: true
       whitelist:
@@ -326,6 +338,8 @@
   parent: BaseGlockMag10
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.2
     - type: BallisticAmmoProvider
       mayTransfer: true
       whitelist:
@@ -367,6 +381,8 @@
   parent: BaseGlockMag10
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.3
     - type: BallisticAmmoProvider
       mayTransfer: true
       whitelist:
@@ -404,6 +420,8 @@
   parent: BaseMP5Mag
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.1
     - type: Tag
       tags:
         - MagazineGSH-18
@@ -457,6 +475,8 @@
   parent: BaseGSH-18Mag10
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.1
     - type: BallisticAmmoProvider
       mayTransfer: true
       whitelist:
@@ -503,6 +523,8 @@
   parent: BaseMP5Mag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.2
   - type: Tag
     tags:
       - MagazineVityaz
@@ -556,6 +578,8 @@
   parent: VityazMag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.35
   - type: Tag
     tags:
       - MagazineBizon919
@@ -609,6 +633,8 @@
   parent: BaseMP5Mag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.2
   - type: Item
     size: Small
     shape:
@@ -648,6 +674,8 @@
   parent: BaseMP5Mag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.2
   - type: Tag
     tags:
       - MagazineMP40
@@ -697,6 +725,8 @@
   parent: BaseMP5Mag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.1
   - type: Tag
     tags:
       - MagazinePP91
@@ -750,6 +780,8 @@
   parent: BaseMP5Mag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.2
   - type: Tag
     tags:
       - P90Magazin
@@ -799,6 +831,8 @@
   parent: BasePPSHMag
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.85
   - type: Item
     size: Normal
     shape:

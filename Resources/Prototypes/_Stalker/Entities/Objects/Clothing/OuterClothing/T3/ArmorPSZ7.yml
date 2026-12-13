@@ -66,6 +66,8 @@
   suffix: ST, T3, PvP
   description: Армейский бронежилет серии ПСЗ-7 Завета, ничем не отличается от базового, кроме расцветки
   components:
+  - type: STWeight
+    self: 6
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/psz7_zavet.rsi
   - type: Clothing
@@ -77,6 +79,8 @@
   suffix: ST, T3, PvP
   description: Бывший военный "ПСЗ-7", а теперь - ходячий кошмар. Коричневый комбинезон, костяные шипы, торчащие во все стороны, и череп на поясе, как напоминание. Ты - добыча. Ренегаты превратили эту броню в воплощение своего безумия.
   components:
+  - type: STWeight
+    self: 6
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/psz7-palionka.rsi
   - type: Clothing

@@ -3,6 +3,8 @@
   parent: STBaseWeaponShotgun
   id: STBaseWeaponShotgunProtecta
   components:
+  - type: STWeight
+    self: 4.3
   - type: Sprite
     sprite: _Stalker/Objects/Weapons/Guns/Shotguns/chipper.rsi
   - type: Clothing

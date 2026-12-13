@@ -3,6 +3,8 @@
   parent: STBaseWeaponSMG
   id: STBaseWeaponSMGViper
   components:
+  - type: STWeight
+    self: 1.5
   - type: GunWieldBonus
     minAngle: -35
     maxAngle: -45

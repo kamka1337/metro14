@@ -3,6 +3,8 @@
   parent: STBaseWeaponShotgun
   id: STBaseWeaponShotgunMP153
   components:
+  - type: STWeight
+    self: 3.3
   - type: GunWieldBonus
     minAngle: -51
     maxAngle: -55
@@ -65,6 +67,8 @@
   name: benelli M4 Super 90
   description: Дробовик для ближней дистанции, эффективен против мутантов.
   components:
+  - type: STWeight
+    self: 3
   - type: Sprite
     sprite: _Stalker/Objects/Weapons/Guns/Shotguns/beneli.rsi
     scale: 1, 1

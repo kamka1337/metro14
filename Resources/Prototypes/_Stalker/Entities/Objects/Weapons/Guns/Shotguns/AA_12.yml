@@ -5,6 +5,8 @@
   description: Дробовик для ближней дистанции, эффективен против мутантов.
   suffix: ST, Shotgun, Кастомка
   components:
+    - type: STWeight
+      self: 5
     - type: Clothing
       sprite: _Stalker/Objects/Weapons/Guns/Shotguns/aa12/aa12.rsi
     - type: Item

@@ -5,6 +5,8 @@
   name: Taurus Judge .45 ACP
   description: Пятизарядный револьвер, самый дешёвый и худший револьвер имеющий плохую калибровку под .45 ACP калибр.
   components:
+    - type: STWeight
+      self: 1.58
     - type: Sprite
       sprite: _Stalker/Objects/Weapons/Guns/Revolvers/taurus_judge.rsi
       scale: 0.9, 0.9

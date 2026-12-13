@@ -3,6 +3,8 @@
   parent: STBaseWeaponRifle
   id: STBaseWeaponRifleAKS74
   components:
+  - type: STWeight
+    self: 3.5
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/aks-74.rsi
   - type: Item
@@ -125,6 +127,8 @@
   name: AK-74M "Modern"
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 4
   - type: GunWieldBonus
     minAngle: -45
     maxAngle: -50
@@ -152,6 +156,8 @@
   name: saiga 5.45 "Hunter"
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 3.2
   - type: GunWieldBonus
     minAngle: -40
     maxAngle: -40
@@ -182,6 +188,8 @@
   name: saiga 5.45 "Hunter"
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 3.5
   - type: Gun
     minAngle: 45
     maxAngle: 105
@@ -201,6 +209,8 @@
   suffix: ST, Кастомка
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 3.5
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/A-545.rsi
   - type: Item
@@ -247,6 +257,8 @@
   suffix: ST, Кастомка
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 3
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/_Skins/zastava_m92.rsi
   - type: Item
@@ -296,6 +308,8 @@
   parent: STBaseWeaponRifleAKS74
   id: STBaseWeaponRifleAKS74U
   components:
+  - type: STWeight
+    self: 3
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/aks-74u.rsi
   - type: Item
@@ -322,6 +336,32 @@
   parent: STBaseWeaponRifleAKS74U
   id: STWeaponRifleAKS74U
   name: AKS-74U
+
+- type: entity
+  parent: STBaseWeaponRifleAKS74U
+  id: STWeaponRifleUblyudok
+  name: Ублюдок
+  description: Кустарный автомат под патрон 5,45x39, собранный в мастерских метро. Греется при стрельбе и не отличается высокой надёжностью, но прост в производстве.
+  components:
+  - type: Clothing
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/ublyudok.rsi
+  - type: Item
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/inhands/ublyudok.rsi
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/ublyudok.rsi
+  - type: Gun
+    fireRate: 4
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Base545MagUblyudok
+        insertSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagIn/rifle_magin.ogg
+        ejectSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagOut/rifle_magout.ogg
+        priority: 4
+        whitelist:
+          tags:
+          - MagazineUblyudok
 
 - type: entity
   parent: STBaseWeaponRifleAKS74U
@@ -367,6 +407,8 @@
   suffix: ST, Кастомка
   description: Надёжный автомат для боя в туннелях и на перегонах метро.
   components:
+  - type: STWeight
+    self: 2.5
   - type: GunWieldBonus
     minAngle: -45
     maxAngle: -50
@@ -396,6 +438,8 @@
   suffix: ST
   description: Специальная модификация на базе автомата АК под патрон .300 Blackout производства компании Aklys Defense.
   components:
+  - type: STWeight
+    self: 2.5
   - type: GunWieldBonus
     minAngle: -45
     maxAngle: -50
@@ -454,6 +498,8 @@
   id: STWeaponRifleStalkerAK105SwampThing
   description: АК-105 - автомат Калашникова сотой серии малогабаритный. Разработан под патрон 5,45х39 мм для российской армии и правоохранительных органов.
   components:
+  - type: STWeight
+    self: 3.5
   - type: GunWieldBonus
     minAngle: -40
     maxAngle: -45

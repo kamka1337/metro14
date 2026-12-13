@@ -5,6 +5,8 @@
   parent: BaseItem
   suffix: Stalker
   components:
+  - type: STWeight
+    self: 0.5
   - type: Tag
     tags:
       - MagazineRPK

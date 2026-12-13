@@ -40,6 +40,8 @@
   description: 40-мм подствольный гранатомет, предназначенный для использования в комплексе с автоматом АКС-74. Стреляет выстрелами типа ВОГ-25.
   suffix: ST, GP-25, RU
   components:
+    - type: STWeight
+      self: 1.5
     - type: Tag
       tags:
         - STWeaponModuleLauncherRu

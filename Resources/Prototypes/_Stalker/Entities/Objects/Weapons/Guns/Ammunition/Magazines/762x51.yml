@@ -5,6 +5,8 @@
   parent: Base545Mag10
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.2
     - type: Tag
       tags:
         - Magazine751
@@ -70,6 +72,8 @@
   parent: Base751Mag10
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.35
     - type: BallisticAmmoProvider
       capacity: 20
     - type: Item
@@ -117,6 +121,8 @@
   parent: Base751Mag10
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.4
     - type: BallisticAmmoProvider
       capacity: 30
     - type: Item
@@ -165,6 +171,8 @@
   parent: Base545Mag10
   suffix: Stalker
   components:
+    - type: STWeight
+      self: 0.2
     - type: Tag
       tags:
         - Magazine754R

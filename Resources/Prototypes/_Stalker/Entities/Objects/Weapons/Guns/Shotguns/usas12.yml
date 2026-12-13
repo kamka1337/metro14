@@ -5,6 +5,8 @@
   parent: STBaseWeaponShotgunAuto
   id: STBaseWeaponShotgunUSAS
   components:
+  - type: STWeight
+    self: 3.6
   - type: Clothing
     sprite: _Stalker/Objects/Weapons/Guns/Shotguns/usas/usas.rsi
   - type: Item

@@ -4,6 +4,8 @@
   parent: STBaseWeaponShotgun
   id: STBaseWeaponShotgunMossbergM88
   components:
+  - type: STWeight
+    self: 2.3
   - type: GunWieldBonus
     minAngle: -35
     maxAngle: -30

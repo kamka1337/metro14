@@ -226,6 +226,8 @@
   name: бронежилет 'Ухмылка Мертвеца'
   description: Этот бронежилет видел слишком много. Ржавый металл, оранжевая мазня, череп, смотрящий прямо в душу… асимметричный наплечник только добавляет безумия. Владелец явно перешел черту.
   components:
+  - type: STWeight
+    self: -7
   - type: Sprite
     sprite: _Stalker/Objects/Clothing/outerClothing/plate_rene.rsi
   - type: Clothing
