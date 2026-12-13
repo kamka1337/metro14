@@ -445,7 +445,14 @@ public sealed partial class DamageVisualsSystem : VisualizerSystem<DamageVisuals
     /// </summary>
     private void CheckOverlayOrdering(Entity<SpriteComponent> spriteEnt, DamageVisualsComponent damageVisComp)
     {
-        if (spriteEnt.Comp[damageVisComp.TopMostLayerKey] != spriteEnt.Comp[spriteEnt.Comp.AllLayers.Count() - 1])
+        if (string.IsNullOrEmpty(damageVisComp.TopMostLayerKey)
+            || !spriteEnt.Comp.LayerMapTryGet(damageVisComp.TopMostLayerKey, out var topLayer)
+            || !spriteEnt.Comp.AllLayers.Any())
+        {
+            return;
+        }
+
+        if (spriteEnt.Comp[topLayer] != spriteEnt.Comp[spriteEnt.Comp.AllLayers.Count() - 1])
         {
             if (!damageVisComp.TrackAllDamage && damageVisComp.DamageOverlayGroups != null)
             {
