@@ -1,0 +1,131 @@
+# === ВЕРХНЯЯ ОДЕЖДА / БРОНЯ КРАСНОЙ ЛИНИИ (OUTERCLOTHING) ===
+
+- type: entity
+  parent: MetroClothingOuterT1Base
+  id: MetroKrasnayaOuterKurtkaT1
+  name: куртка бойца Красной Линии
+  description: Плотная полевая куртка красноармейца, защищающая от сырости тоннелей и мелких осколков.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 1.6
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/krasnaya_kurtka_t1.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/krasnaya_kurtka_t1.rsi
+
+- type: entity
+  parent: MetroClothingOuterT2Base
+  id: MetroKrasnayaOuterBronyaT2
+  name: бронежилет Т2 Красной Линии
+  description: Армейский бронежилет среднего класса защиты, стоящий на снабжении Красной Линии.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 5.5
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/krasnaya_bronya_t2.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/krasnaya_bronya_t2.rsi
+
+- type: entity
+  parent: MetroClothingOuterT3Base
+  id: MetroKrasnayaOuterBronyaT3
+  name: тяжёлый бронежилет Т3 Красной Линии
+  description: Тяжёлый штурмовой бронежилет третьего класса защиты, выдаваемый ударным подразделениям Красной Линии.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 9.2
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/krasnaya_bronya_t3.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/krasnaya_bronya_t3.rsi
+
+# === ШЛЕМЫ И ГОЛОВНЫЕ УБОРЫ КРАСНОЙ ЛИНИИ (HEAD) ===
+
+- type: entity
+  parent: MetroClothingHeadHelmetT2Base
+  id: MetroKrasnayaHeadGreenHelmetT2
+  name: стальной шлем Красной Линии
+  description: Зелёная армейская каска второго класса защиты с подтулейным устройством.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 1.4
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Head/krasnaya_green_helmet_t2.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Head/krasnaya_green_helmet_t2.rsi
+
+- type: entity
+  parent: MetroClothingHeadHelmetT3Base
+  id: MetroKrasnayaHeadAltynT3
+  name: шлем «Алтын» Красной Линии
+  description: Тяжёлый штурмовой шлем с титановым куполом и защитным забралом для бойцов спецотрядов Красной Линии.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 2.5
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Head/krasnaya_altyn_t3.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Head/krasnaya_altyn_t3.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: MetroKrasnayaHeadFurazhka
+  name: офицерская фуражка Красной Линии
+  description: Форменная фуражка командного состава Красной Линии с красным околышем.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.3
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Head/krasnaya_furazhka.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Head/krasnaya_furazhka.rsi
+
+# === ШТАНЫ, ПЕРЧАТКИ И РПС КРАСНОЙ ЛИНИИ ===
+
+- type: entity
+  parent: STClothingLegsBase
+  id: MetroKrasnayaLegsBrownPants
+  name: коричневые штаны Красной Линии
+  description: Прочные полевые брюки защитно-коричневого оттенка из обмундирования Красной Линии.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.7
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Legs/krasnaya_brown_pants.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Legs/krasnaya_brown_pants.rsi
+
+- type: entity
+  parent: ClothingHandsBase
+  id: MetroKrasnayaHandsBrownGloves
+  name: коричневые перчатки Красной Линии
+  description: Плотные кожаные перчатки коричневого цвета для работы с оружием в сырых тоннелях.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.2
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/gloves/krasnaya_brown_gloves.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/gloves/krasnaya_brown_gloves.rsi
+
+- type: entity
+  parent: MetroClothingBeltRPSBase
+  id: MetroKrasnayaBeltRPSBrown
+  name: коричневая РПС Красной Линии
+  description: Коричневая ременно-плечевая система с шестью раздельными подсумками под магазины.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 1.2
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/belt/krasnaya_brown_rps.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/belt/krasnaya_brown_rps.rsi

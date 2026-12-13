@@ -1,7 +1,7 @@
 # === ВЕРХНЯЯ ОДЕЖДА / БРОНЯ (OUTERCLOTHING) ===
 
 - type: entity
-  parent: STClothingOuterBase
+  parent: MetroClothingOuterT3Base
   id: MetroClothingOuter6B13Black
   name: чёрный бронежилет 6Б13 Метромахта
   description: Тяжёлый штурмовой бронежилет, перекрашенный в чёрный цвет для ударных подразделений Метромахта.
@@ -15,7 +15,7 @@
     sprite: _Metro/Objects/Clothing/outerClothing/6b13_black.rsi
 
 - type: entity
-  parent: STClothingOuterBase
+  parent: MetroClothingOuterT2Base
   id: MetroClothingOuter6B2Black
   name: чёрный бронежилет 6Б2 Метромахта
   description: Довоенный бронежилет 6Б2, выкрашенный в чёрный цвет для бойцов Метромахта.
@@ -29,7 +29,7 @@
     sprite: _Metro/Objects/Clothing/outerClothing/6b2_black.rsi
 
 - type: entity
-  parent: STClothingOuterBase
+  parent: MetroClothingOuterT3Base
   id: MetroClothingOuterT3Armor
   name: тяжёлый бронежилет
   description: Усиленный защитный бронежилет с дополнительными наплечниками и нагрудной плитой. Надёжный выбор для опасных вылазок в тоннели.
@@ -43,7 +43,7 @@
     sprite: _Metro/Objects/Clothing/outerClothing/t3armor.rsi
 
 - type: entity
-  parent: STClothingOuterBase
+  parent: MetroClothingOuterT1Base
   id: MetroClothingOuterOfficerMundir
   name: офицерский мундир Метромахта
   description: Парадно-полевой мундир командного состава Метромахта из плотного тёмного сукна.
@@ -57,7 +57,7 @@
     sprite: _Metro/Objects/Clothing/outerClothing/officer_mundir.rsi
 
 - type: entity
-  parent: STClothingOuterBase
+  parent: MetroClothingOuterT1Base
   id: MetroClothingOuterSoldatKurtka
   name: солдатская куртка Метромахта
   description: Плотная полевая куртка рядового состава Метромахта, защищающая от сырости и сквозняков тоннелей.
@@ -69,6 +69,34 @@
     sprite: _Metro/Objects/Clothing/outerClothing/soldat_kurtka.rsi
   - type: Clothing
     sprite: _Metro/Objects/Clothing/outerClothing/soldat_kurtka.rsi
+
+- type: entity
+  parent: MetroClothingOuterT2Base
+  id: MetroClothingOuterBronyaT2
+  name: бронежилет Т2 Метромахта
+  description: Штатный бронежилет среднего класса защиты на вооружении подразделений Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 5.5
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/metromacht_bronyat2.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/metromacht_bronyat2.rsi
+
+- type: entity
+  parent: MetroClothingOuterT3Base
+  id: MetroClothingOuterBronyaT3
+  name: тяжёлый бронежилет Т3 Метромахта
+  description: Усиленный штурмовой бронежилет третьего класса защиты для ударных отрядов Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 9.2
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/metromacht_bronyat3.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/metromacht_bronyat3.rsi
 
 # === ПЛАЩИ (CLOAK) ===
 
@@ -149,7 +177,7 @@
 # === ГОЛОВНЫЕ УБОРЫ И ШЛЕМЫ (HEAD) ===
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: MetroClothingHeadHelmetT3Base
   id: MetroClothingHeadGrayAssaultHelmet
   name: серый штурмовой шлем Метромахта
   description: Закрытый штурмовой шлем серого цвета для бойцов передовых отрядов Метромахта.
@@ -161,13 +189,6 @@
     sprite: _Metro/Objects/Clothing/Head/gray_assault_helmet.rsi
   - type: Clothing
     sprite: _Metro/Objects/Clothing/Head/gray_assault_helmet.rsi
-    equipDelay: 3
-    unequipDelay: 3
-  - type: HideLayerClothing
-    slots:
-    - Hair
-    - HeadTop
-    - HeadSide
 
 - type: entity
   parent: ClothingHeadBase
@@ -232,7 +253,7 @@
 # === ПОЯСА / РПС (BELT) ===
 
 - type: entity
-  parent: ClothingBeltBase
+  parent: MetroClothingBeltRPSBase
   id: MetroClothingBeltRPSBlack
   name: чёрная РПС Метромахта
   description: Чёрная ременно-плечевая система с подсумками для боеприпасов и снаряжения, используемая бойцами Метромахта.
@@ -246,7 +267,7 @@
     sprite: _Metro/Objects/Clothing/belt/rps_black.rsi
 
 - type: entity
-  parent: ClothingBeltBase
+  parent: MetroClothingBeltRPSBase
   id: MetroClothingBeltRPSWhite
   name: белая РПС Метромахта
   description: Светлая ременно-плечевая система с подсумками для патронов и полевого снаряжения.

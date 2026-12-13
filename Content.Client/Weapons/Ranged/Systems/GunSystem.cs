@@ -271,7 +271,13 @@ public sealed partial class GunSystem : SharedGunSystem
                     if (IsClientSide(ent!.Value))
                         Del(ent.Value);
                     else if (cartridge.DeleteOnSpawn)
+                    {
                         RemoveShootable(ent.Value);
+                        if (TryComp<SpriteComponent>(ent.Value, out var sprite))
+                            _sprite.SetVisible((ent.Value, sprite), false);
+                        TransformSystem.DetachEntity(ent.Value, Transform(ent.Value));
+                        PredictedDel(ent.Value);
+                    }
 
                     break;
                 case AmmoComponent newAmmo:
@@ -281,7 +287,13 @@ public sealed partial class GunSystem : SharedGunSystem
                     if (IsClientSide(ent!.Value))
                         Del(ent.Value);
                     else
+                    {
                         RemoveShootable(ent.Value);
+                        if (TryComp<SpriteComponent>(ent.Value, out var sprite))
+                            _sprite.SetVisible((ent.Value, sprite), false);
+                        TransformSystem.DetachEntity(ent.Value, Transform(ent.Value));
+                        PredictedDel(ent.Value);
+                    }
                     break;
                 case HitscanAmmoComponent:
                     Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, user);

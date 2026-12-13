@@ -1,50 +1,93 @@
 - type: entity
   parent: BaseItem
-  id: STMedkitAI1
-  name: аптечка АИ-1
-  description: Обычная гражданская аптечка первой помощи.
+  id: STMedkitAI2
+  name: аптечка АИ-2
+  description: Индивидуальная аптечка первой помощи на 4 применения. Лечит все виды повреждений, но не останавливает кровотечение.
   suffix: ST
   components:
     - type: STWeight
-      self: 0.4
+      self: 0.6
     - type: Sprite
       sprite: _Stalker/Objects/Medicine/medkit/ai1.rsi
       state: medkit-1
-    - type: Storage
-      grid:
-        - 0,0,2,1
+    - type: Item
+      size: Tiny
+      shape:
+        - 0,0,0,0
+    - type: Stack
+      stackType: MetroAI2
+      count: 4
+    - type: Healing
+      damageContainers:
+        - Biological
+      delay: 4
+      selfHealPenaltyMultiplier: 1
+      bloodlossModifier: 0
+      damage:
+        types:
+          Blunt: -25
+          Slash: -25
+          Piercing: -25
+          Heat: -25
+          Shock: -25
+          Cold: -25
+          Caustic: -25
+          Asphyxiation: -25
+          Bloodloss: -25
+          Poison: -25
+          Radiation: -25
+          Cellular: -25
+      healingBeginSound:
+        path: "/Audio/Items/Medical/brutepack_begin.ogg"
+        params:
+          volume: 1.0
+          variation: 0.125
+      healingEndSound:
+        path: "/Audio/Items/Medical/brutepack_end.ogg"
+        params:
+          volume: 1.0
+          variation: 0.125
 
 - type: entity
   parent: BaseItem
-  id: STMedkitAI2
-  name: аптечка АИ-2
-  description: Классическая оранжевая индивидуальная аптечка ГО.
-  suffix: ST
+  id: MetroBandage
+  name: бинт
+  description: Стерильный перевязочный пакет на 4 применения. Полностью останавливает кровотечение за одно использование.
+  suffix: Metro
   components:
     - type: STWeight
-      self: 0.45
+      self: 0.1
     - type: Sprite
-      sprite: _Stalker/Objects/Medicine/medkit/ai2.rsi
-      state: medkit-2
-    - type: Storage
-      grid:
-        - 0,0,2,1
-
-- type: entity
-  parent: BaseItem
-  id: STMedkitAI3
-  name: армейская аптечка
-  description: Военный медицинский набор для перевязки и обезболивания.
-  suffix: ST
-  components:
-    - type: STWeight
-      self: 0.65
-    - type: Sprite
-      sprite: _Stalker/Objects/Medicine/medkit/ai3.rsi
-      state: medkit-3
-    - type: Storage
-      grid:
-        - 0,0,3,1
+      sprite: _Metro/Objects/Specific/Medical/bandage.rsi
+      state: icon
+    - type: Item
+      size: Tiny
+      shape:
+        - 0,0,0,0
+    - type: Stack
+      stackType: MetroBandage
+      count: 4
+    - type: Healing
+      damageContainers:
+        - Biological
+      delay: 2
+      selfHealPenaltyMultiplier: 1
+      bloodlossModifier: -100
+      damage:
+        types:
+          Blunt: -10
+          Slash: -10
+          Piercing: -10
+      healingBeginSound:
+        path: "/Audio/Items/Medical/brutepack_begin.ogg"
+        params:
+          volume: 1.0
+          variation: 0.125
+      healingEndSound:
+        path: "/Audio/Items/Medical/brutepack_end.ogg"
+        params:
+          volume: 1.0
+          variation: 0.125
 
 - type: entity
   parent: BaseItem

@@ -1,0 +1,13 @@
+- type: stack
+  id: MetroAI2
+  name: аптечка АИ-2
+  icon: { sprite: "/Textures/_Stalker/Objects/Medicine/medkit/ai1.rsi", state: medkit-1 }
+  spawn: STMedkitAI2
+  maxCount: 4
+
+- type: stack
+  id: MetroBandage
+  name: бинт
+  icon: { sprite: "/Textures/_Metro/Objects/Specific/Medical/bandage.rsi", state: icon }
+  spawn: MetroBandage
+  maxCount: 4

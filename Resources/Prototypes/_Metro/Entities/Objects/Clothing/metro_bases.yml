@@ -1,0 +1,129 @@
+# === БАЗЫ БРОНИ И СНАРЯЖЕНИЯ METRO14 ===
+
+- type: entity
+  abstract: true
+  parent: STClothingOuterBase
+  id: MetroClothingOuterT1Base
+  suffix: Metro, T1
+  components:
+  - type: Armor
+    armorClass: 1
+    modifiers:
+      flatReductions:
+        Blunt: 1
+        Slash: 1
+        Piercing: 3
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.90
+        Radiation: 0.85
+
+- type: entity
+  abstract: true
+  parent: STClothingOuterBase
+  id: MetroClothingOuterT2Base
+  suffix: Metro, T2
+  components:
+  - type: Armor
+    armorClass: 2
+    modifiers:
+      flatReductions:
+        Blunt: 3
+        Slash: 3
+        Piercing: 5
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.80
+
+- type: entity
+  abstract: true
+  parent: STClothingOuterBase
+  id: MetroClothingOuterT3Base
+  suffix: Metro, T3
+  components:
+  - type: Armor
+    armorClass: 3
+    modifiers:
+      flatReductions:
+        Blunt: 6
+        Slash: 6
+        Piercing: 8
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.65
+
+- type: entity
+  abstract: true
+  parent: ClothingHeadBase
+  id: MetroClothingHeadHelmetT2Base
+  suffix: Metro, T2
+  components:
+  - type: Clothing
+    equipDelay: 3
+    unequipDelay: 3
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - HeadTop
+    - HeadSide
+  - type: Armor
+    armorClass: 2
+    modifiers:
+      coefficients:
+        Blunt: 0.80
+        Slash: 0.80
+        Piercing: 0.90
+  - type: Reflect
+    reflectProb: 0.08
+    spread: 360
+    reflects:
+      - NonEnergy
+    soundOnReflect: /Audio/_Stalker/Effects/sear.ogg
+
+- type: entity
+  abstract: true
+  parent: ClothingHeadBase
+  id: MetroClothingHeadHelmetT3Base
+  suffix: Metro, T3
+  components:
+  - type: Clothing
+    equipDelay: 3
+    unequipDelay: 3
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - HeadTop
+    - HeadSide
+  - type: Armor
+    armorClass: 3
+    modifiers:
+      coefficients:
+        Blunt: 0.80
+        Slash: 0.80
+        Piercing: 0.80
+  - type: Reflect
+    reflectProb: 0.12
+    spread: 360
+    reflects:
+      - NonEnergy
+    soundOnReflect: /Audio/_Stalker/Effects/sear.ogg
+
+- type: entity
+  abstract: true
+  parent: ClothingBeltStorageBase
+  id: MetroClothingBeltRPSBase
+  suffix: Metro
+  components:
+  - type: Storage
+    maxItemSize: Normal
+    defaultStorageOrientation: Vertical
+    grid:
+    - 0,0,0,1
+    - 2,0,2,1
+    - 4,0,4,1
+    - 6,0,6,1
+    - 8,0,8,1
+    - 10,0,10,1
