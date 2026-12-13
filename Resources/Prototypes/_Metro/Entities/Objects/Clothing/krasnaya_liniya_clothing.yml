@@ -3,8 +3,8 @@
 - type: entity
   parent: MetroClothingOuterT1Base
   id: MetroKrasnayaOuterKurtkaT1
-  name: куртка бойца Красной Линии
-  description: Плотная полевая куртка красноармейца, защищающая от сырости тоннелей и мелких осколков.
+  name: полевая куртка 
+  description: Плотная полевая куртка, защищающая от сырости тоннелей и мелких осколков.
   suffix: Metro
   components:
   - type: STWeight
@@ -17,8 +17,8 @@
 - type: entity
   parent: MetroClothingOuterT2Base
   id: MetroKrasnayaOuterBronyaT2
-  name: бронежилет Т2 Красной Линии
-  description: Армейский бронежилет среднего класса защиты, стоящий на снабжении Красной Линии.
+  name: бронежилет
+  description: Армейский бронежилет среднего класса защиты
   suffix: Metro
   components:
   - type: STWeight
@@ -31,8 +31,8 @@
 - type: entity
   parent: MetroClothingOuterT3Base
   id: MetroKrasnayaOuterBronyaT3
-  name: тяжёлый бронежилет Т3 Красной Линии
-  description: Тяжёлый штурмовой бронежилет третьего класса защиты, выдаваемый ударным подразделениям Красной Линии.
+  name: тяжёлый бронежилет
+  description: Тяжёлый штурмовой бронежилет третьего класса защиты
   suffix: Metro
   components:
   - type: STWeight
@@ -47,7 +47,7 @@
 - type: entity
   parent: MetroClothingHeadHelmetT2Base
   id: MetroKrasnayaHeadGreenHelmetT2
-  name: стальной шлем Красной Линии
+  name: Cтальной шлем
   description: Зелёная армейская каска второго класса защиты с подтулейным устройством.
   suffix: Metro
   components:
@@ -61,8 +61,8 @@
 - type: entity
   parent: MetroClothingHeadHelmetT3Base
   id: MetroKrasnayaHeadAltynT3
-  name: шлем «Алтын» Красной Линии
-  description: Тяжёлый штурмовой шлем с титановым куполом и защитным забралом для бойцов спецотрядов Красной Линии.
+  name: Шлем Алтын 
+  description: Тяжёлый штурмовой шлем с титановым куполом и защитным забралом.
   suffix: Metro
   components:
   - type: STWeight
@@ -75,8 +75,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: MetroKrasnayaHeadFurazhka
-  name: офицерская фуражка Красной Линии
-  description: Форменная фуражка командного состава Красной Линии с красным околышем.
+  name: офицерская фуражка
+  description: Форменная фуражка командного состава
   suffix: Metro
   components:
   - type: STWeight
@@ -91,8 +91,8 @@
 - type: entity
   parent: STClothingLegsBase
   id: MetroKrasnayaLegsBrownPants
-  name: коричневые штаны Красной Линии
-  description: Прочные полевые брюки защитно-коричневого оттенка из обмундирования Красной Линии.
+  name: коричневые штаны
+  description: Прочные полевые брюки защитно-коричневого оттенка 
   suffix: Metro
   components:
   - type: STWeight
@@ -105,7 +105,7 @@
 - type: entity
   parent: ClothingHandsBase
   id: MetroKrasnayaHandsBrownGloves
-  name: коричневые перчатки Красной Линии
+  name: коричневые перчатки
   description: Плотные кожаные перчатки коричневого цвета для работы с оружием в сырых тоннелях.
   suffix: Metro
   components:
@@ -119,7 +119,7 @@
 - type: entity
   parent: MetroClothingBeltRPSBase
   id: MetroKrasnayaBeltRPSBrown
-  name: коричневая РПС Красной Линии
+  name: коричневая РПС 
   description: Коричневая ременно-плечевая система с шестью раздельными подсумками под магазины.
   suffix: Metro
   components:

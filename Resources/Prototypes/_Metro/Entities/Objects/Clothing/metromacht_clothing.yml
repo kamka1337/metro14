@@ -3,8 +3,8 @@
 - type: entity
   parent: MetroClothingOuterT3Base
   id: MetroClothingOuter6B13Black
-  name: чёрный бронежилет 6Б13 Метромахта
-  description: Тяжёлый штурмовой бронежилет, перекрашенный в чёрный цвет для ударных подразделений Метромахта.
+  name: Тяжелый бронежилет  6б13
+  description: Тяжёлый штурмовой бронежилет
   suffix: Metro
   components:
   - type: STWeight
@@ -17,8 +17,8 @@
 - type: entity
   parent: MetroClothingOuterT2Base
   id: MetroClothingOuter6B2Black
-  name: чёрный бронежилет 6Б2 Метромахта
-  description: Довоенный бронежилет 6Б2, выкрашенный в чёрный цвет для бойцов Метромахта.
+  name: чёрный бронежилет 6Б2
+  description: Довоенный бронежилет 6Б2, выкрашенный в чёрный цвет
   suffix: Metro
   components:
   - type: STWeight
@@ -45,7 +45,7 @@
 - type: entity
   parent: MetroClothingOuterT1Base
   id: MetroClothingOuterOfficerMundir
-  name: офицерский мундир Метромахта
+  name: офицерский мундир
   description: Парадно-полевой мундир командного состава Метромахта из плотного тёмного сукна.
   suffix: Metro
   components:
@@ -59,7 +59,7 @@
 - type: entity
   parent: MetroClothingOuterT1Base
   id: MetroClothingOuterSoldatKurtka
-  name: солдатская куртка Метромахта
+  name: полевая куртка 
   description: Плотная полевая куртка рядового состава Метромахта, защищающая от сырости и сквозняков тоннелей.
   suffix: Metro
   components:
@@ -73,8 +73,8 @@
 - type: entity
   parent: MetroClothingOuterT2Base
   id: MetroClothingOuterBronyaT2
-  name: бронежилет Т2 Метромахта
-  description: Штатный бронежилет среднего класса защиты на вооружении подразделений Метромахта.
+  name: бронежилет 
+  description: Штатный бронежилет среднего класса защиты
   suffix: Metro
   components:
   - type: STWeight
@@ -87,8 +87,8 @@
 - type: entity
   parent: MetroClothingOuterT3Base
   id: MetroClothingOuterBronyaT3
-  name: тяжёлый бронежилет Т3 Метромахта
-  description: Усиленный штурмовой бронежилет третьего класса защиты для ударных отрядов Метромахта.
+  name: тяжёлый бронежилет
+  description: Усиленный штурмовой бронежилет третьего класса защиты
   suffix: Metro
   components:
   - type: STWeight
@@ -104,7 +104,7 @@
   parent: STClothingCapeBase
   id: MetroClothingCloakOfficerPlash
   name: офицерский плащ Метромахта
-  description: Длинный тёмный плащ командного состава Метромахта, накидываемый поверх формы или брони.
+  description: Длинный тёмный плащ, накидываемый поверх формы или брони.
   suffix: Metro
   components:
   - type: STWeight
@@ -119,8 +119,8 @@
 - type: entity
   parent: STClothingTorsoBase
   id: MetroClothingTorsoBlackTurtleneck
-  name: чёрная водолазка Метромахта
-  description: Плотная чёрная водолазка с высоким воротом, входящая в стандартное обмундирование Метромахта.
+  name: чёрная водолазка
+  description: Плотная чёрная водолазка с высоким воротом.
   suffix: Metro
   components:
   - type: STWeight
@@ -133,8 +133,8 @@
 - type: entity
   parent: STClothingTorsoBase
   id: MetroClothingTorsoOfficerKurtka
-  name: офицерский китель Метромахта
-  description: Строгий тёмный китель офицера Метромахта, носимый под мундир или бронежилет.
+  name: офицерский китель
+  description: Строгий тёмный китель, носимый под мундир или бронежилет.
   suffix: Metro
   components:
   - type: STWeight
@@ -149,8 +149,8 @@
 - type: entity
   parent: STClothingLegsBase
   id: MetroClothingLegsGray
-  name: серые штаны Метромахта
-  description: Прочные полевые брюки серого цвета из стандартного комплекта формы Метромахта.
+  name: серые штаны 
+  description: Прочные полевые брюки серого цвета
   suffix: Metro
   components:
   - type: STWeight
@@ -163,8 +163,8 @@
 - type: entity
   parent: STClothingLegsBase
   id: MetroClothingLegsLightBrown
-  name: светло-коричневые штаны Метромахта
-  description: Плотные форменные брюки светло-коричневого оттенка, распространённые среди гарнизонов Метромахта.
+  name: светло-коричневые штаны 
+  description: Плотные форменные брюки светло-коричневого оттенка
   suffix: Metro
   components:
   - type: STWeight
@@ -179,8 +179,8 @@
 - type: entity
   parent: MetroClothingHeadHelmetT3Base
   id: MetroClothingHeadGrayAssaultHelmet
-  name: серый штурмовой шлем Метромахта
-  description: Закрытый штурмовой шлем серого цвета для бойцов передовых отрядов Метромахта.
+  name: серый штурмовой шлем 
+  description: Закрытый штурмовой шлем серого цвета
   suffix: Metro
   components:
   - type: STWeight
@@ -193,8 +193,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: MetroClothingHeadGrayCap
-  name: серое кепи Метромахта
-  description: Форменное серое кепи с жёстким козырьком, часть повседневного обмундирования Метромахта.
+  name: серое кепи 
+  description: Форменное серое кепи с жёстким козырьком
   suffix: Metro
   components:
   - type: STWeight
@@ -207,8 +207,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: MetroClothingHeadGrayOfficerFurazhka
-  name: офицерская фуражка Метромахта
-  description: Серая фуражка с высокой тульей и кокардой, знак принадлежности к командному составу Метромахта.
+  name: офицерская фуражка 
+  description: Серая фуражка с высокой тульей
   suffix: Metro
   components:
   - type: STWeight
@@ -223,7 +223,7 @@
 - type: entity
   parent: STClothingMaskGas
   id: MetroClothingMaskFourlinse
-  name: четырёхлинзовый противогаз Метромахта
+  name: четырёхлинзовый противогаз 
   description: Специализированный противогаз с четырьмя раздельными окулярами, обеспечивающий широкий обзор в бою и на поверхности.
   suffix: Metro
   components:
@@ -255,9 +255,8 @@
 - type: entity
   parent: MetroClothingBeltRPSBase
   id: MetroClothingBeltRPSBlack
-  name: чёрная РПС Метромахта
-  description: Чёрная ременно-плечевая система с подсумками для боеприпасов и снаряжения, используемая бойцами Метромахта.
-  suffix: Metro
+  name: чёрная РПС 
+  description: Чёрная ременно-плечевая система с подсумками для боеприпасов и снаряжения
   components:
   - type: STWeight
     self: 1.2
@@ -269,7 +268,7 @@
 - type: entity
   parent: MetroClothingBeltRPSBase
   id: MetroClothingBeltRPSWhite
-  name: белая РПС Метромахта
+  name: белая РПС 
   description: Светлая ременно-плечевая система с подсумками для патронов и полевого снаряжения.
   suffix: Metro
   components:
