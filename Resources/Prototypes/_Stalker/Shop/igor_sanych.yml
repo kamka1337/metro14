@@ -180,10 +180,20 @@
       category: STShopGear
       price: 60
       priority: 5
+    - productEntity: STArmor6B2
+      category: STShopGear
+      price: 40
+      priority: 6
+    - productEntity: STShoesArmy
+      category: STShopGear
+      price: 5
+      priority: 7
 
   buyback:
-    - productEntity: MutantPartBlindDogTail
-      price: 5
+    - productEntity: MutantPartRatTooth
+      price: 15
+    - productEntity: MutantPartChurzikTail
+      price: 30
     # Материалы T1 (5)
     - productEntity: STCraftSheetCopperT1
       price: 5
@@ -264,7 +274,7 @@
   id: STTraderIgorSanych
   name: Игорь Саныч
   description: Местный торговец сталкеров. Принимает армейские патроны 5,45x39 и скупает материалы.
-  suffix: ST, Торговец
+  suffix: Metro, Торговец
   placement:
     mode: SnapgridCenter
   components:

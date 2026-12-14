@@ -9,6 +9,40 @@
       size: Small
       shape:
         - 0,0,0,1
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartRatTooth
+  name: зуб крысы
+  description: Острый, пожелтевший резец мутировавшей туннельной крысы. Ценится среди торговцев как трофей.
+  suffix: Metro
+  components:
+    - type: STWeight
+      self: 0.1
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/rat_tooth.rsi
+      state: icon
+    - type: Item
+      size: Tiny
+      shape:
+        - 0,0,0,0
+
+- type: entity
+  parent: BaseMutantPart
+  id: MutantPartChurzikTail
+  name: хвост кикиморы
+  description: Жёсткий чешуйчатый хвост туннельной кикиморы. Доказательство успешной охоты в глубинах метро.
+  suffix: Metro
+  components:
+    - type: STWeight
+      self: 0.3
+    - type: Sprite
+      sprite: _Stalker/Objects/MutantParts/churzik_tail.rsi
+      state: icon
+    - type: Item
+      size: Small
+      shape:
+        - 0,0,0,1
 - type: entity
   parent: BaseMutantPart
   id: MutantPartPseudodogTail

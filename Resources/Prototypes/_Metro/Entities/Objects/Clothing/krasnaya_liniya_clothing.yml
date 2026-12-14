@@ -129,3 +129,17 @@
     sprite: _Metro/Objects/Clothing/belt/krasnaya_brown_rps.rsi
   - type: Clothing
     sprite: _Metro/Objects/Clothing/belt/krasnaya_brown_rps.rsi
+
+- type: entity
+  parent: STClothingTorsoBase
+  id: MetroClothingTorsoFufaika
+  name: фуфайка
+  description: Тёплая стёганая фуфайка, хорошо согревающая в сырых и холодных тоннелях метро.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 1.0
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Torso/fufaika.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Torso/fufaika.rsi

@@ -55,7 +55,7 @@
   id: STFoodBreadPlain
   name: буханка хлеба
   description: Свежая буханка серого хлеба из подземных пекарен. Простая, но сытная еда.
-  suffix: ST
+  suffix: Metro
   components:
     - type: STWeight
       self: 0.35
@@ -68,7 +68,7 @@
   id: STFoodCannedMeat
   name: мясная консерва
   description: Жестяная банка тушёнки. Хорошо хранится и отлично утоляет голод в дороге.
-  suffix: ST
+  suffix: Metro
   components:
     - type: STWeight
       self: 0.45

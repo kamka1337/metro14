@@ -1,8 +1,8 @@
 - type: entity
   id: STSpawnerCrateMaterialsT1
-  name: спавнер ящика с материалами (T1-T2)
+  name: спавнер ящика с материалами
   parent: MarkerBase
-  suffix: Stalker, т1
+  suffix: Metro, т1
   components:
   - type: Sprite
     layers:
@@ -14,9 +14,9 @@
 
 - type: entity
   id: STSpawnerCrateMaterialsT2
-  name: спавнер ящика с материалами (T1-T3)
+  name: спавнер ящика с материалами
   parent: MarkerBase
-  suffix: Stalker, т2
+  suffix: Metro, т2
   components:
   - type: Sprite
     layers:
@@ -28,9 +28,9 @@
 
 - type: entity
   id: STSpawnerCrateMaterialsT3
-  name: спавнер ящика с материалами (T1-T4)
+  name: спавнер ящика с материалами
   parent: MarkerBase
-  suffix: Stalker, т3
+  suffix: Metro, т3
   components:
   - type: Sprite
     layers:
@@ -42,9 +42,9 @@
 
 - type: entity
   id: STSpawnerCrateMaterialsT4
-  name: спавнер ящика с материалами (T1-T5)
+  name: спавнер ящика с материалами
   parent: MarkerBase
-  suffix: Stalker, т4
+  suffix: Metro, т4
   components:
   - type: Sprite
     layers:

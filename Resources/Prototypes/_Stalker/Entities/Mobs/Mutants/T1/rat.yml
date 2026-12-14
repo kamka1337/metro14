@@ -2,7 +2,7 @@
   parent: BaseMobMutant
   id: MobMutantRat
   name: крыса
-  suffix: ST, T1
+  suffix: Metro, T0
   description: Злая, голодная, большая крыса.
   components:
   - type: Fixtures
@@ -60,6 +60,11 @@
     baseSprintSpeed: 4
   - type: Damageable
     damageModifierSet: STMutantT1DamageModifierSet
+  - type: Butcherable
+    spawned:
+      - id: MutantPartRatTooth
+        maxAmount: 1
+        prob: 1
   - type: SlowOnDamage
     speedModifierThresholds:
       30: 0.9

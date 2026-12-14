@@ -1,10 +1,54 @@
 - type: entity
-  parent: BlueCrate
+  abstract: true
+  parent: BaseStructure
+  id: STCrateMaterialsBase
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.29"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: InteractionOutline
+  - type: Storage
+    grid:
+    - 0,0,7,4
+    maxItemSize: Normal
+    quickInsert: false
+    areaInsert: false
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+
+- type: entity
+  parent: STCrateMaterialsBase
   id: STCrateMaterialsT1T2
-  name: ящик с материалами (T1-T2)
-  suffix: Stalker, лут, T1
+  name: ящик с материалами
+  suffix: Metro, т1
   description: Потрёпанный синий ящик, в котором периодически появляются базовые материалы для крафта.
   components:
+  - type: Icon
+    sprite: _Stalker/Objects/Other/Boxes/blue_crate.rsi
+    state: icon
+  - type: Sprite
+    sprite: _Stalker/Objects/Other/Boxes/blue_crate.rsi
+    layers:
+    - state: base
+    - state: closed
   - type: STTimedStorageRefill
     interval: 900
     clearBeforeRefill: true
@@ -12,12 +56,20 @@
       tableId: STCrateLootTableT1T2
 
 - type: entity
-  parent: BlueCrate
+  parent: STCrateMaterialsBase
   id: STCrateMaterialsT1T3
-  name: ящик с материалами (T1-T3)
-  suffix: Stalker, лут, T2
+  name: ящик с материалами
+  suffix: Metro, т2
   description: Потрёпанный синий ящик, в котором периодически появляются материалы для крафта.
   components:
+  - type: Icon
+    sprite: _Stalker/Objects/Other/Boxes/blue_crate.rsi
+    state: icon
+  - type: Sprite
+    sprite: _Stalker/Objects/Other/Boxes/blue_crate.rsi
+    layers:
+    - state: base
+    - state: closed
   - type: STTimedStorageRefill
     interval: 900
     clearBeforeRefill: true
@@ -25,12 +77,20 @@
       tableId: STCrateLootTableT1T3
 
 - type: entity
-  parent: GreenCrateTearTwo
+  parent: STCrateMaterialsBase
   id: STCrateMaterialsT1T4
-  name: ящик с материалами (T1-T4)
-  suffix: Stalker, лут, T3
+  name: ящик с материалами
+  suffix: Metro, т3
   description: Потрёпанный зелёный ящик, в котором периодически появляются ценные материалы для крафта.
   components:
+  - type: Icon
+    sprite: _Stalker/Objects/Other/Boxes/green_crate.rsi
+    state: icon
+  - type: Sprite
+    sprite: _Stalker/Objects/Other/Boxes/green_crate.rsi
+    layers:
+    - state: base
+    - state: closed
   - type: STTimedStorageRefill
     interval: 900
     clearBeforeRefill: true
@@ -38,12 +98,20 @@
       tableId: STCrateLootTableT1T4
 
 - type: entity
-  parent: GreenCrateTearTwo
+  parent: STCrateMaterialsBase
   id: STCrateMaterialsT1T5
-  name: ящик с материалами (T1-T5)
-  suffix: Stalker, лут, T4
+  name: ящик с материалами
+  suffix: Metro, т4
   description: Потрёпанный зелёный ящик, в котором периодически появляются редкие материалы для крафта.
   components:
+  - type: Icon
+    sprite: _Stalker/Objects/Other/Boxes/green_crate.rsi
+    state: icon
+  - type: Sprite
+    sprite: _Stalker/Objects/Other/Boxes/green_crate.rsi
+    layers:
+    - state: base
+    - state: closed
   - type: STTimedStorageRefill
     interval: 900
     clearBeforeRefill: true

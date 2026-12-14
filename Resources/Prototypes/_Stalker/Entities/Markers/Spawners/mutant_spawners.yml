@@ -1,0 +1,25 @@
+- type: entity
+  id: STSpawnerMutantRat
+  name: спавнер крысы
+  parent: MarkerBase
+  suffix: Metro, т0, 15м
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+  - type: STMutantSpawner
+    prototype: MobMutantRat
+    cooldown: 900
+
+- type: entity
+  id: STSpawnerMutantChurzik
+  name: спавнер кикиморы
+  parent: MarkerBase
+  suffix: Metro, т0, 15м
+  components:
+  - type: Sprite
+    layers:
+    - state: pink
+  - type: STMutantSpawner
+    prototype: BaseMobMutantChurzik
+    cooldown: 900

@@ -95,6 +95,12 @@
       price: 45
       priority: 2
 
+    # Броня
+    - productEntity: MetroClothingOuter6B2Black
+      category: STShopArmor
+      price: 40
+      priority: 1
+
     # Медицина
     - productEntity: STMedkitAI2
       category: STShopMedicine
@@ -140,10 +146,16 @@
       category: STShopGear
       price: 60
       priority: 5
+    - productEntity: STShoesArmy
+      category: STShopGear
+      price: 5
+      priority: 6
 
   buyback:
-    - productEntity: MutantPartBlindDogTail
-      price: 10
+    - productEntity: MutantPartRatTooth
+      price: 15
+    - productEntity: MutantPartChurzikTail
+      price: 30
     - productEntity: STCraftSheetCopperT1
       price: 10
     - productEntity: STCraftPinePlankT1
@@ -220,7 +232,7 @@
   id: STTraderBandit
   name: Торговец бандитов
   description: Торговец бандитской шайки. Принимает армейские патроны 5,45x39 и скупает материалы.
-  suffix: ST, Торговец, Бандиты
+  suffix: Metro, Торговец, Бандиты
   components:
     - type: STShop
       shopName: Торговец бандитов
@@ -327,10 +339,14 @@
       priority: 2
 
     # Броня и форма Метромахта (без 6Б2 и 6Б13)
+    - productEntity: ClothingBandageStalkerWhite
+      category: STShopArmor
+      price: 1
+      priority: 1
     - productEntity: MetroClothingHandsBlackGloves
       category: STShopArmor
       price: 10
-      priority: 1
+      priority: 2
     - productEntity: MetroClothingHeadGrayCap
       category: STShopArmor
       price: 10
@@ -387,14 +403,10 @@
       category: STShopArmor
       price: 120
       priority: 15
-    - productEntity: MetroClothingOuterT3Armor
-      category: STShopArmor
-      price: 155
-      priority: 16
     - productEntity: MetroClothingOuterBronyaT3
       category: STShopArmor
       price: 170
-      priority: 17
+      priority: 16
 
     # Медицина
     - productEntity: STMedkitAI2
@@ -441,10 +453,20 @@
       category: STShopGear
       price: 60
       priority: 5
+    - productEntity: BarberScissors
+      category: STShopGear
+      price: 25
+      priority: 6
+    - productEntity: STShoesArmy
+      category: STShopGear
+      price: 5
+      priority: 7
 
   buyback:
-    - productEntity: MutantPartBlindDogTail
-      price: 10
+    - productEntity: MutantPartRatTooth
+      price: 15
+    - productEntity: MutantPartChurzikTail
+      price: 30
     - productEntity: STCraftSheetCopperT1
       price: 10
     - productEntity: STCraftPinePlankT1
@@ -521,7 +543,7 @@
   id: STTraderMetromacht
   name: Интендант Метромахта
   description: Военный интендант Метромахта. Принимает армейские патроны 5,45x39 и скупает материалы.
-  suffix: ST, Торговец, Метромахт
+  suffix: Metro, Торговец, Метромахт
   components:
     - type: STShop
       shopName: Интендант Метромахта
@@ -628,10 +650,18 @@
       priority: 2
 
     # Броня и форма Красной Линии
+    - productEntity: ClothingBandageStalkerRed
+      category: STShopArmor
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingTorsoFufaika
+      category: STShopArmor
+      price: 10
+      priority: 2
     - productEntity: MetroKrasnayaHandsBrownGloves
       category: STShopArmor
       price: 10
-      priority: 1
+      priority: 3
     - productEntity: MetroKrasnayaHeadFurazhka
       category: STShopArmor
       price: 12
@@ -710,10 +740,20 @@
       category: STShopGear
       price: 60
       priority: 5
+    - productEntity: BarberScissors
+      category: STShopGear
+      price: 25
+      priority: 6
+    - productEntity: STShoesArmy
+      category: STShopGear
+      price: 5
+      priority: 7
 
   buyback:
-    - productEntity: MutantPartBlindDogTail
-      price: 10
+    - productEntity: MutantPartRatTooth
+      price: 15
+    - productEntity: MutantPartChurzikTail
+      price: 30
     - productEntity: STCraftSheetCopperT1
       price: 10
     - productEntity: STCraftPinePlankT1
@@ -790,7 +830,7 @@
   id: STTraderKrasnayaLiniya
   name: Комиссар снабжения Красной Линии
   description: Интендант Красной Линии. Принимает армейские патроны 5,45x39 и скупает материалы.
-  suffix: ST, Торговец, Красная Линия
+  suffix: Metro, Торговец, Красная Линия
   components:
     - type: STShop
       shopName: Комиссар снабжения Красной Линии

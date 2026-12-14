@@ -2,8 +2,8 @@
   parent: STBaseMobMutant
   id: BaseMobMutantChurzik
   name: Кикимора
-  suffix: ST, T1
-  description: если и есть наиболее жалкий, трусливый хищник среди фауны Чернобыльской Зоны Отчуждения, то это они. Происхождение их определить проблематично, но тонкий хвост невольно намекает, что их предками возможно были огромные крысы, которые перешли на более обширный рацион.
+  suffix: Metro, T0
+  description: Жалкий и прожорливый туннельный хищник, обитающий на заброшенных перегонах и в сырых технических коллекторах метро. Голый чешуйчатый хвост и повадки выдают в них потомков мутировавших подземных крыс.
   components:
     - type: EmitSoundOnSpawn
       sound:
@@ -15,7 +15,7 @@
       damageModifierSet: STMutantT1DamageModifierSet
     - type: HTN
       rootTask:
-        task: STBlindDogWhiteCompound
+        task: STSimpleHostileCompound
       blackboard:
         VisionRadius: !type:Single
           25
@@ -23,7 +23,7 @@
           15
     - type: Butcherable
       spawned:
-        - id: MutantPartBlindDogTail
+        - id: MutantPartChurzikTail
           maxAmount: 1
           prob: 1
     - type: DamageStateVisuals
@@ -38,7 +38,7 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 140
+            damage: 160
           behaviors:
             - !type:PlaySoundBehavior
               sound:
@@ -46,7 +46,7 @@
     - type: MobThresholds
       thresholds:
         0: Alive
-        140: Dead
+        160: Dead
     - type: MeleeWeapon
       attackRate: 2
       angle: 20

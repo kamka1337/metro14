@@ -89,6 +89,8 @@
   - type: Damageable
     damageContainer: Mutant
     damageModifierSet: STMutantT1DamageModifierSet
+  - type: Injurable
+    damageContainer: Mutant
   - type: AtmosExposed
   - type: Flammable
     fireSpread: true
@@ -254,6 +256,8 @@
     - type: Damageable
       damageContainer: Mutant
       damageModifierSet: STMutantT1DamageModifierSet
+    - type: Injurable
+      damageContainer: Mutant
     - type: AtmosExposed
     - type: Flammable
       fireSpread: true

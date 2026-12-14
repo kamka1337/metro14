@@ -55,7 +55,7 @@
   id: ClothingBackpackStalkerZaryaGreen
   name: походный рюкзак
   description: Вместительный походный рюкзак оливкового цвета, перешитый для долгих вылазок по туннелям метро.
-  suffix: ST
+  suffix: Metro
   components:
     - type: Storage
       grid:
