@@ -1,8 +1,8 @@
 - type: entity
-  name: seclite
+  name: советский металлический фонарик
   parent: FlashlightSeclite
   id: STFlashlightSeclite
-  description: A robust flashligt.
+  description: Надёжный советский фонарь в прочном металлическом корпусе, незаменимый в тёмных тоннелях метро.
   suffix: ST
   components:
   - type: ToggleableLightVisuals

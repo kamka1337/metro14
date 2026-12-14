@@ -1,0 +1,758 @@
+# === БАНДИТЫ: ТОРГОВЕЦ БАНДИТОВ ===
+
+- type: stShopPreset
+  id: STShopBandit
+  listings:
+    # Оружие
+    - productEntity: STWeaponShotgunTOZ34
+      category: STShopWeapons
+      price: 55
+      priority: 1
+    - productEntity: STWeaponSniperMosin
+      category: STShopWeapons
+      price: 75
+      priority: 2
+    - productEntity: STWeaponRifleAKS74USERAPH
+      category: STShopWeapons
+      price: 85
+      priority: 3
+    - productEntity: STWeaponRifleAKS74
+      category: STShopWeapons
+      price: 125
+      priority: 4
+    - productEntity: STWeaponRifleAKM
+      category: STShopWeapons
+      price: 140
+      priority: 5
+    - productEntity: STWeaponRifleAKMC
+      category: STShopWeapons
+      price: 145
+      priority: 6
+
+    # Боеприпасы T2-T3
+    - productEntity: 7mmBuckshotBox
+      category: STShopAmmo
+      price: 14
+      priority: 1
+    - productEntity: 754FMJBox
+      category: STShopAmmo
+      price: 12
+      priority: 2
+    - productEntity: 754PCBox
+      category: STShopAmmo
+      price: 18
+      priority: 3
+    - productEntity: 545FMJBox
+      category: STShopAmmo
+      price: 16
+      priority: 4
+    - productEntity: 545PCBox
+      category: STShopAmmo
+      price: 22
+      priority: 5
+    - productEntity: 739FMJBox
+      category: STShopAmmo
+      price: 18
+      priority: 6
+    - productEntity: 739PCBox
+      category: STShopAmmo
+      price: 24
+      priority: 7
+
+    # Магазины
+    - productEntity: Base545MagUblyudok
+      category: STShopMagazines
+      price: 8
+      priority: 1
+    - productEntity: Base545Mag10
+      category: STShopMagazines
+      price: 8
+      priority: 2
+    - productEntity: 545Mag20
+      category: STShopMagazines
+      price: 16
+      priority: 3
+    - productEntity: 545Mag30
+      category: STShopMagazines
+      price: 24
+      priority: 4
+    - productEntity: Base739Mag10
+      category: STShopMagazines
+      price: 12
+      priority: 5
+    - productEntity: 739Mag30
+      category: STShopMagazines
+      price: 28
+      priority: 6
+
+    # Медицина
+    - productEntity: STMedkitAI2
+      category: STShopMedicine
+      price: 12
+      priority: 1
+    - productEntity: MetroBandage
+      category: STShopMedicine
+      price: 4
+      priority: 2
+
+    # Провизия
+    - productEntity: STFoodBreadPlain
+      category: STShopFood
+      price: 2
+      priority: 1
+    - productEntity: STFoodCannedMeat
+      category: STShopFood
+      price: 4
+      priority: 2
+    - productEntity: DrinkWaterBottleFull
+      category: STShopFood
+      price: 2
+      priority: 3
+
+    # Снаряжение
+    - productEntity: ClothingBackpackStalkerZaryaGreen
+      category: STShopGear
+      price: 15
+      priority: 1
+    - productEntity: PowerCellHyper
+      category: STShopGear
+      price: 10
+      priority: 2
+    - productEntity: STFlashlightSeclite
+      category: STShopGear
+      price: 6
+      priority: 3
+    - productEntity: CombatKnife
+      category: STShopGear
+      price: 12
+      priority: 4
+
+  buyback:
+    - productEntity: MutantPartBlindDogTail
+      price: 10
+    - productEntity: STCraftSheetCopperT1
+      price: 10
+    - productEntity: STCraftPinePlankT1
+      price: 10
+    - productEntity: STCraftCottonFabricT1
+      price: 10
+    - productEntity: STCraftPlasticFittingT1
+      price: 10
+    - productEntity: STCraftGlassT1
+      price: 10
+    - productEntity: STCraftBasicPCBT1
+      price: 10
+    - productEntity: STCraftBasicThreadKitT1
+      price: 10
+    - productEntity: STCraftSheetIronT2
+      price: 20
+    - productEntity: STCraftBirchPlankT2
+      price: 20
+    - productEntity: STCraftHideT2
+      price: 20
+    - productEntity: STCraftPlasticFittingT2
+      price: 20
+    - productEntity: STCraftGlassT2
+      price: 20
+    - productEntity: STCraftStandardPCBT2
+      price: 20
+    - productEntity: STCraftTapeKitT2
+      price: 20
+    - productEntity: STCraftSheetBrassT3
+      price: 30
+    - productEntity: STCraftOakPlankT3
+      price: 30
+    - productEntity: STCraftSturdyHideT3
+      price: 30
+    - productEntity: STCraftPlasticFittingT3
+      price: 30
+    - productEntity: STCraftQuartzCrystalT3
+      price: 30
+    - productEntity: STCraftMultilayerPCBT3
+      price: 30
+    - productEntity: STCraftGlueKitT3
+      price: 30
+    - productEntity: STCraftSheetAluminumT4
+      price: 60
+    - productEntity: STCraftYewPlankT4
+      price: 60
+    - productEntity: STCraftPolymerFabricT4
+      price: 60
+    - productEntity: STCraftPlasticFittingT4
+      price: 60
+    - productEntity: STCraftSapphireCrystalT4
+      price: 60
+    - productEntity: STCraftHighPerformanceChipT4
+      price: 60
+    - productEntity: STCraftIndustrialThreadStaplesKitT4
+      price: 60
+    - productEntity: STCraftSheetSteelT5
+      price: 100
+    - productEntity: STCraftRedWoodPlankT5
+      price: 100
+    - productEntity: STCraftCompositeMaterialT5
+      price: 100
+    - productEntity: STCraftPlasticFittingT5
+      price: 100
+    - productEntity: STCraftAluminumOxideT5
+      price: 100
+    - productEntity: STCraftNanoChipT5
+      price: 100
+    - productEntity: STCraftHighStrengthKitT5
+      price: 100
+
+- type: entity
+  parent: STTraderIgorSanych
+  id: STTraderBandit
+  name: Торговец бандитов
+  description: Торговец бандитской шайки. Принимает армейские патроны 5,45x39 и скупает материалы.
+  suffix: ST, Торговец, Бандиты
+  components:
+    - type: STShop
+      shopName: Торговец бандитов
+      preset: STShopBandit
+      currencyStackType: MetroMilitary545
+      currencyEntity: STCartridge545Military
+      currencyName: арм. патр.
+
+# === МЕТРОМАХТ: ИНТЕНДАНТ МЕТРОМАХТА ===
+
+- type: stShopPreset
+  id: STShopMetromacht
+  listings:
+    # Оружие
+    - productEntity: STWeaponShotgunTOZ34
+      category: STShopWeapons
+      price: 55
+      priority: 1
+    - productEntity: STWeaponSniperMosin
+      category: STShopWeapons
+      price: 75
+      priority: 2
+    - productEntity: STWeaponRifleAKS74USERAPH
+      category: STShopWeapons
+      price: 85
+      priority: 3
+    - productEntity: STWeaponRifleAKS74
+      category: STShopWeapons
+      price: 125
+      priority: 4
+    - productEntity: STWeaponRifleAKM
+      category: STShopWeapons
+      price: 140
+      priority: 5
+    - productEntity: STWeaponRifleAKMC
+      category: STShopWeapons
+      price: 145
+      priority: 6
+
+    # Боеприпасы T2-T3
+    - productEntity: 7mmBuckshotBox
+      category: STShopAmmo
+      price: 14
+      priority: 1
+    - productEntity: 754FMJBox
+      category: STShopAmmo
+      price: 12
+      priority: 2
+    - productEntity: 754PCBox
+      category: STShopAmmo
+      price: 18
+      priority: 3
+    - productEntity: 545FMJBox
+      category: STShopAmmo
+      price: 16
+      priority: 4
+    - productEntity: 545PCBox
+      category: STShopAmmo
+      price: 22
+      priority: 5
+    - productEntity: 739FMJBox
+      category: STShopAmmo
+      price: 18
+      priority: 6
+    - productEntity: 739PCBox
+      category: STShopAmmo
+      price: 24
+      priority: 7
+
+    # Магазины
+    - productEntity: Base545MagUblyudok
+      category: STShopMagazines
+      price: 8
+      priority: 1
+    - productEntity: Base545Mag10
+      category: STShopMagazines
+      price: 8
+      priority: 2
+    - productEntity: 545Mag20
+      category: STShopMagazines
+      price: 16
+      priority: 3
+    - productEntity: 545Mag30
+      category: STShopMagazines
+      price: 24
+      priority: 4
+    - productEntity: Base739Mag10
+      category: STShopMagazines
+      price: 12
+      priority: 5
+    - productEntity: 739Mag30
+      category: STShopMagazines
+      price: 28
+      priority: 6
+
+    # Броня и форма Метромахта (без 6Б2 и 6Б13)
+    - productEntity: MetroClothingHandsBlackGloves
+      category: STShopArmor
+      price: 10
+      priority: 1
+    - productEntity: MetroClothingHeadGrayCap
+      category: STShopArmor
+      price: 10
+      priority: 2
+    - productEntity: MetroClothingHeadGrayOfficerFurazhka
+      category: STShopArmor
+      price: 12
+      priority: 3
+    - productEntity: MetroClothingTorsoBlackTurtleneck
+      category: STShopArmor
+      price: 10
+      priority: 4
+    - productEntity: MetroClothingTorsoOfficerKurtka
+      category: STShopArmor
+      price: 12
+      priority: 5
+    - productEntity: MetroClothingLegsGray
+      category: STShopArmor
+      price: 12
+      priority: 6
+    - productEntity: MetroClothingLegsLightBrown
+      category: STShopArmor
+      price: 12
+      priority: 7
+    - productEntity: MetroClothingCloakOfficerPlash
+      category: STShopArmor
+      price: 15
+      priority: 8
+    - productEntity: MetroClothingOuterSoldatKurtka
+      category: STShopArmor
+      price: 15
+      priority: 9
+    - productEntity: MetroClothingOuterOfficerMundir
+      category: STShopArmor
+      price: 15
+      priority: 10
+    - productEntity: MetroClothingMaskFourlinse
+      category: STShopArmor
+      price: 35
+      priority: 11
+    - productEntity: MetroClothingBeltRPSBlack
+      category: STShopArmor
+      price: 35
+      priority: 12
+    - productEntity: MetroClothingBeltRPSWhite
+      category: STShopArmor
+      price: 35
+      priority: 13
+    - productEntity: MetroClothingOuterBronyaT2
+      category: STShopArmor
+      price: 80
+      priority: 14
+    - productEntity: MetroClothingHeadGrayAssaultHelmet
+      category: STShopArmor
+      price: 120
+      priority: 15
+    - productEntity: MetroClothingOuterT3Armor
+      category: STShopArmor
+      price: 155
+      priority: 16
+    - productEntity: MetroClothingOuterBronyaT3
+      category: STShopArmor
+      price: 170
+      priority: 17
+
+    # Медицина
+    - productEntity: STMedkitAI2
+      category: STShopMedicine
+      price: 12
+      priority: 1
+    - productEntity: MetroBandage
+      category: STShopMedicine
+      price: 4
+      priority: 2
+
+    # Провизия
+    - productEntity: STFoodBreadPlain
+      category: STShopFood
+      price: 2
+      priority: 1
+    - productEntity: STFoodCannedMeat
+      category: STShopFood
+      price: 4
+      priority: 2
+    - productEntity: DrinkWaterBottleFull
+      category: STShopFood
+      price: 2
+      priority: 3
+
+    # Снаряжение
+    - productEntity: ClothingBackpackStalkerZaryaGreen
+      category: STShopGear
+      price: 15
+      priority: 1
+    - productEntity: PowerCellHyper
+      category: STShopGear
+      price: 10
+      priority: 2
+    - productEntity: STFlashlightSeclite
+      category: STShopGear
+      price: 6
+      priority: 3
+    - productEntity: CombatKnife
+      category: STShopGear
+      price: 12
+      priority: 4
+
+  buyback:
+    - productEntity: MutantPartBlindDogTail
+      price: 10
+    - productEntity: STCraftSheetCopperT1
+      price: 10
+    - productEntity: STCraftPinePlankT1
+      price: 10
+    - productEntity: STCraftCottonFabricT1
+      price: 10
+    - productEntity: STCraftPlasticFittingT1
+      price: 10
+    - productEntity: STCraftGlassT1
+      price: 10
+    - productEntity: STCraftBasicPCBT1
+      price: 10
+    - productEntity: STCraftBasicThreadKitT1
+      price: 10
+    - productEntity: STCraftSheetIronT2
+      price: 20
+    - productEntity: STCraftBirchPlankT2
+      price: 20
+    - productEntity: STCraftHideT2
+      price: 20
+    - productEntity: STCraftPlasticFittingT2
+      price: 20
+    - productEntity: STCraftGlassT2
+      price: 20
+    - productEntity: STCraftStandardPCBT2
+      price: 20
+    - productEntity: STCraftTapeKitT2
+      price: 20
+    - productEntity: STCraftSheetBrassT3
+      price: 30
+    - productEntity: STCraftOakPlankT3
+      price: 30
+    - productEntity: STCraftSturdyHideT3
+      price: 30
+    - productEntity: STCraftPlasticFittingT3
+      price: 30
+    - productEntity: STCraftQuartzCrystalT3
+      price: 30
+    - productEntity: STCraftMultilayerPCBT3
+      price: 30
+    - productEntity: STCraftGlueKitT3
+      price: 30
+    - productEntity: STCraftSheetAluminumT4
+      price: 60
+    - productEntity: STCraftYewPlankT4
+      price: 60
+    - productEntity: STCraftPolymerFabricT4
+      price: 60
+    - productEntity: STCraftPlasticFittingT4
+      price: 60
+    - productEntity: STCraftSapphireCrystalT4
+      price: 60
+    - productEntity: STCraftHighPerformanceChipT4
+      price: 60
+    - productEntity: STCraftIndustrialThreadStaplesKitT4
+      price: 60
+    - productEntity: STCraftSheetSteelT5
+      price: 100
+    - productEntity: STCraftRedWoodPlankT5
+      price: 100
+    - productEntity: STCraftCompositeMaterialT5
+      price: 100
+    - productEntity: STCraftPlasticFittingT5
+      price: 100
+    - productEntity: STCraftAluminumOxideT5
+      price: 100
+    - productEntity: STCraftNanoChipT5
+      price: 100
+    - productEntity: STCraftHighStrengthKitT5
+      price: 100
+
+- type: entity
+  parent: STTraderIgorSanych
+  id: STTraderMetromacht
+  name: Интендант Метромахта
+  description: Военный интендант Метромахта. Принимает армейские патроны 5,45x39 и скупает материалы.
+  suffix: ST, Торговец, Метромахт
+  components:
+    - type: STShop
+      shopName: Интендант Метромахта
+      preset: STShopMetromacht
+      currencyStackType: MetroMilitary545
+      currencyEntity: STCartridge545Military
+      currencyName: арм. патр.
+
+# === КРАСНАЯ ЛИНИЯ: КОМИССАР СНАБЖЕНИЯ КРАСНОЙ ЛИНИИ ===
+
+- type: stShopPreset
+  id: STShopKrasnayaLiniya
+  listings:
+    # Оружие
+    - productEntity: STWeaponShotgunTOZ34
+      category: STShopWeapons
+      price: 55
+      priority: 1
+    - productEntity: STWeaponSniperMosin
+      category: STShopWeapons
+      price: 75
+      priority: 2
+    - productEntity: STWeaponRifleAKS74USERAPH
+      category: STShopWeapons
+      price: 85
+      priority: 3
+    - productEntity: STWeaponRifleAKS74
+      category: STShopWeapons
+      price: 125
+      priority: 4
+    - productEntity: STWeaponRifleAKM
+      category: STShopWeapons
+      price: 140
+      priority: 5
+    - productEntity: STWeaponRifleAKMC
+      category: STShopWeapons
+      price: 145
+      priority: 6
+
+    # Боеприпасы T2-T3
+    - productEntity: 7mmBuckshotBox
+      category: STShopAmmo
+      price: 14
+      priority: 1
+    - productEntity: 754FMJBox
+      category: STShopAmmo
+      price: 12
+      priority: 2
+    - productEntity: 754PCBox
+      category: STShopAmmo
+      price: 18
+      priority: 3
+    - productEntity: 545FMJBox
+      category: STShopAmmo
+      price: 16
+      priority: 4
+    - productEntity: 545PCBox
+      category: STShopAmmo
+      price: 22
+      priority: 5
+    - productEntity: 739FMJBox
+      category: STShopAmmo
+      price: 18
+      priority: 6
+    - productEntity: 739PCBox
+      category: STShopAmmo
+      price: 24
+      priority: 7
+
+    # Магазины
+    - productEntity: Base545MagUblyudok
+      category: STShopMagazines
+      price: 8
+      priority: 1
+    - productEntity: Base545Mag10
+      category: STShopMagazines
+      price: 8
+      priority: 2
+    - productEntity: 545Mag20
+      category: STShopMagazines
+      price: 16
+      priority: 3
+    - productEntity: 545Mag30
+      category: STShopMagazines
+      price: 24
+      priority: 4
+    - productEntity: Base739Mag10
+      category: STShopMagazines
+      price: 12
+      priority: 5
+    - productEntity: 739Mag30
+      category: STShopMagazines
+      price: 28
+      priority: 6
+
+    # Броня и форма Красной Линии
+    - productEntity: MetroKrasnayaHandsBrownGloves
+      category: STShopArmor
+      price: 10
+      priority: 1
+    - productEntity: MetroKrasnayaHeadFurazhka
+      category: STShopArmor
+      price: 12
+      priority: 2
+    - productEntity: MetroKrasnayaLegsBrownPants
+      category: STShopArmor
+      price: 12
+      priority: 3
+    - productEntity: MetroKrasnayaOuterKurtkaT1
+      category: STShopArmor
+      price: 15
+      priority: 4
+    - productEntity: MetroKrasnayaBeltRPSBrown
+      category: STShopArmor
+      price: 35
+      priority: 5
+    - productEntity: MetroKrasnayaHeadGreenHelmetT2
+      category: STShopArmor
+      price: 65
+      priority: 6
+    - productEntity: MetroKrasnayaOuterBronyaT2
+      category: STShopArmor
+      price: 80
+      priority: 7
+    - productEntity: MetroKrasnayaHeadAltynT3
+      category: STShopArmor
+      price: 130
+      priority: 8
+    - productEntity: MetroKrasnayaOuterBronyaT3
+      category: STShopArmor
+      price: 170
+      priority: 9
+
+    # Медицина
+    - productEntity: STMedkitAI2
+      category: STShopMedicine
+      price: 12
+      priority: 1
+    - productEntity: MetroBandage
+      category: STShopMedicine
+      price: 4
+      priority: 2
+
+    # Провизия
+    - productEntity: STFoodBreadPlain
+      category: STShopFood
+      price: 2
+      priority: 1
+    - productEntity: STFoodCannedMeat
+      category: STShopFood
+      price: 4
+      priority: 2
+    - productEntity: DrinkWaterBottleFull
+      category: STShopFood
+      price: 2
+      priority: 3
+
+    # Снаряжение
+    - productEntity: ClothingBackpackStalkerZaryaGreen
+      category: STShopGear
+      price: 15
+      priority: 1
+    - productEntity: PowerCellHyper
+      category: STShopGear
+      price: 10
+      priority: 2
+    - productEntity: STFlashlightSeclite
+      category: STShopGear
+      price: 6
+      priority: 3
+    - productEntity: CombatKnife
+      category: STShopGear
+      price: 12
+      priority: 4
+
+  buyback:
+    - productEntity: MutantPartBlindDogTail
+      price: 10
+    - productEntity: STCraftSheetCopperT1
+      price: 10
+    - productEntity: STCraftPinePlankT1
+      price: 10
+    - productEntity: STCraftCottonFabricT1
+      price: 10
+    - productEntity: STCraftPlasticFittingT1
+      price: 10
+    - productEntity: STCraftGlassT1
+      price: 10
+    - productEntity: STCraftBasicPCBT1
+      price: 10
+    - productEntity: STCraftBasicThreadKitT1
+      price: 10
+    - productEntity: STCraftSheetIronT2
+      price: 20
+    - productEntity: STCraftBirchPlankT2
+      price: 20
+    - productEntity: STCraftHideT2
+      price: 20
+    - productEntity: STCraftPlasticFittingT2
+      price: 20
+    - productEntity: STCraftGlassT2
+      price: 20
+    - productEntity: STCraftStandardPCBT2
+      price: 20
+    - productEntity: STCraftTapeKitT2
+      price: 20
+    - productEntity: STCraftSheetBrassT3
+      price: 30
+    - productEntity: STCraftOakPlankT3
+      price: 30
+    - productEntity: STCraftSturdyHideT3
+      price: 30
+    - productEntity: STCraftPlasticFittingT3
+      price: 30
+    - productEntity: STCraftQuartzCrystalT3
+      price: 30
+    - productEntity: STCraftMultilayerPCBT3
+      price: 30
+    - productEntity: STCraftGlueKitT3
+      price: 30
+    - productEntity: STCraftSheetAluminumT4
+      price: 60
+    - productEntity: STCraftYewPlankT4
+      price: 60
+    - productEntity: STCraftPolymerFabricT4
+      price: 60
+    - productEntity: STCraftPlasticFittingT4
+      price: 60
+    - productEntity: STCraftSapphireCrystalT4
+      price: 60
+    - productEntity: STCraftHighPerformanceChipT4
+      price: 60
+    - productEntity: STCraftIndustrialThreadStaplesKitT4
+      price: 60
+    - productEntity: STCraftSheetSteelT5
+      price: 100
+    - productEntity: STCraftRedWoodPlankT5
+      price: 100
+    - productEntity: STCraftCompositeMaterialT5
+      price: 100
+    - productEntity: STCraftPlasticFittingT5
+      price: 100
+    - productEntity: STCraftAluminumOxideT5
+      price: 100
+    - productEntity: STCraftNanoChipT5
+      price: 100
+    - productEntity: STCraftHighStrengthKitT5
+      price: 100
+
+- type: entity
+  parent: STTraderIgorSanych
+  id: STTraderKrasnayaLiniya
+  name: Комиссар снабжения Красной Линии
+  description: Интендант Красной Линии. Принимает армейские патроны 5,45x39 и скупает материалы.
+  suffix: ST, Торговец, Красная Линия
+  components:
+    - type: STShop
+      shopName: Комиссар снабжения Красной Линии
+      preset: STShopKrasnayaLiniya
+      currencyStackType: MetroMilitary545
+      currencyEntity: STCartridge545Military
+      currencyName: арм. патр.

@@ -1,0 +1,108 @@
+- type: entity
+  abstract: true
+  parent: STBaseIngridient
+  id: STSheetMetalBase
+  description: Металлический лист, применяемый в различных конструкциях и крафтах.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/metal.rsi
+  - type: Item
+    sprite: Objects/Materials/Sheets/metal.rsi
+  - type: Tag
+    tags:
+    - Sheet
+    - Metal
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+
+- type: entity
+  parent: STSheetMetalBase
+  id: STCraftSheetCopperT1
+  name: пластины меди T1
+  description: Широко применяются для изготовления различного оборудования и проводки. T1
+  suffix: Stalker, крафт, T1
+  components:
+  - type: STWeight
+    self: 1.5
+  - type: Stack
+    stackType: STCopper
+    count: 1
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/metal_sheets.rsi
+    state: copper
+  - type: Appearance
+
+- type: entity
+  parent: STSheetMetalBase
+  id: STCraftSheetIronT2
+  name: железные пластины T2
+  description: Широко применяются для изготовления различного оборудования и каркасов. T2
+  suffix: Stalker, крафт, T2
+  components:
+  - type: STWeight
+    self: 2.0
+  - type: Stack
+    stackType: STIron
+    count: 1
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/metal_sheets.rsi
+    state: iron
+  - type: Appearance
+
+- type: entity
+  parent: STSheetMetalBase
+  id: STCraftSheetBrassT3
+  name: латунные пластины T3
+  description: Устойчивый к коррозии сплав с хорошей электропроводностью. T3
+  suffix: Stalker, крафт, T3
+  components:
+  - type: STWeight
+    self: 1.8
+  - type: PhysicalComposition
+    materialComposition:
+      Brass: 100
+  - type: Stack
+    stackType: STBrass
+    count: 1
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/metal_sheets.rsi
+    state: brass
+  - type: Appearance
+
+- type: entity
+  parent: STSheetMetalBase
+  id: STCraftSheetAluminumT4
+  name: пластины алюминия T4
+  description: Лёгкие и прочные пластины, применяемые в точном оборудовании. T4
+  suffix: Stalker, крафт, T4
+  components:
+  - type: STWeight
+    self: 1.2
+  - type: Stack
+    stackType: STAluminum
+    count: 1
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/metal_sheets.rsi
+    state: aluminum
+  - type: Appearance
+
+- type: entity
+  parent: STSheetMetalBase
+  id: STCraftSheetSteelT5
+  name: стальные пластины T5
+  description: Высокопрочные листы из легированной стали для тяжёлого снаряжения и конструкций. T5
+  suffix: Stalker, крафт, T5
+  components:
+  - type: STWeight
+    self: 2.5
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 100
+  - type: Stack
+    stackType: STSteel
+    count: 1
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/metal_sheets.rsi
+    state: steel
+  - type: Appearance

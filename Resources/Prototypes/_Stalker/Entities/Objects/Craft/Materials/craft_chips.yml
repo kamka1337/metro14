@@ -1,0 +1,88 @@
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftBasicPCBT1
+  name: простейшая печатная плата T1
+  description: Односторонняя плата с минимальным набором компонентов для простых схем. T1
+  suffix: Stalker, крафт, T1
+  components:
+  - type: STWeight
+    self: 0.3
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 200
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_chips.rsi
+    state: basic_pcb
+  - type: Stack
+    stackType: STBasicPCB
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftStandardPCBT2
+  name: стандартная печатная плата T2
+  description: Двухсторонняя плата с базовым набором элементов для бытовой электроники. T2
+  suffix: Stalker, крафт, T2
+  components:
+  - type: STWeight
+    self: 0.35
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 250
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_chips.rsi
+    state: standard_pcb
+  - type: Stack
+    stackType: STStandardPCB
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftMultilayerPCBT3
+  name: многоуровневая печатная плата T3
+  description: Многослойная плата высокой плотности для сложной электроники и датчиков. T3
+  suffix: Stalker, крафт, T3
+  components:
+  - type: STWeight
+    self: 0.4
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 300
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_chips.rsi
+    state: multilayer_pcb
+  - type: Stack
+    stackType: STMultilayerPCB
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftHighPerformanceChipT4
+  name: высокопроизводительный микропроцессор T4
+  description: Сложный микропроцессор с высокой вычислительной мощностью. T4
+  suffix: Stalker, крафт, T4
+  components:
+  - type: STWeight
+    self: 0.45
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_chips.rsi
+    state: high_performance_chip
+  - type: Stack
+    stackType: STHighPerformanceChip
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftNanoChipT5
+  name: наноэлектронный чип T5
+  description: Продвинутый чип сверхвысокой плотности для новейших технологий. T5
+  suffix: Stalker, крафт, T5
+  components:
+  - type: STWeight
+    self: 0.5
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_chips.rsi
+    state: nano_chip
+  - type: Stack
+    stackType: STNanoChip
+    count: 1

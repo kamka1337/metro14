@@ -9,60 +9,242 @@
   priority: 2
 
 - type: stShopCategory
+  id: STShopMagazines
+  name: Магазины
+  priority: 3
+
+- type: stShopCategory
   id: STShopArmor
   name: Броня
-  priority: 3
+  priority: 4
 
 - type: stShopCategory
   id: STShopMedicine
   name: Медицина
-  priority: 4
+  priority: 5
 
 - type: stShopCategory
   id: STShopFood
   name: Провизия
-  priority: 5
+  priority: 6
 
 - type: stShopCategory
   id: STShopGear
   name: Снаряжение
-  priority: 6
+  priority: 7
+
+# === СТАЛКЕРЫ: ИГОРЬ САНЫЧ (оружие/патроны/магазины x2, скупка /2) ===
 
 - type: stShopPreset
   id: STShopIgorSanych
   listings:
-    - productEntity: WeaponPistolStalkerPM
+    # Оружие (~x1.5)
+    - productEntity: STWeaponShotgunTOZ34
       category: STShopWeapons
-      price: 35
+      price: 85
       priority: 1
-    - productEntity: 918PGJBox
+    - productEntity: STWeaponSniperMosin
+      category: STShopWeapons
+      price: 115
+      priority: 2
+    - productEntity: STWeaponRifleAKS74USERAPH
+      category: STShopWeapons
+      price: 130
+      priority: 3
+    - productEntity: STWeaponRifleAKS74
+      category: STShopWeapons
+      price: 185
+      priority: 4
+    - productEntity: STWeaponRifleAKM
+      category: STShopWeapons
+      price: 210
+      priority: 5
+    - productEntity: STWeaponRifleAKMC
+      category: STShopWeapons
+      price: 220
+      priority: 6
+
+    # Боеприпасы T2-T3 (~x1.5)
+    - productEntity: 7mmBuckshotBox
       category: STShopAmmo
+      price: 21
+      priority: 1
+    - productEntity: 754FMJBox
+      category: STShopAmmo
+      price: 18
+      priority: 2
+    - productEntity: 754PCBox
+      category: STShopAmmo
+      price: 27
+      priority: 3
+    - productEntity: 545FMJBox
+      category: STShopAmmo
+      price: 24
+      priority: 4
+    - productEntity: 545PCBox
+      category: STShopAmmo
+      price: 33
+      priority: 5
+    - productEntity: 739FMJBox
+      category: STShopAmmo
+      price: 27
+      priority: 6
+    - productEntity: 739PCBox
+      category: STShopAmmo
+      price: 36
+      priority: 7
+
+    # Магазины (~x1.5)
+    - productEntity: Base545MagUblyudok
+      category: STShopMagazines
       price: 12
       priority: 1
-    - productEntity: ClothingOuterJacketBandit
-      category: STShopArmor
-      price: 45
-      priority: 1
+    - productEntity: Base545Mag10
+      category: STShopMagazines
+      price: 12
+      priority: 2
+    - productEntity: 545Mag20
+      category: STShopMagazines
+      price: 24
+      priority: 3
+    - productEntity: 545Mag30
+      category: STShopMagazines
+      price: 36
+      priority: 4
+    - productEntity: Base739Mag10
+      category: STShopMagazines
+      price: 18
+      priority: 5
+    - productEntity: 739Mag30
+      category: STShopMagazines
+      price: 42
+      priority: 6
+
+    # Медицина
     - productEntity: STMedkitAI2
       category: STShopMedicine
+      price: 12
+      priority: 1
+    - productEntity: MetroBandage
+      category: STShopMedicine
+      price: 4
+      priority: 2
+
+    # Провизия
+    - productEntity: STFoodBreadPlain
+      category: STShopFood
+      price: 2
+      priority: 1
+    - productEntity: STFoodCannedMeat
+      category: STShopFood
+      price: 4
+      priority: 2
+    - productEntity: DrinkWaterBottleFull
+      category: STShopFood
+      price: 2
+      priority: 3
+
+    # Снаряжение
+    - productEntity: ClothingBackpackStalkerZaryaGreen
+      category: STShopGear
       price: 15
       priority: 1
-    - productEntity: STFoodCondensedMilk
-      category: STShopFood
-      price: 8
-      priority: 1
-    - productEntity: STGeigerUniversal
+    - productEntity: PowerCellHyper
       category: STShopGear
-      price: 20
-      priority: 1
+      price: 10
+      priority: 2
+    - productEntity: STFlashlightSeclite
+      category: STShopGear
+      price: 6
+      priority: 3
+    - productEntity: CombatKnife
+      category: STShopGear
+      price: 12
+      priority: 4
+
   buyback:
     - productEntity: MutantPartBlindDogTail
+      price: 5
+    # Материалы T1 (5)
+    - productEntity: STCraftSheetCopperT1
+      price: 5
+    - productEntity: STCraftPinePlankT1
+      price: 5
+    - productEntity: STCraftCottonFabricT1
+      price: 5
+    - productEntity: STCraftPlasticFittingT1
+      price: 5
+    - productEntity: STCraftGlassT1
+      price: 5
+    - productEntity: STCraftBasicPCBT1
+      price: 5
+    - productEntity: STCraftBasicThreadKitT1
+      price: 5
+    # Материалы T2 (10)
+    - productEntity: STCraftSheetIronT2
       price: 10
+    - productEntity: STCraftBirchPlankT2
+      price: 10
+    - productEntity: STCraftHideT2
+      price: 10
+    - productEntity: STCraftPlasticFittingT2
+      price: 10
+    - productEntity: STCraftGlassT2
+      price: 10
+    - productEntity: STCraftStandardPCBT2
+      price: 10
+    - productEntity: STCraftTapeKitT2
+      price: 10
+    # Материалы T3 (15)
+    - productEntity: STCraftSheetBrassT3
+      price: 15
+    - productEntity: STCraftOakPlankT3
+      price: 15
+    - productEntity: STCraftSturdyHideT3
+      price: 15
+    - productEntity: STCraftPlasticFittingT3
+      price: 15
+    - productEntity: STCraftQuartzCrystalT3
+      price: 15
+    - productEntity: STCraftMultilayerPCBT3
+      price: 15
+    - productEntity: STCraftGlueKitT3
+      price: 15
+    # Материалы T4 (30)
+    - productEntity: STCraftSheetAluminumT4
+      price: 30
+    - productEntity: STCraftYewPlankT4
+      price: 30
+    - productEntity: STCraftPolymerFabricT4
+      price: 30
+    - productEntity: STCraftPlasticFittingT4
+      price: 30
+    - productEntity: STCraftSapphireCrystalT4
+      price: 30
+    - productEntity: STCraftHighPerformanceChipT4
+      price: 30
+    - productEntity: STCraftIndustrialThreadStaplesKitT4
+      price: 30
+    # Материалы T5 (50)
+    - productEntity: STCraftSheetSteelT5
+      price: 50
+    - productEntity: STCraftRedWoodPlankT5
+      price: 50
+    - productEntity: STCraftCompositeMaterialT5
+      price: 50
+    - productEntity: STCraftPlasticFittingT5
+      price: 50
+    - productEntity: STCraftAluminumOxideT5
+      price: 50
+    - productEntity: STCraftNanoChipT5
+      price: 50
+    - productEntity: STCraftHighStrengthKitT5
+      price: 50
 
 - type: entity
   id: STTraderIgorSanych
   name: Игорь Саныч
-  description: Местный торговец. Принимает армейские патроны 5,45x39 и скупает трофеи.
+  description: Местный торговец сталкеров. Принимает армейские патроны 5,45x39 и скупает материалы.
   suffix: ST, Торговец
   placement:
     mode: SnapgridCenter

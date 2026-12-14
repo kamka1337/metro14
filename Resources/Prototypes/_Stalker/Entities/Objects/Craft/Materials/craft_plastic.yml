@@ -1,0 +1,94 @@
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftPlasticFittingT1
+  name: пластиковая фурнитура T1
+  description: Базовая пластиковая фурнитура из дешёвого пластика для простых изделий. T1
+  suffix: Stalker, крафт, T1
+  components:
+  - type: STWeight
+    self: 0.5
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 100
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/plastic_fittings.rsi
+    state: plastic_fitting_t1
+  - type: Stack
+    stackType: STPlasticFittingT1
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftPlasticFittingT2
+  name: пластиковая фурнитура T2
+  description: Пластиковая фурнитура среднего качества для бытовых приборов и снаряжения. T2
+  suffix: Stalker, крафт, T2
+  components:
+  - type: STWeight
+    self: 0.6
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 150
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/plastic_fittings.rsi
+    state: plastic_fitting_t2
+  - type: Stack
+    stackType: STPlasticFittingT2
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftPlasticFittingT3
+  name: пластиковая фурнитура T3
+  description: Прочная и износостойкая пластиковая фурнитура для надёжного оборудования. T3
+  suffix: Stalker, крафт, T3
+  components:
+  - type: STWeight
+    self: 0.7
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 200
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/plastic_fittings.rsi
+    state: plastic_fitting_t3
+  - type: Stack
+    stackType: STPlasticFittingT3
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftPlasticFittingT4
+  name: пластиковая фурнитура T4
+  description: Ударопрочная полимерная фурнитура для тактического снаряжения и механизмов. T4
+  suffix: Stalker, крафт, T4
+  components:
+  - type: STWeight
+    self: 0.8
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 250
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/plastic_fittings.rsi
+    state: plastic_fitting_t4
+  - type: Stack
+    stackType: STPlasticFittingT4
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftPlasticFittingT5
+  name: пластиковая фурнитура T5
+  description: Высокотехнологичная композитная фурнитура экстремальной прочности. T5
+  suffix: Stalker, крафт, T5
+  components:
+  - type: STWeight
+    self: 0.9
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 300
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/plastic_fittings.rsi
+    state: plastic_fitting_t5
+  - type: Stack
+    stackType: STPlasticFittingT5
+    count: 1

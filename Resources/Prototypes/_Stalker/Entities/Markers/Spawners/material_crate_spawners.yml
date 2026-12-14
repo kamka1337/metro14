@@ -1,0 +1,55 @@
+- type: entity
+  id: STSpawnerCrateMaterialsT1
+  name: спавнер ящика с материалами (T1-T2)
+  parent: MarkerBase
+  suffix: Stalker, т1
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    chance: 1.0
+    prototypes:
+    - STCrateMaterialsT1T2
+
+- type: entity
+  id: STSpawnerCrateMaterialsT2
+  name: спавнер ящика с материалами (T1-T3)
+  parent: MarkerBase
+  suffix: Stalker, т2
+  components:
+  - type: Sprite
+    layers:
+    - state: blue
+  - type: ConditionalSpawner
+    chance: 1.0
+    prototypes:
+    - STCrateMaterialsT1T3
+
+- type: entity
+  id: STSpawnerCrateMaterialsT3
+  name: спавнер ящика с материалами (T1-T4)
+  parent: MarkerBase
+  suffix: Stalker, т3
+  components:
+  - type: Sprite
+    layers:
+    - state: pink
+  - type: ConditionalSpawner
+    chance: 1.0
+    prototypes:
+    - STCrateMaterialsT1T4
+
+- type: entity
+  id: STSpawnerCrateMaterialsT4
+  name: спавнер ящика с материалами (T1-T5)
+  parent: MarkerBase
+  suffix: Stalker, т4
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+  - type: ConditionalSpawner
+    chance: 1.0
+    prototypes:
+    - STCrateMaterialsT1T5

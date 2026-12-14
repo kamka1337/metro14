@@ -50,6 +50,24 @@
     - type: Sprite
       sprite: _Stalker/Objects/Clothing/backpacks/ataka.rsi
 
+- type: entity
+  parent: ClothingBackpack
+  id: ClothingBackpackStalkerZaryaGreen
+  name: походный рюкзак
+  description: Вместительный походный рюкзак оливкового цвета, перешитый для долгих вылазок по туннелям метро.
+  suffix: ST
+  components:
+    - type: Storage
+      grid:
+      - 0,0,5,4
+      - 0,5,1,7
+      quickInsert: true
+      areaInsert: true
+    - type: Sprite
+      sprite: _Stalker/Objects/Clothing/backpacks/stalker.rsi
+    - type: STWeightInsideReduction
+      reductionFraction: 0.50
+
 # === ПОЯСА ===
 
 - type: entity

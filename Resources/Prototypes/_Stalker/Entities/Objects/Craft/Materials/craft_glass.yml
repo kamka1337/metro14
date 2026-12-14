@@ -1,0 +1,88 @@
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftGlassT1
+  name: низкокачественное стекло T1
+  description: Простое хрупкое стекло для временных конструкций и простейшей оптики. T1
+  suffix: Stalker, крафт, T1
+  components:
+  - type: STWeight
+    self: 1.2
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 100
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_glass.rsi
+    state: glass_t1
+  - type: Stack
+    stackType: STGlassT1
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftGlassT2
+  name: стекло T2
+  description: Улучшенное стекло среднего качества для стандартных экранов и приборов. T2
+  suffix: Stalker, крафт, T2
+  components:
+  - type: STWeight
+    self: 1.4
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 150
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_glass.rsi
+    state: glass_t2
+  - type: Stack
+    stackType: STGlassT2
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftQuartzCrystalT3
+  name: кварцевый кристалл T3
+  description: Чистый кварцевый кристалл для оптических приборов и прочных визоров. T3
+  suffix: Stalker, крафт, T3
+  components:
+  - type: STWeight
+    self: 1.5
+  - type: PhysicalComposition
+    materialComposition:
+      RawQuartz: 200
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_glass.rsi
+    state: quartz_crystal_t3
+  - type: Stack
+    stackType: STGlassT3
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftSapphireCrystalT4
+  name: сапфировый кристалл T4
+  description: Искусственный сапфировый кристалл с высокой прозрачностью и твёрдостью. T4
+  suffix: Stalker, крафт, T4
+  components:
+  - type: STWeight
+    self: 1.6
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_glass.rsi
+    state: sapphire_crystal_t4
+  - type: Stack
+    stackType: STGlassT4
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftAluminumOxideT5
+  name: оксид алюминия T5
+  description: Сверхпрочная бронекерамика на основе корунда для передовой оптики и защиты. T5
+  suffix: Stalker, крафт, T5
+  components:
+  - type: STWeight
+    self: 1.8
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_glass.rsi
+    state: aluminum_oxide_t5
+  - type: Stack
+    stackType: STGlassT5
+    count: 1

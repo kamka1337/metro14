@@ -1,0 +1,51 @@
+- type: entity
+  parent: BlueCrate
+  id: STCrateMaterialsT1T2
+  name: ящик с материалами (T1-T2)
+  suffix: Stalker, лут, T1
+  description: Потрёпанный синий ящик, в котором периодически появляются базовые материалы для крафта.
+  components:
+  - type: STTimedStorageRefill
+    interval: 00:15:00
+    clearBeforeRefill: true
+    table: !type:NestedSelector
+      tableId: STCrateLootTableT1T2
+
+- type: entity
+  parent: BlueCrate
+  id: STCrateMaterialsT1T3
+  name: ящик с материалами (T1-T3)
+  suffix: Stalker, лут, T2
+  description: Потрёпанный синий ящик, в котором периодически появляются материалы для крафта.
+  components:
+  - type: STTimedStorageRefill
+    interval: 00:15:00
+    clearBeforeRefill: true
+    table: !type:NestedSelector
+      tableId: STCrateLootTableT1T3
+
+- type: entity
+  parent: GreenCrateTearTwo
+  id: STCrateMaterialsT1T4
+  name: ящик с материалами (T1-T4)
+  suffix: Stalker, лут, T3
+  description: Потрёпанный зелёный ящик, в котором периодически появляются ценные материалы для крафта.
+  components:
+  - type: STTimedStorageRefill
+    interval: 00:15:00
+    clearBeforeRefill: true
+    table: !type:NestedSelector
+      tableId: STCrateLootTableT1T4
+
+- type: entity
+  parent: GreenCrateTearTwo
+  id: STCrateMaterialsT1T5
+  name: ящик с материалами (T1-T5)
+  suffix: Stalker, лут, T4
+  description: Потрёпанный зелёный ящик, в котором периодически появляются редкие материалы для крафта.
+  components:
+  - type: STTimedStorageRefill
+    interval: 00:15:00
+    clearBeforeRefill: true
+    table: !type:NestedSelector
+      tableId: STCrateLootTableT1T5

@@ -1,0 +1,84 @@
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftBasicThreadKitT1
+  name: набор базовых ниток T1
+  description: Простой набор ниток разных цветов и прочности для шитья и лёгкого ремонта. T1
+  suffix: Stalker, крафт, T1
+  components:
+  - type: STWeight
+    self: 0.4
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/connector_kit.rsi
+    state: basic_thread_kit_t1
+    scale: 0.6, 0.6
+  - type: Stack
+    stackType: STBasicThreadKitT1
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftTapeKitT2
+  name: набор ленты и скотча T2
+  description: Набор из разных видов изоленты и скотча для быстрого ремонта и скрепления. T2
+  suffix: Stalker, крафт, T2
+  components:
+  - type: STWeight
+    self: 0.6
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/connector_kit.rsi
+    state: tape_kit_t2
+    scale: 0.6, 0.6
+  - type: Stack
+    stackType: STTapeKitT2
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftGlueKitT3
+  name: набор клея T3
+  description: Набор технических клеев для прочного и долговечного соединения материалов. T3
+  suffix: Stalker, крафт, T3
+  components:
+  - type: STWeight
+    self: 0.7
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/connector_kit.rsi
+    state: glue_kit_t3
+    scale: 0.6, 0.6
+  - type: Stack
+    stackType: STGlueKitT3
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftIndustrialThreadStaplesKitT4
+  name: промышленный набор ниток и скоб T4
+  description: Высокопрочные нити и металлические скобы для тяжёлого снаряжения. T4
+  suffix: Stalker, крафт, T4
+  components:
+  - type: STWeight
+    self: 0.9
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/connector_kit.rsi
+    state: industrial_staples_kit_t4
+    scale: 0.6, 0.6
+  - type: Stack
+    stackType: STIndustrialThreadStaplesKitT4
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftHighStrengthKitT5
+  name: высокопрочный набор клея и скоб T5
+  description: Комплект промышленных клеевых составов и титановых скоб для самых надёжных соединений. T5
+  suffix: Stalker, крафт, T5
+  components:
+  - type: STWeight
+    self: 1.0
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/connector_kit.rsi
+    state: high_strength_kit_t5
+    scale: 0.6, 0.6
+  - type: Stack
+    stackType: STHighStrengthKitT5
+    count: 1

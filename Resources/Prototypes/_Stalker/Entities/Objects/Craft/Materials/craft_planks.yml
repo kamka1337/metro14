@@ -1,0 +1,94 @@
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftPinePlankT1
+  name: сосновые доски T1
+  description: Мягкая и лёгкая древесина, используемая для простых конструкций, ящиков и упаковок. T1
+  suffix: Stalker, крафт, T1
+  components:
+  - type: STWeight
+    self: 1.0
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 100
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/wood_planks.rsi
+    state: pine
+  - type: Stack
+    stackType: STPinePlanks
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftBirchPlankT2
+  name: берёзовые доски T2
+  description: Прочная и твёрдая древесина для мебели, рукоятей и укреплений. T2
+  suffix: Stalker, крафт, T2
+  components:
+  - type: STWeight
+    self: 1.2
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 100
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/wood_planks.rsi
+    state: birch
+  - type: Stack
+    stackType: STBirchPlanks
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftOakPlankT3
+  name: дубовые доски T3
+  description: Очень прочная и плотная древесина для надёжных построек и прикладов. T3
+  suffix: Stalker, крафт, T3
+  components:
+  - type: STWeight
+    self: 1.5
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 100
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/wood_planks.rsi
+    state: oak
+  - type: Stack
+    stackType: STOakPlanks
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftYewPlankT4
+  name: тисовые доски T4
+  description: Долговечная и упругая древесина, применяемая в инструментах и сложных изделиях. T4
+  suffix: Stalker, крафт, T4
+  components:
+  - type: STWeight
+    self: 1.4
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 100
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/wood_planks.rsi
+    state: yew
+  - type: Stack
+    stackType: STYewPlanks
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftRedWoodPlankT5
+  name: доски из красного дерева T5
+  description: Чрезвычайно прочная древесина высшего качества для ответственных конструкций. T5
+  suffix: Stalker, крафт, T5
+  components:
+  - type: STWeight
+    self: 1.6
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 100
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/wood_planks.rsi
+    state: redwood
+  - type: Stack
+    stackType: STRedWoodPlanks
+    count: 1

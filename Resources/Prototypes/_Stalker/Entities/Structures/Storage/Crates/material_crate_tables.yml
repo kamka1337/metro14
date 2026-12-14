@@ -1,0 +1,133 @@
+## Tier material tables (7 material types per tier)
+
+- type: entityTable
+  id: STMaterialTableT1
+  table: !type:GroupSelector
+    children:
+    - id: STCraftSheetCopperT1
+    - id: STCraftPinePlankT1
+    - id: STCraftCottonFabricT1
+    - id: STCraftPlasticFittingT1
+    - id: STCraftGlassT1
+    - id: STCraftBasicPCBT1
+    - id: STCraftBasicThreadKitT1
+
+- type: entityTable
+  id: STMaterialTableT2
+  table: !type:GroupSelector
+    children:
+    - id: STCraftSheetIronT2
+    - id: STCraftBirchPlankT2
+    - id: STCraftHideT2
+    - id: STCraftPlasticFittingT2
+    - id: STCraftGlassT2
+    - id: STCraftStandardPCBT2
+    - id: STCraftTapeKitT2
+
+- type: entityTable
+  id: STMaterialTableT3
+  table: !type:GroupSelector
+    children:
+    - id: STCraftSheetBrassT3
+    - id: STCraftOakPlankT3
+    - id: STCraftSturdyHideT3
+    - id: STCraftPlasticFittingT3
+    - id: STCraftQuartzCrystalT3
+    - id: STCraftMultilayerPCBT3
+    - id: STCraftGlueKitT3
+
+- type: entityTable
+  id: STMaterialTableT4
+  table: !type:GroupSelector
+    children:
+    - id: STCraftSheetAluminumT4
+    - id: STCraftYewPlankT4
+    - id: STCraftPolymerFabricT4
+    - id: STCraftPlasticFittingT4
+    - id: STCraftSapphireCrystalT4
+    - id: STCraftHighPerformanceChipT4
+    - id: STCraftIndustrialThreadStaplesKitT4
+
+- type: entityTable
+  id: STMaterialTableT5
+  table: !type:GroupSelector
+    children:
+    - id: STCraftSheetSteelT5
+    - id: STCraftRedWoodPlankT5
+    - id: STCraftCompositeMaterialT5
+    - id: STCraftPlasticFittingT5
+    - id: STCraftAluminumOxideT5
+    - id: STCraftNanoChipT5
+    - id: STCraftHighStrengthKitT5
+
+## Crate loot tables (10 random materials each)
+
+# 1. T1-T2: T1 80%, T2 20%
+- type: entityTable
+  id: STCrateLootTableT1T2
+  table: !type:GroupSelector
+    rolls: 10
+    children:
+    - !type:NestedSelector
+      tableId: STMaterialTableT1
+      weight: 80
+    - !type:NestedSelector
+      tableId: STMaterialTableT2
+      weight: 20
+
+# 2. T1-T3: T1 60%, T2 30%, T3 10%
+- type: entityTable
+  id: STCrateLootTableT1T3
+  table: !type:GroupSelector
+    rolls: 10
+    children:
+    - !type:NestedSelector
+      tableId: STMaterialTableT1
+      weight: 60
+    - !type:NestedSelector
+      tableId: STMaterialTableT2
+      weight: 30
+    - !type:NestedSelector
+      tableId: STMaterialTableT3
+      weight: 10
+
+# 3. T1-T4: T1 60%, T2 20%, T3 15%, T4 5%
+- type: entityTable
+  id: STCrateLootTableT1T4
+  table: !type:GroupSelector
+    rolls: 10
+    children:
+    - !type:NestedSelector
+      tableId: STMaterialTableT1
+      weight: 60
+    - !type:NestedSelector
+      tableId: STMaterialTableT2
+      weight: 20
+    - !type:NestedSelector
+      tableId: STMaterialTableT3
+      weight: 15
+    - !type:NestedSelector
+      tableId: STMaterialTableT4
+      weight: 5
+
+# 4. T1-T5: T1 50%, T2 20%, T3 20%, T4 5%, T5 5%
+- type: entityTable
+  id: STCrateLootTableT1T5
+  table: !type:GroupSelector
+    rolls: 10
+    children:
+    - !type:NestedSelector
+      tableId: STMaterialTableT1
+      weight: 50
+    - !type:NestedSelector
+      tableId: STMaterialTableT2
+      weight: 20
+    - !type:NestedSelector
+      tableId: STMaterialTableT3
+      weight: 20
+    - !type:NestedSelector
+      tableId: STMaterialTableT4
+      weight: 5
+    - !type:NestedSelector
+      tableId: STMaterialTableT5
+      weight: 5

@@ -1,0 +1,82 @@
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftCottonFabricT1
+  name: хлопковая ткань T1
+  description: Натуральный материал, используемый для простой одежды и базовой обшивки. T1
+  suffix: Stalker, крафт, T1
+  components:
+  - type: STWeight
+    self: 0.5
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_fabrics.rsi
+    state: cotton_fabric_t1
+  - type: Stack
+    stackType: STCottonFabricT1
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftHideT2
+  name: шкура T2
+  description: Выделанная шкура животного для более прочной одежды и лёгкой защиты. T2
+  suffix: Stalker, крафт, T2
+  components:
+  - type: STWeight
+    self: 0.8
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_fabrics.rsi
+    state: hide_t2
+  - type: Stack
+    stackType: STHideT2
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftSturdyHideT3
+  name: крепкая шкура T3
+  description: Усиленная толстая шкура, обеспечивающая высокую износостойкость и защиту. T3
+  suffix: Stalker, крафт, T3
+  components:
+  - type: STWeight
+    self: 1.0
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_fabrics.rsi
+    state: sturdy_hide_t3
+  - type: Stack
+    stackType: STSturdyHideT3
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftPolymerFabricT4
+  name: полимерная ткань T4
+  description: Высококачественный синтетический материал для защитной экипировки. T4
+  suffix: Stalker, крафт, T4
+  components:
+  - type: STWeight
+    self: 0.7
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_fabrics.rsi
+    state: polymer_fabric_t4
+  - type: Stack
+    stackType: STPolymerFabricT4
+    count: 1
+
+- type: entity
+  parent: STBaseIngridient
+  id: STCraftCompositeMaterialT5
+  name: композитный материал T5
+  description: Многослойный синтетический композит максимальной прочности для передовой брони. T5
+  suffix: Stalker, крафт, T5
+  components:
+  - type: STWeight
+    self: 1.1
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 150
+  - type: Sprite
+    sprite: _Stalker/Objects/Craft/Materials/craft_fabrics.rsi
+    state: composite_material_t5
+  - type: Stack
+    stackType: STCompositeMaterialT5
+    count: 1

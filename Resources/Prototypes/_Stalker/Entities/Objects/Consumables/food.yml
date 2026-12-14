@@ -49,3 +49,29 @@
     - type: Sprite
       sprite: _Stalker/Objects/Counsumable/Drinks/lemonade.rsi
       state: icon
+
+- type: entity
+  parent: BaseItem
+  id: STFoodBreadPlain
+  name: буханка хлеба
+  description: Свежая буханка серого хлеба из подземных пекарен. Простая, но сытная еда.
+  suffix: ST
+  components:
+    - type: STWeight
+      self: 0.35
+    - type: Sprite
+      sprite: Objects/Consumable/Food/Baked/bread.rsi
+      state: plain
+
+- type: entity
+  parent: BaseItem
+  id: STFoodCannedMeat
+  name: мясная консерва
+  description: Жестяная банка тушёнки. Хорошо хранится и отлично утоляет голод в дороге.
+  suffix: ST
+  components:
+    - type: STWeight
+      self: 0.45
+    - type: Sprite
+      sprite: Objects/Consumable/Food/Tins/meat.rsi
+      state: icon
