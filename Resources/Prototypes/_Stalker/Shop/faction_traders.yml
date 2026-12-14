@@ -8,25 +8,25 @@
       category: STShopWeapons
       price: 55
       priority: 1
-    - productEntity: STWeaponSniperMosin
-      category: STShopWeapons
-      price: 75
-      priority: 2
-    - productEntity: STWeaponRifleAKS74USERAPH
+    - productEntity: STWeaponRifleUblyudok
       category: STShopWeapons
       price: 85
-      priority: 3
+      priority: 2
     - productEntity: STWeaponRifleAKS74
       category: STShopWeapons
       price: 125
-      priority: 4
+      priority: 3
     - productEntity: STWeaponRifleAKM
       category: STShopWeapons
       price: 140
-      priority: 5
+      priority: 4
     - productEntity: STWeaponRifleAKMC
       category: STShopWeapons
       price: 145
+      priority: 5
+    - productEntity: STWeaponSniperMosin
+      category: STShopWeapons
+      price: 150
       priority: 6
 
     # Боеприпасы T2-T3
@@ -85,6 +85,16 @@
       price: 28
       priority: 6
 
+    # Модули
+    - productEntity: STModuleSniperSightT1
+      category: STShopModules
+      price: 100
+      priority: 1
+    - productEntity: STModuleScopeRiflesT2Ru
+      category: STShopModules
+      price: 45
+      priority: 2
+
     # Медицина
     - productEntity: STMedkitAI2
       category: STShopMedicine
@@ -126,6 +136,10 @@
       category: STShopGear
       price: 12
       priority: 4
+    - productEntity: Binocularus2
+      category: STShopGear
+      price: 60
+      priority: 5
 
   buyback:
     - productEntity: MutantPartBlindDogTail
@@ -225,25 +239,25 @@
       category: STShopWeapons
       price: 55
       priority: 1
-    - productEntity: STWeaponSniperMosin
-      category: STShopWeapons
-      price: 75
-      priority: 2
-    - productEntity: STWeaponRifleAKS74USERAPH
+    - productEntity: STWeaponRifleUblyudok
       category: STShopWeapons
       price: 85
-      priority: 3
+      priority: 2
     - productEntity: STWeaponRifleAKS74
       category: STShopWeapons
       price: 125
-      priority: 4
+      priority: 3
     - productEntity: STWeaponRifleAKM
       category: STShopWeapons
       price: 140
-      priority: 5
+      priority: 4
     - productEntity: STWeaponRifleAKMC
       category: STShopWeapons
       price: 145
+      priority: 5
+    - productEntity: STWeaponSniperMosin
+      category: STShopWeapons
+      price: 150
       priority: 6
 
     # Боеприпасы T2-T3
@@ -301,6 +315,16 @@
       category: STShopMagazines
       price: 28
       priority: 6
+
+    # Модули
+    - productEntity: STModuleSniperSightT1
+      category: STShopModules
+      price: 100
+      priority: 1
+    - productEntity: STModuleScopeRiflesT2Ru
+      category: STShopModules
+      price: 45
+      priority: 2
 
     # Броня и форма Метромахта (без 6Б2 и 6Б13)
     - productEntity: MetroClothingHandsBlackGloves
@@ -413,6 +437,10 @@
       category: STShopGear
       price: 12
       priority: 4
+    - productEntity: Binocularus2
+      category: STShopGear
+      price: 60
+      priority: 5
 
   buyback:
     - productEntity: MutantPartBlindDogTail
@@ -512,25 +540,25 @@
       category: STShopWeapons
       price: 55
       priority: 1
-    - productEntity: STWeaponSniperMosin
-      category: STShopWeapons
-      price: 75
-      priority: 2
-    - productEntity: STWeaponRifleAKS74USERAPH
+    - productEntity: STWeaponRifleUblyudok
       category: STShopWeapons
       price: 85
-      priority: 3
+      priority: 2
     - productEntity: STWeaponRifleAKS74
       category: STShopWeapons
       price: 125
-      priority: 4
+      priority: 3
     - productEntity: STWeaponRifleAKM
       category: STShopWeapons
       price: 140
-      priority: 5
+      priority: 4
     - productEntity: STWeaponRifleAKMC
       category: STShopWeapons
       price: 145
+      priority: 5
+    - productEntity: STWeaponSniperMosin
+      category: STShopWeapons
+      price: 150
       priority: 6
 
     # Боеприпасы T2-T3
@@ -588,6 +616,16 @@
       category: STShopMagazines
       price: 28
       priority: 6
+
+    # Модули
+    - productEntity: STModuleSniperSightT1
+      category: STShopModules
+      price: 100
+      priority: 1
+    - productEntity: STModuleScopeRiflesT2Ru
+      category: STShopModules
+      price: 45
+      priority: 2
 
     # Броня и форма Красной Линии
     - productEntity: MetroKrasnayaHandsBrownGloves
@@ -668,6 +706,10 @@
       category: STShopGear
       price: 12
       priority: 4
+    - productEntity: Binocularus2
+      category: STShopGear
+      price: 60
+      priority: 5
 
   buyback:
     - productEntity: MutantPartBlindDogTail
