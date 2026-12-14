@@ -6,7 +6,7 @@
   description: Потрёпанный синий ящик, в котором периодически появляются базовые материалы для крафта.
   components:
   - type: STTimedStorageRefill
-    interval: 00:15:00
+    interval: 900
     clearBeforeRefill: true
     table: !type:NestedSelector
       tableId: STCrateLootTableT1T2
@@ -19,7 +19,7 @@
   description: Потрёпанный синий ящик, в котором периодически появляются материалы для крафта.
   components:
   - type: STTimedStorageRefill
-    interval: 00:15:00
+    interval: 900
     clearBeforeRefill: true
     table: !type:NestedSelector
       tableId: STCrateLootTableT1T3
@@ -32,7 +32,7 @@
   description: Потрёпанный зелёный ящик, в котором периодически появляются ценные материалы для крафта.
   components:
   - type: STTimedStorageRefill
-    interval: 00:15:00
+    interval: 900
     clearBeforeRefill: true
     table: !type:NestedSelector
       tableId: STCrateLootTableT1T4
@@ -45,7 +45,7 @@
   description: Потрёпанный зелёный ящик, в котором периодически появляются редкие материалы для крафта.
   components:
   - type: STTimedStorageRefill
-    interval: 00:15:00
+    interval: 900
     clearBeforeRefill: true
     table: !type:NestedSelector
       tableId: STCrateLootTableT1T5
