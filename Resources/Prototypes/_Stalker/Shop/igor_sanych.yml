@@ -188,6 +188,30 @@
       category: STShopGear
       price: 5
       priority: 7
+    - productEntity: STMaskBalaclavaBlack
+      category: STShopGear
+      price: 3
+      priority: 8
+    - productEntity: STMaskBalaclavaOlive
+      category: STShopGear
+      price: 3
+      priority: 9
+    - productEntity: ClothingMaskNeckBalaklava1
+      category: STShopGear
+      price: 3
+      priority: 10
+    - productEntity: ClothingMaskNeckBalaklava2
+      category: STShopGear
+      price: 3
+      priority: 11
+    - productEntity: ClothingMaskNeckBalaklava3
+      category: STShopGear
+      price: 3
+      priority: 12
+    - productEntity: ClothingMaskNeckBalaklava4
+      category: STShopGear
+      price: 3
+      priority: 13
 
   buyback:
     - productEntity: MutantPartRatTooth
