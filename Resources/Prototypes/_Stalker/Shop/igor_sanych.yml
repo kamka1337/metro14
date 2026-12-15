@@ -88,7 +88,7 @@
       priority: 4
     - productEntity: 545PCBox
       category: STShopAmmo
-      price: 33
+      price: 28
       priority: 5
     - productEntity: 739FMJBox
       category: STShopAmmo
