@@ -20,6 +20,9 @@ public sealed partial class STMutantSpawnerSystem : EntitySystem
 
     private void OnMapInit(Entity<STMutantSpawnerComponent> ent, ref MapInitEvent args)
     {
+        if (Paused(ent))
+            return;
+
         SpawnMutant(ent);
     }
 
@@ -45,7 +48,7 @@ public sealed partial class STMutantSpawnerSystem : EntitySystem
                 continue;
             }
 
-            if (comp.NextSpawn is { } nextSpawn && curTime >= nextSpawn)
+            if (comp.NextSpawn is null || curTime >= comp.NextSpawn.Value)
             {
                 SpawnMutant((uid, comp));
             }

@@ -25,6 +25,9 @@ public sealed partial class STTimedStorageRefillSystem : EntitySystem
 
     private void OnMapInit(Entity<STTimedStorageRefillComponent> ent, ref MapInitEvent args)
     {
+        if (Paused(ent))
+            return;
+
         Refill(ent);
         ent.Comp.NextRefill = _timing.CurTime + ent.Comp.Interval;
     }
