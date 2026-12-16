@@ -45,9 +45,9 @@
       types:
         Blunt: 30
     openSound:
-      path: /Audio/Effects/hydraulic_press.ogg
+      path: /Audio/_Metro/Effects/hermetic_door.ogg
     closeSound:
-      path: /Audio/Effects/hydraulic_press.ogg
+      path: /Audio/_Metro/Effects/hermetic_door.ogg
   - type: Occluder
     polygon:
     - -1.5, 0.5

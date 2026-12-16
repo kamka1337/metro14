@@ -22,9 +22,10 @@
         AggroVisionRadius: !type:Single
           15
     - type: Butcherable
+      butcherDelay: 3
       spawned:
         - id: MutantPartChurzikTail
-          maxAmount: 1
+          amount: 1
           prob: 1
     - type: DamageStateVisuals
       states:

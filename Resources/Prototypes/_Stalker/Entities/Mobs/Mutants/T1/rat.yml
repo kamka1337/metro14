@@ -61,9 +61,10 @@
   - type: Damageable
     damageModifierSet: STMutantT1DamageModifierSet
   - type: Butcherable
+    butcherDelay: 2
     spawned:
       - id: MutantPartRatTooth
-        maxAmount: 1
+        amount: 1
         prob: 1
   - type: SlowOnDamage
     speedModifierThresholds:

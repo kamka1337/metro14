@@ -22,6 +22,7 @@
     - type: Sprite
       sprite: _Stalker/Objects/MutantParts/rat_tooth.rsi
       state: icon
+      scale: 0.35, 0.35
     - type: Item
       size: Tiny
       shape:
@@ -39,6 +40,7 @@
     - type: Sprite
       sprite: _Stalker/Objects/MutantParts/churzik_tail.rsi
       state: icon
+      scale: 0.35, 0.35
     - type: Item
       size: Small
       shape:
