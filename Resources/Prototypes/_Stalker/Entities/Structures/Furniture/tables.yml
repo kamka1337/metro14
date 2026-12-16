@@ -26,10 +26,10 @@
     damageContainer: Inorganic
     damageModifierSet: Wood
   - type: IconSmooth
-    key: state
+    key: table
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ state ]
+      mask: [ table ]
       base: state_
   - type: Destructible
 
@@ -157,6 +157,7 @@
   description: Некогда этот стол был гордостью, но сейчас предмет, который занимает много места.
   components:
   - type: Sprite
+    noRot: true
     sprite: _Stalker/Structures/Furniture/Tables/table.rsi
     state: t1
   - type: Physics
