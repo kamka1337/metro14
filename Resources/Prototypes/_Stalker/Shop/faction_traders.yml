@@ -28,6 +28,18 @@
       category: STShopWeapons
       price: 150
       priority: 6
+    - productEntity: RGD5Grenade
+      category: STShopWeapons
+      price: 30
+      priority: 7
+    - productEntity: GrenadeVOG25
+      category: STShopWeapons
+      price: 180
+      priority: 8
+    - productEntity: STModuleLauncherGP25
+      category: STShopWeapons
+      price: 2750
+      priority: 9
 
     # Боеприпасы T2-T3
     - productEntity: 7mmBuckshotBox
@@ -295,6 +307,18 @@
       category: STShopWeapons
       price: 150
       priority: 6
+    - productEntity: RGD5Grenade
+      category: STShopWeapons
+      price: 30
+      priority: 7
+    - productEntity: GrenadeVOG25
+      category: STShopWeapons
+      price: 180
+      priority: 8
+    - productEntity: STModuleLauncherGP25
+      category: STShopWeapons
+      price: 2750
+      priority: 9
 
     # Боеприпасы T2-T3
     - productEntity: 7mmBuckshotBox
@@ -630,6 +654,18 @@
       category: STShopWeapons
       price: 150
       priority: 6
+    - productEntity: RGD5Grenade
+      category: STShopWeapons
+      price: 30
+      priority: 7
+    - productEntity: GrenadeVOG25
+      category: STShopWeapons
+      price: 180
+      priority: 8
+    - productEntity: STModuleLauncherGP25
+      category: STShopWeapons
+      price: 2750
+      priority: 9
 
     # Боеприпасы T2-T3
     - productEntity: 7mmBuckshotBox
