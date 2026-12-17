@@ -1,8 +1,9 @@
-- type: department
+﻿- type: department
   id: Cargo
   name: department-Cargo
   description: department-Cargo-description
   color: "#A46106"
+  editorHidden: true
   roles:
   - CargoTechnician
   - Quartermaster
@@ -25,6 +26,7 @@
   color: "#7F7F7F"
   weight: -10 # Lowest weight of all "regular" crew departments
   ignoreForDepartmentFallback: true
+  editorHidden: true
   roles:
   - Passenger
   - Visitor
@@ -36,6 +38,7 @@
   color: "#334E6D"
   weight: 100 # Highest weight of all "regular" crew departments
   primary: false
+  editorHidden: true
   roles:
   - Captain
   - ChiefEngineer
@@ -50,6 +53,7 @@
   name: department-Engineering
   description: department-Engineering-description
   color: "#EFB341"
+  editorHidden: true
   roles:
   - AtmosphericTechnician
   - ChiefEngineer
@@ -62,6 +66,7 @@
   name: department-Medical
   description: department-Medical-description
   color: "#52B4E9"
+  editorHidden: true
   roles:
   - Chemist
   - ChiefMedicalOfficer
@@ -76,6 +81,7 @@
   name: department-Science
   description: department-Science-description
   color: "#D381C9"
+  editorHidden: true
   roles:
   - ResearchDirector
   - Scientist
@@ -88,6 +94,7 @@
   description: department-Security-description
   color: "#DE3A3A"
   weight: 20 # Raised priority compared to most other crew departments
+  editorHidden: true
   roles:
   - HeadOfSecurity
   - SecurityCadet
@@ -103,6 +110,7 @@
   name: department-Service
   description: department-Service-description
   color: "#9FED58"
+  editorHidden: true
   roles:
   - Bartender
   - Botanist
@@ -125,6 +133,7 @@
   description: department-Silicon-description
   color: "#D381C9"
   weight: -20 # Displays after all regular crew departments, including Civilian, both because they're mechanically distinct and because they're subordinate to all crew by default
+  editorHidden: true
   roles:
   - Borg
   - StationAi
@@ -153,6 +162,7 @@
   color: "#9FED58"
   weight: -100 # Displays after all other departments, since that makes them obviously distinct in the lobby's jobs list
   ignoreForDepartmentFallback: true
+  editorHidden: true
   roles:
   - Reporter
   - Psychologist

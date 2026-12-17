@@ -13,7 +13,7 @@
                 <Label Name="TargetIdLabel" />
             </GridContainer>
             <BoxContainer Orientation="Vertical">
-                <Button Name="CrewManifestButton" Access="Public" Text="{Loc 'crew-manifest-button-label'}" />
+                <Button Name="CrewManifestButton" Access="Public" Visible="False" Text="{Loc 'crew-manifest-button-label'}" />
             </BoxContainer>
         </GridContainer>
         <Control MinSize="0 8" />

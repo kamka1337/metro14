@@ -1,5 +1,6 @@
-- type: job
+﻿- type: job
   id: Lawyer
+  setPreference: false
   name: job-name-lawyer
   description: job-description-lawyer
   playTimeTracker: JobLawyer
@@ -7,7 +8,6 @@
     - !type:OverallPlaytimeRequirement
       time: 2.5h
   startingGear: LawyerGear
-  setPreference: false # Corvax-IAA
   icon: "JobIconLawyer"
   supervisors: job-supervisors-hop
   guides: [ SpaceLaw ] # TODO: should have a more specific guidebook page instead of just linking to Space Law

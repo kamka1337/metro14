@@ -1,0 +1,118 @@
+- type: entity
+  id: STTeleportReturnPersonal
+  name: Выход из схрона
+  suffix: Metro, Portal
+  components:
+  - type: Transform
+    anchored: true
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    layers:
+      - state: t1
+    scale: 0.7, 0.7
+    sprite: _Stalker/Objects/Other/teleport.rsi
+  - type: Fixtures
+    fixtures:
+      portalFixture:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.48,0.25,0.48"
+        mask:
+          - FullTileMask
+        layer:
+          - TableLayer
+        hard: false
+  - type: StalkerPortalPersonal
+  - type: PointLight
+    color: OrangeRed
+    radius: 3
+    energy: 1
+    netsync: false
+
+- type: entity
+  abstract: true
+  id: MetroPersonalStashBase
+  suffix: Metro, Portal, Duplicate
+  components:
+  - type: Transform
+    anchored: true
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    layers:
+      - state: t2
+    scale: 0.7, 0.7
+    sprite: _Stalker/Objects/Other/teleport.rsi
+  - type: Fixtures
+    fixtures:
+      portalFixture:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.48,0.25,0.48"
+        mask:
+          - FullTileMask
+        layer:
+          - TableLayer
+        hard: false
+  - type: PointLight
+    color: OrangeRed
+    radius: 3
+    energy: 1
+    netsync: false
+
+- type: entity
+  parent: MetroPersonalStashBase
+  id: MetroPersonalStashStalker
+  name: Личный схрон (Сталкеры)
+  description: Вход в ваш личный схрон фракции Сталкеры (лимит 120 кг).
+  components:
+  - type: DuplicateTeleport
+    prefix: MetroStalker
+    maxWeight: 120
+  - type: AccessReader
+    access: [["MetroStalker"]]
+    examinationText: ""
+
+- type: entity
+  parent: MetroPersonalStashBase
+  id: MetroPersonalStashBandit
+  name: Личный схрон (Бандиты)
+  description: Вход в ваш личный схрон фракции Бандиты (лимит 120 кг).
+  components:
+  - type: DuplicateTeleport
+    prefix: MetroBandit
+    maxWeight: 120
+  - type: AccessReader
+    access: [["MetroBandit"]]
+    examinationText: ""
+
+- type: entity
+  parent: MetroPersonalStashBase
+  id: MetroPersonalStashRedLine
+  name: Личный схрон (Красная Линия)
+  description: Вход в ваш личный схрон фракции Красная Линия (лимит 120 кг).
+  components:
+  - type: DuplicateTeleport
+    prefix: MetroRedLine
+    maxWeight: 120
+  - type: AccessReader
+    access: [["MetroRedLine"]]
+    examinationText: ""
+
+- type: entity
+  parent: MetroPersonalStashBase
+  id: MetroPersonalStashMetromacht
+  name: Личный схрон (Метромахт)
+  description: Вход в ваш личный схрон фракции Метромахт (лимит 120 кг).
+  components:
+  - type: DuplicateTeleport
+    prefix: MetroMetromacht
+    maxWeight: 120
+  - type: AccessReader
+    access: [["MetroMetromacht"]]
+    examinationText: ""

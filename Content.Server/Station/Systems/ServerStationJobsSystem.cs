@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Server._Metro.Roles;
 using Content.Server.GameTicking;
 using Content.Server.Station.Events;
 using Content.Shared.CCVar;
@@ -26,6 +27,7 @@ public sealed partial class ServerStationJobsSystem : StationJobsSystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ServerGameTicker _gameTicker = default!;
+    [Dependency] private MetroRoleLimitSystem _metroRoleLimit = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -495,6 +497,11 @@ public sealed partial class ServerStationJobsSystem : StationJobsSystem
         {
             var netStation = GetNetEntity(station);
             var list = comp.JobList.ToDictionary(x => x.Key, x => x.Value);
+            foreach (var jobId in list.Keys.ToArray())
+            {
+                if (MetroRoleLimitSystem.IsLimitedJob(jobId))
+                    list[jobId] = _metroRoleLimit.GetRemainingSlots(jobId);
+            }
             jobs.Add(netStation, list);
             stationNames.Add(netStation, Name(station));
             jobWeights.Add(netStation,
@@ -508,7 +515,7 @@ public sealed partial class ServerStationJobsSystem : StationJobsSystem
     /// <summary>
     /// Updates the cached available jobs. Moderately expensive.
     /// </summary>
-    private void UpdateJobsAvailable()
+    public void UpdateJobsAvailable()
     {
         _availableJobsDirty = true;
     }

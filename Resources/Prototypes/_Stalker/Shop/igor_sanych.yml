@@ -172,10 +172,14 @@
       priority: 3
 
     # Снаряжение
+    - productEntity: Zipties
+      category: STShopGear
+      price: 1
+      priority: 1
     - productEntity: ClothingBackpackStalkerZaryaGreen
       category: STShopGear
       price: 15
-      priority: 1
+      priority: 2
     - productEntity: PowerCellHyper
       category: STShopGear
       price: 10

@@ -204,10 +204,14 @@ public sealed partial class HumanoidProfileEditor
                 var icon = new TextureRect
                 {
                     TextureScale = new Vector2(2, 2),
-                    VerticalAlignment = VAlignment.Center
+                    VerticalAlignment = VAlignment.Center,
+                    Visible = job.Icon != "JobIconMetroNone"
                 };
-                var jobIcon = _prototypeManager.Index(job.Icon);
-                icon.Texture = _sprite.Frame0(jobIcon.Icon);
+                if (job.Icon != "JobIconMetroNone")
+                {
+                    var jobIcon = _prototypeManager.Index(job.Icon);
+                    icon.Texture = _sprite.Frame0(jobIcon.Icon);
+                }
                 selector.Setup(items, job.LocalizedName, 200, job.LocalizedDescription, icon, job.Guides);
 
                 if (!_requirements.IsAllowed(job, (HumanoidCharacterProfile?)_preferencesManager.Preferences?.SelectedCharacter, out var reason))

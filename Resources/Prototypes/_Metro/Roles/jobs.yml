@@ -1,0 +1,222 @@
+# === СТАЛКЕРЫ ===
+
+- type: job
+  id: MetroStalker
+  name: job-name-metro-stalker
+  description: job-description-metro-stalker
+  playTimeTracker: JobMetroStalker
+  startingGear: MetroStalkerGear
+  icon: JobIconMetroNone
+  spawnGreeting: job-greeting-metro-stalker
+  supervisors: job-supervisors-nobody
+  whitelisted: false
+  canBeAntag: false
+  access:
+  - MetroStalker
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Access
+      tags:
+      - MetroStalker
+
+- type: startingGear
+  id: MetroStalkerGear
+  equipment:
+    outerClothing: STArmor6B2
+    shoes: STShoesArmyFilled
+    back2: STWeaponShotgunTOZ34
+    torso: MetroClothingTorsoFufaika
+    legs: STLegsBlack
+    pocket1: 7mmBuckshotBox
+    pocket2: STFlashlightSecliteHyper
+
+# === БАНДИТЫ ===
+
+- type: job
+  id: MetroBandit
+  name: job-name-metro-bandit
+  description: job-description-metro-bandit
+  playTimeTracker: JobMetroBandit
+  startingGear: MetroBanditGear
+  icon: JobIconMetroNone
+  spawnGreeting: job-greeting-metro-bandit
+  supervisors: job-supervisors-nobody
+  whitelisted: true
+  canBeAntag: false
+  access:
+  - MetroBandit
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Access
+      tags:
+      - MetroBandit
+
+- type: startingGear
+  id: MetroBanditGear
+  equipment:
+    outerClothing: MetroClothingOuter6B2Black
+    shoes: STShoesArmyFilled
+    back2: MetroWeaponRifleUblyudokFMJ
+    torso: MetroClothingTorsoBlackTurtleneck
+    legs: STLegsBlack
+    pocket1: Metro545MagUblyudokFMJ
+    pocket2: STFlashlightSecliteHyper
+    back: ClothingBackpackStalkerZaryaGreen
+
+# === КРАСНАЯ ЛИНИЯ ===
+
+- type: job
+  id: MetroRedLineLeader
+  name: job-name-metro-redline-leader
+  description: job-description-metro-redline-leader
+  playTimeTracker: JobMetroRedLineLeader
+  startingGear: MetroRedLineGear
+  icon: JobIconMetroRedLine
+  spawnGreeting: job-greeting-metro-redline-leader
+  supervisors: job-supervisors-nobody
+  whitelisted: true
+  canBeAntag: false
+  access:
+  - MetroRedLine
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Access
+      tags:
+      - MetroRedLine
+    - type: Bands
+      bandStatusIcon: redline
+      bandName: Красная линия
+
+- type: job
+  id: MetroRedLineOfficer
+  name: job-name-metro-redline-officer
+  description: job-description-metro-redline-officer
+  playTimeTracker: JobMetroRedLineOfficer
+  startingGear: MetroRedLineGear
+  icon: JobIconMetroRedLine
+  spawnGreeting: job-greeting-metro-redline-officer
+  supervisors: job-supervisors-metro-redline-leader
+  whitelisted: true
+  canBeAntag: false
+  access:
+  - MetroRedLine
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Access
+      tags:
+      - MetroRedLine
+    - type: Bands
+      bandStatusIcon: redline
+      bandName: Красная линия
+
+- type: job
+  id: MetroRedLineFighter
+  name: job-name-metro-redline-fighter
+  description: job-description-metro-redline-fighter
+  playTimeTracker: JobMetroRedLineFighter
+  startingGear: MetroRedLineGear
+  icon: JobIconMetroRedLine
+  spawnGreeting: job-greeting-metro-redline-fighter
+  supervisors: job-supervisors-metro-redline-officer
+  whitelisted: false
+  canBeAntag: false
+  access:
+  - MetroRedLine
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Access
+      tags:
+      - MetroRedLine
+    - type: Bands
+      bandStatusIcon: redline
+      bandName: Красная линия
+
+- type: startingGear
+  id: MetroRedLineGear
+  equipment:
+    torso: MetroClothingTorsoFufaika
+    legs: MetroKrasnayaLegsBrownPants
+    shoes: STShoesArmyFilled
+
+# === МЕТРОМАХТ ===
+
+- type: job
+  id: MetroMetromachtLeader
+  name: job-name-metro-metromacht-leader
+  description: job-description-metro-metromacht-leader
+  playTimeTracker: JobMetroMetromachtLeader
+  startingGear: MetroMetromachtGear
+  icon: JobIconMetroFourth
+  spawnGreeting: job-greeting-metro-metromacht-leader
+  supervisors: job-supervisors-nobody
+  whitelisted: true
+  canBeAntag: false
+  access:
+  - MetroMetromacht
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Access
+      tags:
+      - MetroMetromacht
+    - type: Bands
+      bandStatusIcon: fourth
+      bandName: Метромахт
+
+- type: job
+  id: MetroMetromachtOfficer
+  name: job-name-metro-metromacht-officer
+  description: job-description-metro-metromacht-officer
+  playTimeTracker: JobMetroMetromachtOfficer
+  startingGear: MetroMetromachtGear
+  icon: JobIconMetroFourth
+  spawnGreeting: job-greeting-metro-metromacht-officer
+  supervisors: job-supervisors-metro-metromacht-leader
+  whitelisted: true
+  canBeAntag: false
+  access:
+  - MetroMetromacht
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Access
+      tags:
+      - MetroMetromacht
+    - type: Bands
+      bandStatusIcon: fourth
+      bandName: Метромахт
+
+- type: job
+  id: MetroMetromachtFighter
+  name: job-name-metro-metromacht-fighter
+  description: job-description-metro-metromacht-fighter
+  playTimeTracker: JobMetroMetromachtFighter
+  startingGear: MetroMetromachtGear
+  icon: JobIconMetroFourth
+  spawnGreeting: job-greeting-metro-metromacht-fighter
+  supervisors: job-supervisors-metro-metromacht-officer
+  whitelisted: false
+  canBeAntag: false
+  access:
+  - MetroMetromacht
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Access
+      tags:
+      - MetroMetromacht
+    - type: Bands
+      bandStatusIcon: fourth
+      bandName: Метромахт
+
+- type: startingGear
+  id: MetroMetromachtGear
+  equipment:
+    legs: STLegsBlack
+    torso: MetroClothingTorsoBlackTurtleneck
+    shoes: STShoesArmyFilled

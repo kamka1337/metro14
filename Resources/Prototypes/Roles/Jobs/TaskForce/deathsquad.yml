@@ -1,9 +1,9 @@
-- type: job
+﻿- type: job
   id: DeathSquad
+  setPreference: false
   name: job-name-deathsquad
   description: job-description-deathsquad
   playTimeTracker: JobDeathSquad
-  setPreference: false
   startingGear: DeathSquadGear
   icon: "JobIconDeathSquad"
   supervisors: job-supervisors-centcom

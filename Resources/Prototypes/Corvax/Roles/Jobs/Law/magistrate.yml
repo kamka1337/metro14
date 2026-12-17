@@ -1,10 +1,10 @@
-- type: job
+﻿- type: job
   id: Magistrate
+  setPreference: false
   name: job-name-magistrate
   description: job-description-magistrate
   playTimeTracker: JobMagistrate
   whitelisted: true # No-Ki сказал, что договорился!
-  setPreference: false # Увы
   requirements:
   - !type:TraitsRequirement
     inverted: true

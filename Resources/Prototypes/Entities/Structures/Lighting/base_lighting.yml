@@ -29,7 +29,6 @@
       state: base
     - map: ["enum.PoweredLightLayers.Glow"]
       state: glow
-      shader: unshaded
   - type: PointLight
     color: "#FFE4CE" # 5000K color temp
     energy: 0.8
@@ -91,7 +90,6 @@
       state: base
     - map: ["enum.PoweredLightLayers.Glow"]
       state: glow
-      shader: unshaded
   - type: Destructible
     thresholds:
     - trigger: *DamageMachineFlimsy

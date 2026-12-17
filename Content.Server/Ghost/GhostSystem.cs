@@ -162,7 +162,8 @@ namespace Content.Server.Ghost
             if (component.MustBeDead && (_mobState.IsAlive(uid) || _mobState.IsCritical(uid)))
                 return;
 
-            OnGhostAttempt(mindId, component.CanReturn, mind: mind);
+            // Metro14: Do not allow players to ghost out of their body on move.
+            return;
         }
 
         private void OnGhostStartup(EntityUid uid, GhostComponent component, ComponentStartup args)
@@ -536,6 +537,10 @@ namespace Content.Server.Ghost
                 return false;
 
             var playerEntity = mind.CurrentEntity;
+
+            // Metro14: Players must remain in their body (even when dead) and cannot ghost unless forced or body is deleted.
+            if (!forced && playerEntity != null && !TerminatingOrDeleted(playerEntity.Value))
+                return false;
 
             if (playerEntity != null && viaCommand)
             {

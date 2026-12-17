@@ -28,16 +28,32 @@ public sealed partial class SpawnPointSystem : EntitySystem
             if (args.Station != null && _stationSystem.GetOwningStation(uid, xform) != args.Station)
                 continue;
 
-            if (_gameTicker.RunLevel == GameRunLevel.InRound && spawnPoint.SpawnType == SpawnPointType.LateJoin)
+            if (args.Job != null &&
+                spawnPoint.SpawnType == SpawnPointType.Job &&
+                spawnPoint.Job == args.Job)
             {
                 possiblePositions.Add(xform.Coordinates);
             }
+        }
 
-            if (_gameTicker.RunLevel != GameRunLevel.InRound &&
-                spawnPoint.SpawnType == SpawnPointType.Job &&
-                (args.Job == null || spawnPoint.Job == null || spawnPoint.Job == args.Job))
+        if (possiblePositions.Count == 0)
+        {
+            points = EntityQueryEnumerator<SpawnPointComponent, TransformComponent>();
+            while (points.MoveNext(out var uid, out var spawnPoint, out var xform))
             {
-                possiblePositions.Add(xform.Coordinates);
+                if (args.Station != null && _stationSystem.GetOwningStation(uid, xform) != args.Station)
+                    continue;
+
+                if (_gameTicker.RunLevel == GameRunLevel.InRound && spawnPoint.SpawnType == SpawnPointType.LateJoin)
+                {
+                    possiblePositions.Add(xform.Coordinates);
+                }
+                else if (_gameTicker.RunLevel != GameRunLevel.InRound &&
+                    spawnPoint.SpawnType == SpawnPointType.Job &&
+                    (args.Job == null || spawnPoint.Job == null))
+                {
+                    possiblePositions.Add(xform.Coordinates);
+                }
             }
         }
 

@@ -2,6 +2,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Database;
+using Content.Shared._Metro.Roles;
 using Content.Shared.CCVar;
 using Content.Shared.Players.JobWhitelist;
 using Content.Shared.Roles;
@@ -35,7 +36,15 @@ public sealed partial class JobWhitelistManager : IPostInjectInit
     {
         var whitelists = await _db.GetJobWhitelists(session.UserId, cancel);
         cancel.ThrowIfCancellationRequested();
-        _whitelists[session.UserId] = whitelists.ToHashSet();
+        var set = whitelists.ToHashSet();
+
+        foreach (var proto in _prototypes.EnumeratePrototypes<MetroJobWhitelistPrototype>())
+        {
+            if (proto.Ckeys.Any(ckey => string.Equals(ckey, session.Name, StringComparison.OrdinalIgnoreCase)))
+                set.Add(proto.Job);
+        }
+
+        _whitelists[session.UserId] = set;
     }
 
     private void FinishLoad(ICommonSession session)

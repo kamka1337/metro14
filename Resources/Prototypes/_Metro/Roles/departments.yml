@@ -1,0 +1,39 @@
+- type: department
+  id: MetroStalkers
+  name: department-MetroStalkers
+  description: department-MetroStalkers-description
+  color: "#8B7355"
+  weight: 10
+  roles:
+  - MetroStalker
+
+- type: department
+  id: MetroBandits
+  name: department-MetroBandits
+  description: department-MetroBandits-description
+  color: "#4A4A4A"
+  weight: 20
+  roles:
+  - MetroBandit
+
+- type: department
+  id: MetroRedLine
+  name: department-MetroRedLine
+  description: department-MetroRedLine-description
+  color: "#B22222"
+  weight: 30
+  roles:
+  - MetroRedLineLeader
+  - MetroRedLineOfficer
+  - MetroRedLineFighter
+
+- type: department
+  id: MetroMetromacht
+  name: department-MetroMetromacht
+  description: department-MetroMetromacht-description
+  color: "#2F4F4F"
+  weight: 40
+  roles:
+  - MetroMetromachtLeader
+  - MetroMetromachtOfficer
+  - MetroMetromachtFighter

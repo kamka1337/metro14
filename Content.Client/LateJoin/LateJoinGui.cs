@@ -252,11 +252,15 @@ namespace Content.Client.LateJoin
                         var icon = new TextureRect
                         {
                             TextureScale = new Vector2(2, 2),
-                            VerticalAlignment = VAlignment.Center
+                            VerticalAlignment = VAlignment.Center,
+                            Visible = prototype.Icon != "JobIconMetroNone"
                         };
 
-                        var jobIcon = _prototypeManager.Index(prototype.Icon);
-                        icon.Texture = _sprites.Frame0(jobIcon.Icon);
+                        if (prototype.Icon != "JobIconMetroNone")
+                        {
+                            var jobIcon = _prototypeManager.Index(prototype.Icon);
+                            icon.Texture = _sprites.Frame0(jobIcon.Icon);
+                        }
                         jobSelector.AddChild(icon);
 
                         jobSelector.AddChild(jobLabel);
@@ -368,6 +372,12 @@ namespace Content.Client.LateJoin
                 return;
             }
             Amount = amount;
+
+            if (Amount != null && JobId is "MetroMetromachtFighter" or "MetroRedLineFighter")
+            {
+                JobLabel.Text = $"{JobLocalisedName} ({Amount}/14)";
+                return;
+            }
 
             JobLabel.Text = Amount != null ?
                 Loc.GetString("late-join-gui-job-slot-capped", ("jobName", JobLocalisedName), ("amount", Amount)) :

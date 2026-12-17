@@ -22,6 +22,7 @@
           - FullTileMask
           layer:
           - AirlockLayer
+          - LowImpassable
     - type: Door
       bumpOpen: false
       clickOpen: true

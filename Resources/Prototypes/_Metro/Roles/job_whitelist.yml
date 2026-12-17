@@ -1,0 +1,32 @@
+# Встроенный список сикеев для ВЛ-ролей.
+# Впишите сикей (ник аккаунта SS14) в список ckeys под нужной ролью.
+
+- type: metroJobWhitelist
+  id: MetroBanditWhitelist
+  job: MetroBandit
+  ckeys: []
+    # - example_ckey
+
+- type: metroJobWhitelist
+  id: MetroRedLineLeaderWhitelist
+  job: MetroRedLineLeader
+  ckeys: []
+    # - example_ckey
+
+- type: metroJobWhitelist
+  id: MetroRedLineOfficerWhitelist
+  job: MetroRedLineOfficer
+  ckeys: []
+    # - example_ckey
+
+- type: metroJobWhitelist
+  id: MetroMetromachtLeaderWhitelist
+  job: MetroMetromachtLeader
+  ckeys: []
+    # - example_ckey
+
+- type: metroJobWhitelist
+  id: MetroMetromachtOfficerWhitelist
+  job: MetroMetromachtOfficer
+  ckeys: []
+    # - example_ckey

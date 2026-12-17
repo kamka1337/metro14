@@ -309,6 +309,13 @@ namespace Content.Server.Database
 
         #endregion
 
+        #region Stalker Stash
+
+        Task<string?> GetLoginItems(string login);
+        Task SetLoginItems(string login, string jsonItems);
+
+        #endregion
+
         #region DB Notifications
 
         void SubscribeToNotifications(Action<DatabaseNotification> handler);
@@ -1007,6 +1014,18 @@ namespace Content.Server.Database
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.UpsertIPIntelCache(time, ip, score));
+        }
+
+        public Task<string?> GetLoginItems(string login)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetLoginItems(login));
+        }
+
+        public Task SetLoginItems(string login, string jsonItems)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.SetLoginItems(login, jsonItems));
         }
 
         public Task<IPIntelCache?> GetIPIntelCache(IPAddress ip)

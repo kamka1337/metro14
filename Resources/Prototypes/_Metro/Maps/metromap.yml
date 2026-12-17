@@ -1,0 +1,21 @@
+- type: gameMap
+  id: MetroV19
+  mapName: 'MetroV19'
+  mapPath: /Maps/Metro14/MetroV19.yml
+  minPlayers: 0
+  stations:
+    Metro:
+      stationProto: StandardMetroStation
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: "Метро"
+        - type: StationJobs
+          availableJobs:
+            MetroStalker: [ -1, -1 ]
+            MetroBandit: [ -1, -1 ]
+            MetroRedLineLeader: [ -1, -1 ]
+            MetroRedLineOfficer: [ -1, -1 ]
+            MetroRedLineFighter: [ -1, -1 ]
+            MetroMetromachtLeader: [ -1, -1 ]
+            MetroMetromachtOfficer: [ -1, -1 ]
+            MetroMetromachtFighter: [ -1, -1 ]

@@ -1,9 +1,9 @@
-- type: job
+﻿- type: job
   id: CentralCommandOfficial
+  setPreference: false
   name: job-name-centcommoff
   description: job-description-centcommoff
   playTimeTracker: JobCentralCommandOfficial
-  setPreference: false
   startingGear: CentcommGear
   icon: "JobIconNanotrasen"
   supervisors: job-supervisors-centcom # Corvax-JobSupervisors

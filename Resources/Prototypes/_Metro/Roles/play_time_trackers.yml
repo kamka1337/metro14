@@ -1,0 +1,23 @@
+- type: playTimeTracker
+  id: JobMetroStalker
+
+- type: playTimeTracker
+  id: JobMetroBandit
+
+- type: playTimeTracker
+  id: JobMetroRedLineLeader
+
+- type: playTimeTracker
+  id: JobMetroRedLineOfficer
+
+- type: playTimeTracker
+  id: JobMetroRedLineFighter
+
+- type: playTimeTracker
+  id: JobMetroMetromachtLeader
+
+- type: playTimeTracker
+  id: JobMetroMetromachtOfficer
+
+- type: playTimeTracker
+  id: JobMetroMetromachtFighter

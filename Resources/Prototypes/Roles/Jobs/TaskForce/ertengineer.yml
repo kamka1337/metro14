@@ -1,9 +1,9 @@
-- type: job
+﻿- type: job
   id: ERTEngineer
+  setPreference: false
   name: job-name-ertengineer
   description: job-description-ertengineer
   playTimeTracker: JobERTEngineer
-  setPreference: false
   startingGear: ERTEngineerGearEVA
   icon: "JobIconERTEngineer"
   supervisors: job-supervisors-centcom

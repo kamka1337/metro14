@@ -1,0 +1,26 @@
+- type: entity
+  parent: BaseStructure
+  id: DebugRepository
+  name: личный схрон
+  suffix: Metro
+  components:
+    - type: InteractionOutline
+    - type: StalkerRepository
+      maxWeight: 120
+    - type: Sprite
+      sprite: _Stalker/Structures/Machines/VendingMachines/torgomat_mini.rsi
+      layers:
+        - state: "off"
+          map: [ "enum.VendingMachineVisualLayers.Base" ]
+        - state: "off"
+          map: [ "enum.VendingMachineVisualLayers.BaseUnshaded" ]
+          shader: unshaded
+        - state: torgomat_mini
+        - state: normal-unshaded
+    - type: ActivatableUI
+      key: enum.StalkerRepositoryUiKey.Key
+      singleUser: true
+    - type: UserInterface
+      interfaces:
+        enum.StalkerRepositoryUiKey.Key:
+          type: StalkerRepositoryBoundUserInterface

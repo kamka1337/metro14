@@ -1,8 +1,8 @@
-- type: antag
+﻿- type: antag
   id: Thief
   name: roles-antag-thief-name
   antagonist: true
-  setPreference: true
+  setPreference: false
   objective: roles-antag-thief-objective
   guides: [ Thieves ]
   tags:

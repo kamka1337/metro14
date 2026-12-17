@@ -62,13 +62,7 @@ public sealed partial class CrewManifestSystem : EntitySystem
 
     private void OnRequestCrewManifest(RequestCrewManifestMessage message, EntitySessionEventArgs args)
     {
-        if (args.SenderSession is not { } sessionCast
-            || !_configManager.GetCVar(CCVars.CrewManifestWithoutEntity))
-        {
-            return;
-        }
-
-        OpenEui(GetEntity(message.Id), sessionCast);
+        return;
     }
 
     // Not a big fan of this one. Rebuilds the crew manifest every time
@@ -113,8 +107,7 @@ public sealed partial class CrewManifestSystem : EntitySystem
     /// <returns>The name and crew manifest entries (unordered) of the station.</returns>
     public (string name, CrewManifestEntries? entries) GetCrewManifest(EntityUid station)
     {
-        var valid = _cachedEntries.TryGetValue(station, out var manifest);
-        return (valid ? MetaData(station).EntityName : string.Empty, valid ? manifest : null);
+        return (string.Empty, null);
     }
 
     private void UpdateEuis(EntityUid station)
@@ -130,26 +123,7 @@ public sealed partial class CrewManifestSystem : EntitySystem
 
     private void OpenEuiFromBui(EntityUid uid, CrewManifestViewerComponent component, CrewManifestOpenUiMessage msg)
     {
-        if (!msg.UiKey.Equals(component.OwnerKey))
-        {
-            Log.Error(
-                "{User} tried to open crew manifest from wrong UI: {Key}. Correct owned is {ExpectedKey}",
-                msg.Actor, msg.UiKey, component.OwnerKey);
-            return;
-        }
-
-        var owningStation = _stationSystem.GetOwningStation(uid);
-        if (owningStation == null || !TryComp(msg.Actor, out ActorComponent? actorComp))
-        {
-            return;
-        }
-
-        if (!_configManager.GetCVar(CCVars.CrewManifestUnsecure) && component.Unsecure)
-        {
-            return;
-        }
-
-        OpenEui(owningStation.Value, actorComp.PlayerSession, uid);
+        return;
     }
 
     /// <summary>

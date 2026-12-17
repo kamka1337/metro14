@@ -156,7 +156,10 @@ public sealed partial class STShopSystem : EntitySystem
             return;
         }
 
-        QueueDel(found.Value);
+        if (TryComp<StackComponent>(found.Value, out var foundStack) && foundStack.Count > 1)
+            _stack.SetCount((found.Value, foundStack), foundStack.Count - 1);
+        else
+            QueueDel(found.Value);
         GiveCurrency(ent, user, buyback.Price);
         _popup.PopupEntity($"Продано за {buyback.Price} {ent.Comp.CurrencyName}", ent.Owner, user);
         SendPlayerState(ent, user);
@@ -186,7 +189,8 @@ public sealed partial class STShopSystem : EntitySystem
             if (protoId != null && sellableSet.Contains(protoId))
             {
                 var entProto = new EntProtoId(protoId);
-                sellCounts[entProto] = sellCounts.GetValueOrDefault(entProto) + 1;
+                var itemCount = TryComp<StackComponent>(item, out var itemStack) ? itemStack.Count : 1;
+                sellCounts[entProto] = sellCounts.GetValueOrDefault(entProto) + itemCount;
             }
         }
 

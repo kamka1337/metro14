@@ -9,3 +9,13 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: Transform
+    - type: StationJobs
+      availableJobs:
+        MetroStalker: [ -1, -1 ]
+        MetroBandit: [ -1, -1 ]
+        MetroRedLineLeader: [ -1, -1 ]
+        MetroRedLineOfficer: [ -1, -1 ]
+        MetroRedLineFighter: [ -1, -1 ]
+        MetroMetromachtLeader: [ -1, -1 ]
+        MetroMetromachtOfficer: [ -1, -1 ]
+        MetroMetromachtFighter: [ -1, -1 ]

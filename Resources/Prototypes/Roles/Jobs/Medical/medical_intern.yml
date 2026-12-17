@@ -1,5 +1,6 @@
-- type: job
+﻿- type: job
   id: MedicalIntern
+  setPreference: false
   name: job-name-intern
   description: job-description-intern
   playTimeTracker: JobMedicalIntern

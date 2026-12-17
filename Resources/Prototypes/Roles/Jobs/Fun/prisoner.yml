@@ -1,4 +1,4 @@
-# Prisoner isn't an actual roundstart role, so these startingGear prototypes are mostly for use with the "Set Outfit" debug verb
+﻿# Prisoner isn't an actual roundstart role, so these startingGear prototypes are mostly for use with the "Set Outfit" debug verb
 - type: startingGear
   id: PrisonerGear
   equipment:

@@ -1,9 +1,9 @@
-- type: job
+﻿- type: job
   id: ERTJanitor
+  setPreference: false
   name: job-name-ertjanitor
   description: job-description-ertjanitor
   playTimeTracker: JobERTJanitor
-  setPreference: false
   startingGear: ERTJanitorGearEVA
   icon: "JobIconERTJanitor"
   supervisors: job-supervisors-centcom

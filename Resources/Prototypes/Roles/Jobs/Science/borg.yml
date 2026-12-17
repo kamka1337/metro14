@@ -1,7 +1,8 @@
-# No idea why it's in sci but we ball.
+﻿# No idea why it's in sci but we ball.
 # Why is this one file?
 - type: job
   id: StationAi
+  setPreference: false
   name: job-name-station-ai
   description: job-description-station-ai
   playTimeTracker: JobStationAi
@@ -17,6 +18,7 @@
 
 - type: job
   id: Borg
+  setPreference: false
   name: job-name-borg
   description: job-description-borg
   playTimeTracker: JobBorg

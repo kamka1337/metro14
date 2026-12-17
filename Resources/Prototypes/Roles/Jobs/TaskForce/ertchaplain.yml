@@ -1,9 +1,9 @@
-- type: job
+﻿- type: job
   id: ERTChaplain
+  setPreference: false
   name: job-name-ertchaplain
   description: job-description-ertchaplain
   playTimeTracker: JobERTChaplain
-  setPreference: false
   startingGear: ERTChaplainGear
   icon: "JobIconERTChaplain"
   supervisors: job-supervisors-centcom

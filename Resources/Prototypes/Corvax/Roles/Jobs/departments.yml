@@ -1,8 +1,9 @@
-- type: department
+﻿- type: department
   id: Legal
   name: department-Legal
   description: department-Legal-description
   color: "#92827b"
+  editorHidden: true
   roles:
   - Magistrate
   - IAA

@@ -1,5 +1,6 @@
-- type: job
+﻿- type: job
   id: StationEngineer
+  setPreference: false
   name: job-name-engineer
   description: job-description-engineer
   playTimeTracker: JobStationEngineer

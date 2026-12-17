@@ -1,9 +1,9 @@
-- type: job
+﻿- type: job
   id: CBURN
+  setPreference: false
   name: job-name-cburn
   description: job-description-cburn
   playTimeTracker: JobCBURN
-  setPreference: false
   startingGear: CBURNGear
   icon: "JobIconCBURN"
   supervisors: job-supervisors-centcom

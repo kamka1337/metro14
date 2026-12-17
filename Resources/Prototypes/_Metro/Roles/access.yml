@@ -1,0 +1,15 @@
+- type: accessLevel
+  id: MetroStalker
+  name: access-metro-stalker
+
+- type: accessLevel
+  id: MetroBandit
+  name: access-metro-bandit
+
+- type: accessLevel
+  id: MetroRedLine
+  name: access-metro-redline
+
+- type: accessLevel
+  id: MetroMetromacht
+  name: access-metro-metromacht

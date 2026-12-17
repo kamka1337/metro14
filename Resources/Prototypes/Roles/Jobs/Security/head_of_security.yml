@@ -1,5 +1,6 @@
-- type: job
+﻿- type: job
   id: HeadOfSecurity
+  setPreference: false
   name: job-name-hos
   description: job-description-hos
   playTimeTracker: JobHeadOfSecurity

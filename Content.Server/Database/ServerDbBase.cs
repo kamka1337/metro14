@@ -1565,6 +1565,29 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             return true;
         }
 
+        public async Task<string?> GetLoginItems(string login)
+        {
+            await using var db = await GetDb();
+
+            var record = await db.DbContext.Stalkers.SingleOrDefaultAsync(s => s.Login == login);
+
+            return record?.Storage;
+        }
+
+        public async Task SetLoginItems(string login, string jsonItems)
+        {
+            await using var db = await GetDb();
+
+            var record = await db.DbContext.Stalkers.SingleOrDefaultAsync(s => s.Login == login);
+            if (record is null)
+            {
+                db.DbContext.Stalkers.Add(record = new Stalker(jsonItems, login));
+            }
+
+            record.Storage = jsonItems;
+            await db.DbContext.SaveChangesAsync();
+        }
+
         #endregion
 
         # region IPIntel

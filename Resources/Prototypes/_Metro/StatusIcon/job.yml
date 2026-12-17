@@ -1,0 +1,20 @@
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconMetroNone
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Unknown
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconMetroRedLine
+  icon:
+    sprite: /Textures/_Metro/Interface/Factions/redline.rsi
+    state: icon
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconMetroFourth
+  icon:
+    sprite: /Textures/_Metro/Interface/Factions/fourth.rsi
+    state: icon

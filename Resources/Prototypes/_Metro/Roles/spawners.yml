@@ -1,0 +1,105 @@
+# === СПАВНЕРЫ РОЛЕЙ METRO14 (ROUNDSTART + LATEJOIN) ===
+
+- type: entity
+  id: SpawnPointMetroStalker
+  parent: SpawnPointJobBase
+  name: Сталкер (спавнер)
+  suffix: Metro, LateJoin
+  components:
+  - type: SpawnPoint
+    job_id: MetroStalker
+  - type: Sprite
+    layers:
+    - state: green
+    - state: passenger
+
+- type: entity
+  id: SpawnPointMetroBandit
+  parent: SpawnPointJobBase
+  name: Бандит (спавнер)
+  suffix: Metro, LateJoin
+  components:
+  - type: SpawnPoint
+    job_id: MetroBandit
+  - type: Sprite
+    layers:
+    - state: green
+    - state: security_officer
+
+- type: entity
+  id: SpawnPointMetroRedLineLeader
+  parent: SpawnPointJobBase
+  name: Лидер Красной Линии (спавнер)
+  suffix: Metro, LateJoin
+  components:
+  - type: SpawnPoint
+    job_id: MetroRedLineLeader
+  - type: Sprite
+    layers:
+    - state: green
+    - state: captain
+
+- type: entity
+  id: SpawnPointMetroRedLineOfficer
+  parent: SpawnPointJobBase
+  name: Офицер Красной Линии (спавнер)
+  suffix: Metro, LateJoin
+  components:
+  - type: SpawnPoint
+    job_id: MetroRedLineOfficer
+  - type: Sprite
+    layers:
+    - state: green
+    - state: hos
+
+- type: entity
+  id: SpawnPointMetroRedLineFighter
+  parent: SpawnPointJobBase
+  name: Боец Красной Линии (спавнер)
+  suffix: Metro, LateJoin
+  components:
+  - type: SpawnPoint
+    job_id: MetroRedLineFighter
+  - type: Sprite
+    layers:
+    - state: green
+    - state: security_officer
+
+- type: entity
+  id: SpawnPointMetroMetromachtLeader
+  parent: SpawnPointJobBase
+  name: Лидер Метромахта (спавнер)
+  suffix: Metro, LateJoin
+  components:
+  - type: SpawnPoint
+    job_id: MetroMetromachtLeader
+  - type: Sprite
+    layers:
+    - state: green
+    - state: captain
+
+- type: entity
+  id: SpawnPointMetroMetromachtOfficer
+  parent: SpawnPointJobBase
+  name: Офицер Метромахта (спавнер)
+  suffix: Metro, LateJoin
+  components:
+  - type: SpawnPoint
+    job_id: MetroMetromachtOfficer
+  - type: Sprite
+    layers:
+    - state: green
+    - state: hos
+
+- type: entity
+  id: SpawnPointMetroMetromachtFighter
+  parent: SpawnPointJobBase
+  name: Боец Метромахта (спавнер)
+  suffix: Metro, LateJoin
+  components:
+  - type: SpawnPoint
+    job_id: MetroMetromachtFighter
+  - type: Sprite
+    layers:
+    - state: green
+    - state: security_officer

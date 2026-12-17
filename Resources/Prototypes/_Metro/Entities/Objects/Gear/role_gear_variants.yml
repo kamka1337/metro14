@@ -1,0 +1,48 @@
+- type: entity
+  parent: [STShoesArmy, ClothingShoesMilitaryBase, ClothingShoesBootsSecFilled]
+  id: STShoesArmyFilled
+  name: армейские берцы
+  description: Тяжёлые кожаные берцы с толстой подошвой и ножом внутри.
+  suffix: Metro, Filled
+
+- type: entity
+  parent: STFlashlightSeclite
+  id: STFlashlightSecliteHyper
+  name: советский металлический фонарик
+  description: Надёжный советский фонарь в прочном металлическом корпусе с гипербатарейкой.
+  suffix: Metro, Hyper
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellHyper
+
+- type: entity
+  parent: Base545MagUblyudok
+  id: Metro545MagUblyudokFMJ
+  name: магазин Ублюдка (30) FMJ
+  description: Магазин 5,45x39 для автомата Ублюдок, заполненный патронами 5,45 FMJ.
+  suffix: Metro
+  components:
+  - type: BallisticAmmoProvider
+    proto: STCartridge545FMJ
+    capacity: 30
+
+- type: entity
+  parent: STWeaponRifleUblyudok
+  id: MetroWeaponRifleUblyudokFMJ
+  name: Ублюдок
+  suffix: Metro, FMJ
+  components:
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Metro545MagUblyudokFMJ
+        insertSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagIn/rifle_magin.ogg
+        ejectSound: /Audio/_Stalker/Weapons/Guns/RifleGen/MagOut/rifle_magout.ogg
+        priority: 4
+        whitelist:
+          tags:
+          - MagazineUblyudok

@@ -1,9 +1,9 @@
-- type: job
+﻿- type: job
   id: ERTSecurity
+  setPreference: false
   name: job-name-ertsecurity
   description: job-description-ertsecurity
   playTimeTracker: JobERTSecurity
-  setPreference: false
   startingGear: ERTSecurityGearEVA
   icon: "JobIconERTSecurity"
   supervisors: job-supervisors-centcom

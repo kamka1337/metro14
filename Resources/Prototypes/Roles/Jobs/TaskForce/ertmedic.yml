@@ -1,9 +1,9 @@
-- type: job
+﻿- type: job
   id: ERTMedical
+  setPreference: false
   name: job-name-ertmedic
   description: job-description-ertmedic
   playTimeTracker: JobERTMedical
-  setPreference: false
   startingGear: ERTMedicalGearEVA
   icon: "JobIconERTMedic"
   supervisors: job-supervisors-centcom

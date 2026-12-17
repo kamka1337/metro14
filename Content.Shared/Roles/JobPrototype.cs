@@ -27,6 +27,12 @@ public sealed partial class JobPrototype : IPrototype
     public LocId Supervisors = "job-supervisors-nobody";
 
     /// <summary>
+    /// Optional custom greeting message shown in chat when spawning as this job.
+    /// </summary>
+    [DataField]
+    public LocId? SpawnGreeting;
+
+    /// <summary>
     /// The name of this job as displayed to players.
     /// </summary>
     [DataField]

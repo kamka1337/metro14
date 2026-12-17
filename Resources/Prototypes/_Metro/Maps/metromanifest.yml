@@ -1,0 +1,4 @@
+- type: gameMapPool
+  id: MetroMapPool
+  maps:
+  - MetroV19

@@ -105,6 +105,9 @@ public sealed partial class AccessReaderSystem : EntitySystem
         if (localizedOriginalNames.Count == 0)
             return;
 
+        if (string.IsNullOrEmpty(mainAccessReader.Value.Comp.ExaminationText))
+            return;
+
         var originalAccessesFormatted = ContentLocalizationManager.FormatListToOr(localizedOriginalNames);
         var originalSettingsMessage = Loc.GetString(mainAccessReader.Value.Comp.ExaminationText, ("access", originalAccessesFormatted));
         args.PushMarkup(originalSettingsMessage);

@@ -1,4 +1,4 @@
-#Cult outfit startingGear definitions.
+﻿#Cult outfit startingGear definitions.
 - type: startingGear
   id: CultLeaderGear
   equipment:
