@@ -1,0 +1,15 @@
+<DefaultWindow
+    xmlns="https://spacestation14.io"
+    Title="Вы погибли"
+    MinSize="320 130"
+    SetSize="320 130">
+    <BoxContainer Orientation="Vertical" Margin="10 8 10 8" HorizontalExpand="True" VerticalExpand="True">
+        <Label Text="Ваш персонаж погиб. Хотите возродиться?"
+               HorizontalAlignment="Center"
+               Margin="0 4 0 14"/>
+        <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="12">
+            <Button Name="RespawnButton" Text="Респавн" MinWidth="120"/>
+            <Button Name="StayDeadButton" Text="Не респавниться" MinWidth="140"/>
+        </BoxContainer>
+    </BoxContainer>
+</DefaultWindow>

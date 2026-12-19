@@ -122,6 +122,10 @@
       category: STShopMedicine
       price: 4
       priority: 2
+    - productEntity: MetroBloodpack
+      category: STShopMedicine
+      price: 5
+      priority: 3
 
     # Провизия
     - productEntity: STFoodBreadPlain
@@ -477,6 +481,10 @@
       category: STShopMedicine
       price: 4
       priority: 2
+    - productEntity: MetroBloodpack
+      category: STShopMedicine
+      price: 5
+      priority: 3
 
     # Провизия
     - productEntity: STFoodBreadPlain
@@ -812,6 +820,10 @@
       category: STShopMedicine
       price: 4
       priority: 2
+    - productEntity: MetroBloodpack
+      category: STShopMedicine
+      price: 5
+      priority: 3
 
     # Провизия
     - productEntity: STFoodBreadPlain

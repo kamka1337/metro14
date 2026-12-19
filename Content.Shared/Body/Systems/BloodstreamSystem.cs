@@ -500,7 +500,9 @@ public sealed partial class BloodstreamSystem : EntitySystem
 
         if (tempSolution.Volume > ent.Comp.BleedPuddleThreshold)
         {
-            _puddle.TrySpillAt(ent.Owner, tempSolution, out _, sound: false);
+            var puddleSolution = tempSolution.Clone();
+            puddleSolution.ScaleTo(FixedPoint2.Min(tempSolution.Volume * 0.2f, FixedPoint2.New(0.5f)));
+            _puddle.TrySpillAt(ent.Owner, puddleSolution, out _, sound: false);
 
             tempSolution.RemoveAllSolution();
         }

@@ -61,6 +61,6 @@ public sealed partial class RequireProjectileTargetSystem : EntitySystem
 
     private void LayingBulletPass(Entity<RequireProjectileTargetComponent> ent, ref DownedEvent args)
     {
-        SetActive(ent, true);
+        SetActive(ent, false);
     }
 }

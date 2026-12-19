@@ -105,3 +105,12 @@
   components:
   - type: Sprite
     state: mattress
+  - type: HealOnBuckle
+    healTime: 1
+    sleepMultiplier: 1
+    damage:
+      groups:
+        Brute: -2
+        Burn: -2
+        Airloss: -2
+        Toxin: -2

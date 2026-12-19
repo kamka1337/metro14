@@ -130,3 +130,16 @@
     - type: Sprite
       sprite: _Stalker/Objects/Medicine/pillboxes/probud.rsi
       state: icon
+
+- type: entity
+  parent: Bloodpack
+  id: MetroBloodpack
+  name: пакет крови
+  description: Герметичный пакет с универсальным кровезаменителем из старых госпитальных запасов метро. Помогает быстро восполнить кровопотерю после тяжёлой перестрелки.
+  suffix: Metro, Full
+  components:
+    - type: STWeight
+      self: 0.3
+    - type: Stack
+      stackType: Bloodpack
+      count: 10

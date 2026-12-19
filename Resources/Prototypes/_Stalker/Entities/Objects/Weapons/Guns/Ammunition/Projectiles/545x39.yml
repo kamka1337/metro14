@@ -12,7 +12,7 @@
     projectileClass: 2
     damage:
       types:
-        Piercing: 39
+        Piercing: 19.5
   - type: StaminaDamageOnCollide
     damage: 2
 
@@ -26,7 +26,7 @@
     projectileClass: 3
     damage:
       types:
-        Piercing: 43
+        Piercing: 21.5
   - type: StaminaDamageOnCollide
     damage: 0
 
@@ -55,7 +55,7 @@
     projectileClass: 4
     damage:
       types:
-        Piercing: 43
+        Piercing: 21.5
 
 - type: entity
   id: Bullet545BS

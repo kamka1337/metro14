@@ -86,8 +86,15 @@ public sealed partial class STProjectileSystem : EntitySystem
             return;
 
         var accuracy = ent.Comp.Accuracy;
-        var targetCoordinates = _transform.GetMoverCoordinates(args.OtherEntity);
-        var distance = (targetCoordinates.Position - ent.Comp.StartCoordinates.Value.Position).Length();
+        var startMapPos = _transform.ToMapCoordinates(ent.Comp.StartCoordinates.Value);
+        var targetMapPos = _transform.GetMapCoordinates(args.OtherEntity);
+        if (startMapPos.MapId != targetMapPos.MapId)
+            return;
+
+        var distance = (targetMapPos.Position - startMapPos.Position).Length();
+        // Never miss at point-blank range
+        if (distance <= 2.5f)
+            return;
 
         foreach (var threshold in ent.Comp.Thresholds)
         {

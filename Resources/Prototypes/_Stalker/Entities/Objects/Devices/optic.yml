@@ -15,9 +15,9 @@
     size: Normal
     sprite: _Stalker/Objects/Devices/optic/t1.rsi
   - type: Scope
-    zoom: 1.65
-    delay: 1
-    offset: 14
+    zoom: 1.2
+    delay: 0.3
+    offset: 5
     useInHand: true
 
 - type: entity
@@ -35,7 +35,7 @@
     size: Normal
     sprite: _Stalker/Objects/Devices/optic/t2.rsi
   - type: Scope
-    zoom: 1.85
-    delay: 0.5
-    offset: 17
+    zoom: 1.2
+    delay: 0.3
+    offset: 5
     useInHand: true

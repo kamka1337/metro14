@@ -337,6 +337,9 @@ public abstract partial class STSharedScopeSystem : EntitySystem
                 continue;
 
             var targetOffset = GetScopeOffset((scopeUid, scope), user);
+            if ((targetOffset - scoping.EyeOffset).LengthSquared() < 0.0001f)
+                continue;
+
             var lerp = Math.Clamp(frameTime * 12f, 0f, 1f);
             scoping.EyeOffset = Vector2.Lerp(scoping.EyeOffset, targetOffset, lerp);
             UpdateOffset(user);
