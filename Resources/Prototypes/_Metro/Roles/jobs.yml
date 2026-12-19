@@ -150,7 +150,7 @@
   name: job-name-metro-metromacht-leader
   description: job-description-metro-metromacht-leader
   playTimeTracker: JobMetroMetromachtLeader
-  startingGear: MetroMetromachtGear
+  startingGear: MetroMetromachtOfficerGear
   icon: JobIconMetroFourth
   spawnGreeting: job-greeting-metro-metromacht-leader
   supervisors: job-supervisors-nobody
@@ -173,7 +173,7 @@
   name: job-name-metro-metromacht-officer
   description: job-description-metro-metromacht-officer
   playTimeTracker: JobMetroMetromachtOfficer
-  startingGear: MetroMetromachtGear
+  startingGear: MetroMetromachtOfficerGear
   icon: JobIconMetroFourth
   spawnGreeting: job-greeting-metro-metromacht-officer
   supervisors: job-supervisors-metro-metromacht-leader
@@ -217,6 +217,13 @@
 - type: startingGear
   id: MetroMetromachtGear
   equipment:
-    legs: STLegsBlack
+    legs: MetroClothingLegsGray
+    torso: MetroClothingTorsoBlackTurtleneck
+    shoes: STShoesArmyFilled
+
+- type: startingGear
+  id: MetroMetromachtOfficerGear
+  equipment:
+    legs: MetroClothingLegsLightBrown
     torso: MetroClothingTorsoBlackTurtleneck
     shoes: STShoesArmyFilled

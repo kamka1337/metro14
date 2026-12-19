@@ -4,29 +4,42 @@
 - type: metroJobWhitelist
   id: MetroBanditWhitelist
   job: MetroBandit
-  ckeys: []
-    # - example_ckey
+  ckeys:
+    - BAKISTAN
+    - Pizda_melonn
+    - Chelovechik464
+    - LordVIadimer
+    - sandmit
+    - onlyweed
 
 - type: metroJobWhitelist
   id: MetroRedLineLeaderWhitelist
   job: MetroRedLineLeader
-  ckeys: []
-    # - example_ckey
+  ckeys:
+    - AWCY
+    - onlyweed
 
 - type: metroJobWhitelist
   id: MetroRedLineOfficerWhitelist
   job: MetroRedLineOfficer
-  ckeys: []
-    # - example_ckey
+  ckeys:
+    - hirurg
+    - Golos
+    - Dionisus
+    - onlyweed
 
 - type: metroJobWhitelist
   id: MetroMetromachtLeaderWhitelist
   job: MetroMetromachtLeader
-  ckeys: []
-    # - example_ckey
+  ckeys:
+    - KlaimOFF
+    - onlyweed
 
 - type: metroJobWhitelist
   id: MetroMetromachtOfficerWhitelist
   job: MetroMetromachtOfficer
-  ckeys: []
-    # - example_ckey
+  ckeys:
+    - Vladerio
+    - Deker_Show
+    - BAKISTAN
+    - onlyweed
