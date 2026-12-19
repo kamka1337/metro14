@@ -34,6 +34,13 @@ public sealed class ConfigurableEncryptionKeyBoundUserInterface : BoundUserInter
         base.Dispose(disposing);
         if (!disposing)
             return;
-        _menu?.Close();
+
+        if (_menu != null)
+        {
+            _menu.OnClose -= Close;
+            _menu.Close();
+            _menu.Dispose();
+            _menu = null;
+        }
     }
 }

@@ -1,11 +1,13 @@
 using Content.Server._Corvax.Events;
 using Content.Server.Mind;
 using Content.Server.Players.PlayTimeTracking;
+using Content.Shared.Administration;
 using Content.Shared.Corvax.CCCVars;
 using Content.Shared.Corvax.Events;
 using Content.Shared.Corvax.Ghost;
 using Content.Shared.GameTicking;
 using Content.Shared.Ghost.Components;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Preferences;
 using Robust.Shared.Configuration;
@@ -19,6 +21,7 @@ public sealed partial class GhostGoLobbySystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private MindSystem _mind = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private PlayTimeTrackingManager _playTime = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
@@ -97,6 +100,9 @@ public sealed partial class GhostGoLobbySystem : EntitySystem
     private void TryGhostGoLobby(EntityUid uid, ICommonSession session)
     {
         if (!_enabled)
+            return;
+
+        if (HasComp<AdminFrozenComponent>(uid) || (!HasComp<GhostComponent>(uid) && !_mobState.IsDead(uid)))
             return;
 
         var all = _playTime.GetOverallPlaytime(session);

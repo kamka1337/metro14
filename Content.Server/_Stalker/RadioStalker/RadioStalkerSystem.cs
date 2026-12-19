@@ -15,6 +15,8 @@ public sealed partial class RadioStalkerSystem : EntitySystem
     [Dependency] private RadioDeviceSystem _radioDevice = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
 
+    private const int MaxFrequencyLength = 16;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -23,6 +25,7 @@ public sealed partial class RadioStalkerSystem : EntitySystem
         SubscribeLocalEvent<RadioStalkerComponent, ToggleRadioMicMessage>(OnToggleRadioMic);
         SubscribeLocalEvent<RadioStalkerComponent, ToggleRadioSpeakerMessage>(OnToggleRadioSpeaker);
         SubscribeLocalEvent<RadioStalkerComponent, SelectRadioChannelMessage>(OnSelectRadioChannel);
+        SubscribeLocalEvent<RadioSendAttemptEvent>(OnStalkerSendAttempt, before: new[] { typeof(RadioSystem) });
         SubscribeLocalEvent<RadioReceiveAttemptEvent>(OnStalkerReceiveAttempt, before: new[] { typeof(RadioSystem) });
     }
 
@@ -61,7 +64,19 @@ public sealed partial class RadioStalkerSystem : EntitySystem
 
     private void OnSelectRadioChannel(EntityUid uid, RadioStalkerComponent component, SelectRadioChannelMessage args)
     {
-        component.CurrentFrequency = args.Channel;
+        var channel = args.Channel?.Trim();
+        if (string.IsNullOrEmpty(channel))
+        {
+            component.CurrentFrequency = null;
+        }
+        else
+        {
+            if (channel.Length > MaxFrequencyLength)
+                return;
+
+            component.CurrentFrequency = channel;
+        }
+
         Dirty(uid, component);
         UpdateRadioUi(uid, component);
     }
@@ -79,18 +94,32 @@ public sealed partial class RadioStalkerSystem : EntitySystem
         _ui.SetUiState(uid, RadioStalkerUiKey.Key, state);
     }
 
+    private void OnStalkerSendAttempt(ref RadioSendAttemptEvent args)
+    {
+        if (args.Channel.ID != "StalkerInternal")
+            return;
+
+        if (!TryComp<RadioStalkerComponent>(args.RadioSource, out var senderStalkerComp) ||
+            string.IsNullOrWhiteSpace(senderStalkerComp.CurrentFrequency))
+        {
+            args.Cancelled = true;
+        }
+    }
+
     private void OnStalkerReceiveAttempt(ref RadioReceiveAttemptEvent args)
     {
         if (args.Channel.ID != "StalkerInternal")
             return;
 
-        if (!TryComp<RadioStalkerComponent>(args.RadioReceiver, out var receiverStalkerComp) || receiverStalkerComp.CurrentFrequency == null)
+        if (!TryComp<RadioStalkerComponent>(args.RadioReceiver, out var receiverStalkerComp) ||
+            string.IsNullOrWhiteSpace(receiverStalkerComp.CurrentFrequency))
         {
             args.Cancelled = true;
             return;
         }
 
-        if (!TryComp<RadioStalkerComponent>(args.RadioSource, out var senderStalkerComp) || senderStalkerComp.CurrentFrequency == null)
+        if (!TryComp<RadioStalkerComponent>(args.RadioSource, out var senderStalkerComp) ||
+            string.IsNullOrWhiteSpace(senderStalkerComp.CurrentFrequency))
         {
             args.Cancelled = true;
             return;

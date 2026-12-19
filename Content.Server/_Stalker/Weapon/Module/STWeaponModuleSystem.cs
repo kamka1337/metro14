@@ -123,11 +123,6 @@ public sealed partial class STWeaponModuleSystem : STSharedWeaponModuleSystem
             }
         }
 
-        var modeDelta = effect.AdditionalAvailableModes ^ entity.Comp.CachedEffect.AdditionalAvailableModes;
-
-        entity.Comp.CachedEffect = effect;
-        Dirty(entity);
-
         if (!entity.Comp.IntegratedScopeEffect)
             _sharedScope.TrySet(entity.Owner, scopeEffect, scopeModuleEntity);
 
@@ -136,8 +131,8 @@ public sealed partial class STWeaponModuleSystem : STSharedWeaponModuleSystem
         if (!TryComp<GunComponent>(entity, out var gun))
             return;
 
-        // Here bit mask works like switch and switch modes that changed
-        _gun.SetAvailableModes(entity, gun.AvailableModes ^ modeDelta, gun);
+        entity.Comp.BaseAvailableModes ??= gun.AvailableModes;
+        _gun.SetAvailableModes(entity, entity.Comp.BaseAvailableModes.Value | effect.AdditionalAvailableModes, gun);
         _gun.RefreshModifiers((entity, gun));
     }
 

@@ -41,12 +41,12 @@ public sealed class RequestUpdateRepositoryMessage : BoundUserInterfaceMessage
 [Serializable, NetSerializable]
 public sealed class RepositoryEjectMessage : BoundUserInterfaceMessage
 {
-    public RepositoryItemInfo Item;
+    public string Identifier;
     public int Count;
 
-    public RepositoryEjectMessage(RepositoryItemInfo item, int count)
+    public RepositoryEjectMessage(string identifier, int count)
     {
-        Item = item;
+        Identifier = identifier;
         Count = count;
     }
 }
@@ -54,12 +54,12 @@ public sealed class RepositoryEjectMessage : BoundUserInterfaceMessage
 [Serializable, NetSerializable]
 public sealed class RepositoryInjectFromUserMessage : BoundUserInterfaceMessage
 {
-    public RepositoryItemInfo Item;
+    public string Identifier;
     public int Count;
 
-    public RepositoryInjectFromUserMessage(RepositoryItemInfo item, int count)
+    public RepositoryInjectFromUserMessage(string identifier, int count)
     {
-        Item = item;
+        Identifier = identifier;
         Count = count;
     }
 }

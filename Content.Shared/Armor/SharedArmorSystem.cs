@@ -53,18 +53,7 @@ public abstract partial class SharedArmorSystem : EntitySystem
 
         if (args.Args.IgnoreResistors.Contains(uid))
         {
-            var modifiedModifiers = new DamageModifierSet
-            {
-                Coefficients = new Dictionary<ProtoId<DamageTypePrototype>, float>(component.Modifiers.Coefficients),
-                FlatReductions = new Dictionary<ProtoId<DamageTypePrototype>, float>(component.Modifiers.FlatReductions),
-            };
-
-            foreach (var key in modifiedModifiers.Coefficients.Keys.ToList())
-            {
-                modifiedModifiers.Coefficients[key] = 1f;
-            }
-
-            args.Args.Damage = DamageSpecifier.ApplyModifierSet(args.Args.Damage, modifiedModifiers);
+            ApplyPenetratedModifiers(args.Args, component.Modifiers);
             return;
         }
 
@@ -77,7 +66,30 @@ public abstract partial class SharedArmorSystem : EntitySystem
         if (TryComp<MaskComponent>(uid, out var mask) && mask.IsToggled)
             return;
 
+        if (args.Args.IgnoreResistors.Contains(uid))
+        {
+            ApplyPenetratedModifiers(args.Args, component.Modifiers);
+            return;
+        }
+
         args.Args.Damage = DamageSpecifier.ApplyModifierSet(args.Args.Damage, component.Modifiers);
+    }
+
+    private static void ApplyPenetratedModifiers(DamageModifyEvent ev, DamageModifierSet modifiers)
+    {
+        var modifiedModifiers = new DamageModifierSet
+        {
+            Coefficients = new Dictionary<ProtoId<DamageTypePrototype>, float>(modifiers.Coefficients),
+            FlatReductions = new Dictionary<ProtoId<DamageTypePrototype>, float>(),
+        };
+
+        foreach (var (key, value) in modifiers.Coefficients)
+        {
+            if (value < 1f)
+                modifiedModifiers.Coefficients[key] = 1f;
+        }
+
+        ev.Damage = DamageSpecifier.ApplyModifierSet(ev.Damage, modifiedModifiers);
     }
 
     private void OnArmorVerbExamine(EntityUid uid, ArmorComponent component, GetVerbsEvent<ExamineVerb> args)

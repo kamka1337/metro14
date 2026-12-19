@@ -127,8 +127,6 @@ public sealed class PaperItemStalker : IItemStalkerStorage
     public List<StampStalkerData> ListStampStalkerData { get; set; } = new(0);
     public string StampState { get; set; } = "";
 
-    private string SavedIdentifier = "";
-
     public PaperItemStalker(string prototypeName, uint countVendingMachine, string content, int contentSize)
     {
         PrototypeName = prototypeName;
@@ -146,27 +144,27 @@ public sealed class PaperItemStalker : IItemStalkerStorage
 
     public string Identifier()
     {
-        if (SavedIdentifier != "")
-        {
-            return SavedIdentifier;
-        }
-
         string StampsDataString = "";
 
-        foreach (var OneStamp in ListStampStalkerData)
+        if (ListStampStalkerData != null)
         {
-            StampsDataString += "SN=" + OneStamp.StampedName + "_SC=" + OneStamp.PaperColorStalkerData.R + "_" + OneStamp.PaperColorStalkerData.G + "_" + OneStamp.PaperColorStalkerData.B + "_" + OneStamp.PaperColorStalkerData.A + "#";
+            foreach (var OneStamp in ListStampStalkerData)
+            {
+                if (OneStamp == null)
+                    continue;
+                var color = OneStamp.PaperColorStalkerData;
+                var nameHash = StalkerIdentifierHelper.DeterministicHash(OneStamp.StampedName ?? "");
+                StampsDataString += $"SN={nameHash}_SC={color?.R ?? 0f}_{color?.G ?? 0f}_{color?.B ?? 0f}_{color?.A ?? 0f}#";
+            }
         }
 
-        var Return = "P_" + PrototypeName + "_HASHTEXT=" + Hash(Content) + "_CS=" + ContentSize + "_SS=" + StampState + "_STAMPS=" + StampsDataString;
+        var Return = "P_" + (PrototypeName ?? "") + "_HASHTEXT=" + Hash(Content ?? "") + "_CS=" + ContentSize + "_SS=" + StalkerIdentifierHelper.DeterministicHash(StampState ?? "") + "_STAMPS=" + StampsDataString;
         if (!string.IsNullOrEmpty(EngravedMessage))
             Return += "_ENG=" + StalkerIdentifierHelper.DeterministicHash(EngravedMessage); // stalker-en-changes
         if (!string.IsNullOrEmpty(CurrentLabel))
             Return += "_LBL=" + StalkerIdentifierHelper.DeterministicHash(CurrentLabel); // stalker-en-changes
 
-        SavedIdentifier = Return;
-
-        return SavedIdentifier;
+        return Return;
     }
 
     [Serializable, NetSerializable]
@@ -249,7 +247,11 @@ public sealed class SolutionItemStalker : IItemStalkerStorage
 
     public string Identifier()
     {
-        var contentsString = string.Join(", ", Contents.Select(kv => $"{kv.Key}: [{string.Join(", ", kv.Value)}]"));
+        var contentsString = Contents == null
+            ? ""
+            : string.Join(", ", Contents
+                .OrderBy(kv => kv.Key, StringComparer.Ordinal)
+                .Select(kv => $"{kv.Key}: [{string.Join(", ", kv.Value ?? new List<ReagentQuantity>())}]"));
         var id = $"{PrototypeName}_{contentsString}_{Volume}";
         if (!string.IsNullOrEmpty(EngravedMessage))
             id += "_ENG=" + StalkerIdentifierHelper.DeterministicHash(EngravedMessage); // stalker-en-changes
@@ -322,7 +324,7 @@ public sealed class AmmoContainerStalker : IItemStalkerStorage
     {
         // Include hash of EntProtoIds to distinguish magazines with different ammo compositions
         // stalker-en-changes - use deterministic hash for stable identifiers across process restarts
-        var entProtosHash = EntProtoIds.Count > 0
+        var entProtosHash = EntProtoIds != null && EntProtoIds.Count > 0
             ? StalkerIdentifierHelper.DeterministicHash(string.Join(",", EntProtoIds))
             : 0;
         var id = $"{PrototypeName}_{AmmoPrototypeName}_{AmmoCount}_{entProtosHash}";

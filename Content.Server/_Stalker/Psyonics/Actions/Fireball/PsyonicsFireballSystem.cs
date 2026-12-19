@@ -23,18 +23,23 @@ public sealed partial class PsyonicsFireballSystem : BasePsyonicsActionSystem<Ps
         var comp = entity.Comp;
         var xform = Transform(args.Performer);
         var userVelocity = _physics.GetMapLinearVelocity(args.Performer);
+        var targetMapPos = _transformSystem.ToMapCoordinates(args.Target);
         var coords = new List<EntityCoordinates>(1) { xform.Coordinates };
         foreach (var pos in coords)
         {
             // If applicable, this ensures the projectile is parented to grid on spawn, instead of the map.
             var mapPos = pos.ToMap(EntityManager, _transformSystem);
+            if (targetMapPos.MapId != mapPos.MapId ||
+                !float.IsFinite(targetMapPos.Position.X) || !float.IsFinite(targetMapPos.Position.Y) ||
+                !float.IsFinite(mapPos.Position.X) || !float.IsFinite(mapPos.Position.Y))
+                return;
+
             var spawnCoords = _map.TryFindGridAt(mapPos, out var gridUid, out _)
                 ? pos.WithEntityId(gridUid, EntityManager)
                 : new(_map.GetMap(mapPos.MapId), mapPos.Position);
 
             var ent = Spawn(comp.Prototype, spawnCoords);
-            var direction = args.Target.ToMapPos(EntityManager, _transformSystem) -
-                            spawnCoords.ToMapPos(EntityManager, _transformSystem);
+            var direction = targetMapPos.Position - _transformSystem.ToMapCoordinates(spawnCoords).Position;
             _gunSystem.ShootProjectile(ent, direction, userVelocity, args.Performer, args.Performer);
         }
         args.Handled = true;

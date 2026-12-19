@@ -3,6 +3,8 @@ using Content.Server.Administration;
 using Content.Server.Administration.Managers;
 using Content.Server.Mind;
 using Content.Shared.Administration;
+using Content.Shared.Ghost.Components;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Players;
 using Robust.Server.Player;
 using Robust.Shared.Console;
@@ -18,6 +20,7 @@ namespace Content.Server.GameTicking.Commands
         [Dependency] private IPlayerLocator _locator = default!;
         [Dependency] private ServerGameTicker _gameTicker = default!;
         [Dependency] private MindSystem _mind = default!;
+        [Dependency] private MobStateSystem _mobState = default!;
 
         public override string Command => "respawn";
 
@@ -37,6 +40,18 @@ namespace Content.Server.GameTicking.Commands
                 {
                     shell.WriteError(Loc.GetString("cmd-respawn-no-player"));
                     return;
+                }
+
+                // Non-admins may only self-respawn when dead or ghosted and not admin-frozen.
+                if (!_adminManager.HasAdminFlag(player, AdminFlags.Admin))
+                {
+                    if (player.AttachedEntity is not { } attached ||
+                        EntityManager.HasComponent<AdminFrozenComponent>(attached) ||
+                        (!EntityManager.HasComponent<GhostComponent>(attached) && !_mobState.IsDead(attached)))
+                    {
+                        shell.WriteError(Loc.GetString("cmd-respawn-invalid-args"));
+                        return;
+                    }
                 }
 
                 userId = player.UserId;
@@ -76,9 +91,12 @@ namespace Content.Server.GameTicking.Commands
             _gameTicker.Respawn(targetPlayer);
         }
 
-      public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
+        public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
         {
             if (args.Length != 1)
+                return CompletionResult.Empty;
+
+            if (shell.Player != null && !_adminManager.HasAdminFlag(shell.Player, AdminFlags.Admin))
                 return CompletionResult.Empty;
 
             var options = _player.Sessions.OrderBy(c => c.Name).Select(c => c.Name).ToArray();

@@ -2,10 +2,12 @@ using System.Linq;
 using System.Numerics;
 using Content.Server._Stalker.StalkerDB;
 using Content.Server._Stalker.Storage;
+using Content.Server.Popups;
 using Content.Shared._Stalker.StalkerRepository;
 using Content.Shared._Stalker.Teleport;
 using Content.Shared.Access.Systems;
 using Content.Shared.GameTicking;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Teleportation.Components;
 using Content.Shared.Verbs;
 using Robust.Server.GameObjects;
@@ -33,6 +35,7 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
     [Dependency] private StalkerStorageSystem _stalkerStorageSystem = default!;
     [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     private static readonly TimeSpan StashPortalCooldownTime = TimeSpan.FromSeconds(1.5);
     private readonly Dictionary<EntityUid, TimeSpan> _portalCooldowns = new();
@@ -71,6 +74,9 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
 
     private void OnInteractStalkerPortal(EntityUid uid, StalkerPortalComponent component, GetVerbsEvent<InteractionVerb> args)
     {
+        if (!args.CanAccess || !args.CanInteract || HasComp<GhostComponent>(args.User))
+            return;
+
         args.Verbs.Add(new InteractionVerb
         {
             Act = () => HandleStalkerPortals(uid, component, args.User, args.Target),
@@ -84,13 +90,27 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
         HandleStalkerPortals(uid, component, args.OtherEntity, args.OurEntity);
     }
 
+    private void PruneCooldowns(TimeSpan curTime)
+    {
+        if (_portalCooldowns.Count < 128)
+            return;
+
+        var expired = _portalCooldowns
+            .Where(kv => !Exists(kv.Key) || TerminatingOrDeleted(kv.Key) || curTime >= kv.Value)
+            .Select(kv => kv.Key)
+            .ToList();
+        foreach (var key in expired)
+            _portalCooldowns.Remove(key);
+    }
+
     private void HandleStalkerPortals(EntityUid uid, StalkerPortalComponent component, EntityUid otherEntity, EntityUid ourEntity)
     {
-        if (!TryComp(otherEntity, out ActorComponent? actor))
+        if (!TryComp(otherEntity, out ActorComponent? actor) || HasComp<GhostComponent>(otherEntity))
             return;
 
         // Check cooldown first
         var curTime = _timing.CurTime;
+        PruneCooldowns(curTime);
         if (_portalCooldowns.TryGetValue(otherEntity, out var nextAllowed) && curTime < nextAllowed)
             return;
 
@@ -102,6 +122,14 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
         }
 
         var player = actor.PlayerSession;
+        if (!_stalkerDbSystem.IsLoaded(player.Name))
+        {
+            _ = _stalkerDbSystem.LoadPlayer(player.Name);
+            _portalCooldowns[otherEntity] = curTime + TimeSpan.FromSeconds(1);
+            _popup.PopupEntity("Схрон загружается, попробуйте войти через секунду.", otherEntity, otherEntity);
+            return;
+        }
+
         var (mapUid, gridUid) = StalkerAssertArenaLoaded(player, component.PortalName, uid);
         if (!mapUid.IsValid())
             return;
@@ -118,6 +146,9 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
     }
     private void OnInteractStalkerPortalPersonal(EntityUid uid, StalkerPortalPersonalComponent component, GetVerbsEvent<InteractionVerb> args)
     {
+        if (!args.CanAccess || !args.CanInteract || HasComp<GhostComponent>(args.User))
+            return;
+
         args.Verbs.Add(new InteractionVerb
         {
             Act = () => HandleStalkerPortalPersonal(uid, component, args.User, args.Target),
@@ -166,22 +197,34 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
 
     private bool GridHasActiveMind(TransformComponent transform)
     {
-        var enumerator = transform.ChildEnumerator;
+        var stack = new Stack<TransformComponent>();
+        stack.Push(transform);
 
-        while (enumerator.MoveNext(out var child))
+        while (stack.Count > 0)
         {
-            // checking if the entity has a mind
-            if (TryComp<MindContainerComponent>(child, out var mind) && mind.HasMind)
-                return true;
+            var current = stack.Pop();
+            var enumerator = current.ChildEnumerator;
 
-            // checking objects buckled to the entity on the grid
-            if (TryComp<StrapComponent>(child, out var strap))
+            while (enumerator.MoveNext(out var child))
             {
-                foreach (var buckledEntity in strap.BuckledEntities)
+                if (TerminatingOrDeleted(child))
+                    continue;
+
+                if (TryComp<MindContainerComponent>(child, out var mind) && mind.HasMind)
+                    return true;
+
+                if (TryComp<StrapComponent>(child, out var strap))
                 {
-                    if (TryComp<MindContainerComponent>(buckledEntity, out var mindBuckle) && mindBuckle.HasMind)
-                        return true;
+                    foreach (var buckledEntity in strap.BuckledEntities)
+                    {
+                        if (TryComp<MindContainerComponent>(buckledEntity, out var mindBuckle) && mindBuckle.HasMind)
+                            return true;
+                    }
                 }
+
+                var childXform = Transform(child);
+                if (childXform.ChildCount > 0)
+                    stack.Push(childXform);
             }
         }
 
@@ -198,7 +241,7 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
 
     private void HandleStalkerPortalPersonal(EntityUid uid, StalkerPortalPersonalComponent component, EntityUid otherEntity, EntityUid ourEntity)
     {
-        if (!TryComp<ActorComponent>(otherEntity, out _))
+        if (!TryComp<ActorComponent>(otherEntity, out _) || HasComp<GhostComponent>(otherEntity))
             return;
 
         var curTime = _timing.CurTime;
@@ -239,6 +282,8 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
 
         if (grids is null || !isLoaded || map is null)
         {
+            if (map != null && Exists(map.Value.Owner))
+                QueueDel(map.Value.Owner);
             _sawmill.Error($"Couldn't load a map {ArenaMapPath} for {admin.Name}");
             return (EntityUid.Invalid, null);
         }
@@ -274,6 +319,7 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
 
                 stalkerRepositoryComponent.StorageOwner = admin.Name;
                 stalkerRepositoryComponent.LoadedDbJson = _stalkerDbSystem.GetInventoryJson(admin.Name);
+                stalkerRepositoryComponent.LoadedFromDb = _stalkerDbSystem.IsLoaded(admin.Name);
                 _stalkerStorageSystem.LoadStalkerItemsByEntityUid(entity);
                 var ev = new RepositoryAdminSetEvent(GetNetEntity(entity), admin.Name);
                 RaiseLocalEvent(entity, ev);

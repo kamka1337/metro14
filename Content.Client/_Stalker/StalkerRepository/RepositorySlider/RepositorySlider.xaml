@@ -6,7 +6,7 @@
         HorizontalExpand="True"
         Orientation="Vertical"
         VerticalExpand="True">
-        <SliderIntInput Name="CountSlider" HorizontalExpand="True" Value="1"/>
+        <SliderIntInput Name="CountSlider" HorizontalExpand="True" MinValue="1" Value="1"/>
         <Control MinSize="0 8"/>
         <Button
             Name="ConfirmButton"

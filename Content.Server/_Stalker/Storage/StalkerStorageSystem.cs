@@ -151,15 +151,26 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
             Components += "C";
         }
 
-        if (_convertersItemStalker.ContainsKey(Components))
+        if (_convertersItemStalker.TryGetValue(Components, out var converter))
         {
-            return _convertersItemStalker[Components](InputItem);
+            return converter(InputItem);
         }
-        else
-        {
-            //Console.WriteLine("ConvertOneItemToIItemStalkerStorage ERROR ProrotypeName="+GetProrotypeName(InputItem));
-        }
-        return ReturnList;
+
+        // Fallback for combined component sets (e.g. "MSC" for STCartridge545Military stacks).
+        if (HasComp<BallisticAmmoProviderComponent>(InputItem))
+            return ConverterAmmoItemStalker(InputItem);
+        if (HasComp<StackComponent>(InputItem))
+            return ConverterStackItemStalker(InputItem);
+        if (HasComp<PaperComponent>(InputItem))
+            return ConverterPaperItemStalker(InputItem);
+        if (HasComp<BatteryComponent>(InputItem))
+            return ConverterBatteryItemStalker(InputItem);
+        if (HasComp<SolutionContainerManagerComponent>(InputItem) && !HasComp<SeedComponent>(InputItem))
+            return ConverterSolutionItemStalker(InputItem);
+        if (HasComp<CartridgeAmmoComponent>(InputItem))
+            return ConverterCartridgeItemStalker(InputItem);
+
+        return ConverterSimpleItemStalker(InputItem);
     }
 
     public List<object> ConverterSimpleItemStalker(EntityUid inputItem)
@@ -215,12 +226,11 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
         if (!TryComp(inputItem, out BallisticAmmoProviderComponent? ammoProvider))
             return returnList;
 
-        // Set Proto from first contained entity if not already set
-        if (ammoProvider.Container.ContainedEntities.Count != 0)
+        var defaultProto = ammoProvider.Proto;
+        if (defaultProto == null && ammoProvider.Container.ContainedEntities.Count != 0)
         {
             var ent = ammoProvider.Container.ContainedEntities.First();
-            var entProto = GetPrototypeName(ent);
-            ammoProvider.Proto ??= entProto;
+            defaultProto = GetPrototypeName(ent);
         }
 
         // Convert EntProtoId list to strings for JSON serialization compatibility.
@@ -230,11 +240,11 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
         // Pad with default Proto for any unspawned ammo not yet tracked in EntProtos.
         // Inserted at beginning because unspawned ammo is oldest and used last (LIFO order).
         var untracked = ammoProvider.Count - completeEntProtos.Count;
-        if (untracked > 0 && ammoProvider.Proto != null)
+        if (untracked > 0 && defaultProto != null)
         {
             for (var i = 0; i < untracked; i++)
             {
-                completeEntProtos.Insert(0, (string)ammoProvider.Proto.Value);
+                completeEntProtos.Insert(0, (string)defaultProto.Value);
             }
         }
 
@@ -249,7 +259,7 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
 
         returnList.Add(new AmmoContainerStalker(
             GetPrototypeName(inputItem),
-            ammoProvider.Proto,
+            defaultProto,
             completeEntProtos,
             ammoProvider.Count));
 
@@ -275,14 +285,14 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
         var volume = FixedPoint2.Zero;
         foreach (var container in containerMan.Containers)
         {
-            var split = container.Key.Split("@");
-            if (split[0] != "solution")
+            var split = container.Key.Split('@', 2);
+            if (split.Length < 2 || split[0] != "solution")
                 continue;
             foreach (var element in container.Value.ContainedEntities)
             {
                 if (!TryComp<SolutionComponent>(element, out var solution))
                     continue;
-                dict.Add(split[1], solution.Solution.Contents);
+                dict[split[1]] = new List<ReagentQuantity>(solution.Solution.Contents);
                 volume += solution.Solution.Volume;
             }
         }
@@ -314,6 +324,7 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
         if (!TryComp(inputEntity, out StalkerRepositoryComponent? stalkerRepositoryComponent) || stalkerRepositoryComponent.LoadedDbJson == string.Empty)
             return;
 
+        stalkerRepositoryComponent.LoadedFromDb = true;
         var fromDbPlayerInventory = InventoryFromJson(stalkerRepositoryComponent.LoadedDbJson);
 
         foreach (var item in fromDbPlayerInventory.AllItems)
@@ -382,21 +393,59 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
                 {
                     if (TryComp(inputItemUid, out StackComponent? stackComponent))
                     {
-                        _stack.SetCount((inputItemUid, stackComponent), (int)sitOptions.StackCount);
+                        var maxCount = _prototype.TryIndex(stackComponent.StackTypeId, out var stackProto) && stackProto.MaxCount.HasValue
+                            ? stackProto.MaxCount.Value
+                            : int.MaxValue;
+                        var count = (int)Math.Clamp((long)sitOptions.StackCount, 1L, maxCount);
+                        _stack.SetCount((inputItemUid, stackComponent), count);
                     }
                     break;
                 }
             case BatteryItemStalker options:
                 if (TryComp<BatteryComponent>(inputItemUid, out var batteryComponent))
                 {
-                    _batterySys.SetCharge((inputItemUid, batteryComponent), options.CurrentCharge);
+                    if (float.IsFinite(options.CurrentCharge) && options.CurrentCharge >= 0f)
+                        _batterySys.SetCharge((inputItemUid, batteryComponent), options.CurrentCharge);
                 }
                 break;
             case AmmoContainerStalker options:
                 if (TryComp<BallisticAmmoProviderComponent>(inputItemUid, out var ammoProvider))
                 {
-                    ammoProvider.Proto = options.AmmoPrototypeName;
-                    ammoProvider.UnspawnedCount = options.AmmoCount;
+                    var clampedCount = Math.Clamp(options.AmmoCount, 0, Math.Max(0, ammoProvider.Capacity));
+                    ammoProvider.UnspawnedCount = 0;
+
+                    if (options.EntProtoIds != null && options.EntProtoIds.Count > 0)
+                    {
+                        var coords = Transform(inputItemUid).Coordinates;
+                        var containerSystem = EntityManager.System<SharedContainerSystem>();
+                        var toRestore = Math.Min(clampedCount, options.EntProtoIds.Count);
+                        var startIdx = options.EntProtoIds.Count - toRestore;
+                        var restored = 0;
+                        for (var i = startIdx; i < options.EntProtoIds.Count; i++)
+                        {
+                            var ammoId = options.EntProtoIds[i];
+                            if (string.IsNullOrEmpty(ammoId) || !_prototype.HasIndex<EntityPrototype>(ammoId))
+                                continue;
+                            var round = Spawn(ammoId, coords);
+                            if (containerSystem.Insert(round, ammoProvider.Container))
+                                restored++;
+                            else
+                                Del(round);
+                        }
+
+                        ammoProvider.Proto = options.AmmoPrototypeName != null && _prototype.HasIndex<EntityPrototype>(options.AmmoPrototypeName)
+                            ? options.AmmoPrototypeName
+                            : ammoProvider.Proto;
+                        var remainingUnspawned = Math.Max(0, clampedCount - restored);
+                        if (ammoProvider.Proto != null)
+                            ammoProvider.UnspawnedCount = remainingUnspawned;
+                    }
+                    else if (options.AmmoPrototypeName != null && _prototype.HasIndex<EntityPrototype>(options.AmmoPrototypeName))
+                    {
+                        ammoProvider.Proto = options.AmmoPrototypeName;
+                        ammoProvider.UnspawnedCount = clampedCount;
+                    }
+
                     Dirty(inputItemUid, ammoProvider);
                 }
                 break;
@@ -406,21 +455,20 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
                     {
                         foreach (var container in containerMan.Containers)
                         {
-                            var split = container.Key.Split("@");
-                            if (split[0] != "solution") // If it is not a solution container we don't need to iterate through it
+                            var split = container.Key.Split('@', 2);
+                            if (split.Length < 2 || split[0] != "solution") // If it is not a solution container we don't need to iterate through it
                                 continue;
                             foreach (var element in container.Value.ContainedEntities)
                             {
                                 if (!TryComp<SolutionComponent>(element, out var solution))
                                     continue;
-                                solution.Solution.Contents.Clear();
-                                if (!options.Contents.TryGetValue(split[1], out var contents))
+                                solution.Solution.RemoveAllSolution();
+                                if (options.Contents == null || !options.Contents.TryGetValue(split[1], out var contents) || contents == null)
                                     continue;
                                 foreach (var quan in contents)
                                 {
                                     solution.Solution.AddReagent(quan);
                                 }
-                                solution.Solution.Volume = options.Volume;
                                 Dirty(element, solution);
                             }
                         }
@@ -633,18 +681,23 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
     //Сохранить инвентарь
     public void SaveStorage(StalkerRepositoryComponent _stalkerRepositoryComponent)
     {
-        Console.WriteLine("SaveStorage");
+        if (!_stalkerRepositoryComponent.LoadedFromDb || string.IsNullOrEmpty(_stalkerRepositoryComponent.StorageOwner))
+            return;
+
+        if (!_stalkerDbSystem.IsLoaded(_stalkerRepositoryComponent.StorageOwner))
+            return;
+
         var inventory = new AllStorageInventory();
         foreach (var item in _stalkerRepositoryComponent.ContainedItems)
         {
             if (item.SStorageData is EmptyItemStalker)
                 continue;
 
-            if (item.SStorageData != null)
+            if (item.SStorageData is IItemStalkerStorage storage)
             {
-                inventory.AllItems.Add(item.SStorageData);
+                storage.CountVendingMachine = (uint)Math.Max(0, item.Count);
+                inventory.AllItems.Add(storage);
             }
-
         }
 
         var json = InventoryToJson(inventory);
@@ -675,7 +728,7 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
 
         while (query.MoveNext(out var uid, out var stalkerRepositoryComponent))
         {
-            if (stalkerRepositoryComponent.StorageOwner.EndsWith(login))
+            if (_stalkerDbSystem.MatchesLogin(stalkerRepositoryComponent.StorageOwner, login))
             {
                 // Clear the repository
                 stalkerRepositoryComponent.ContainedItems.Clear();
@@ -701,7 +754,17 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
     private static AllStorageInventory InventoryFromJson(string jsonText)
     {
         var playerInventory = new AllStorageInventory();
-        var parsed = JsonNode.Parse(jsonText);
+        JsonNode? parsed;
+        try
+        {
+            parsed = JsonNode.Parse(jsonText);
+        }
+        catch (Exception e)
+        {
+            Logger.GetSawmill("stalker.storage").Error($"Failed to parse stash JSON: {e.Message}");
+            return playerInventory;
+        }
+
         var jsonArray = parsed?["AllItems"]?.AsArray();
 
         if (jsonArray == null)
@@ -712,76 +775,64 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
             if (node == null)
                 continue;
 
-            object? newObject;
-            switch (node["ClassType"]?.ToString())
+            try
             {
-                case "SimpleItemStalker":
-                    newObject = node.Deserialize<SimpleItemStalker>();
-                    if (newObject != null)
-                        playerInventory.AllItems.Add(newObject);
-                    break;
-                case "StackItemStalker":
-                    newObject = node.Deserialize<StackItemStalker>();
-                    if (newObject != null)
-                        playerInventory.AllItems.Add(newObject);
-                    break;
-                case "BatteryItemStalker":
-                    newObject = node.Deserialize<BatteryItemStalker>();
-                    if (newObject != null)
-                        playerInventory.AllItems.Add(newObject);
-                    break;
-                case "AmmoItemStalker":
-                    newObject = node.Deserialize<AmmoItemStalker>();
-                    if (newObject != null)
-                        playerInventory.AllItems.Add(newObject);
-                    break;
-                case "SolutionItemStalker":
-                    newObject = node.Deserialize<SolutionItemStalker>();
-                    if (newObject != null)
-                        playerInventory.AllItems.Add(newObject);
-                    break;
-                case "AmmoContainerStalker":
-                    // Manual parsing required for backward compatibility with existing database entries.
-                    // Old format serialized EntProtoIds as [{"Id":"..."}] (EntProtoId objects).
-                    // New format serializes as ["..."] (plain strings).
-                    // This handles both formats to preserve existing player stash data.
-                    var protoName = node["PrototypeName"]?.GetValue<string>() ?? "";
-                    var ammoProtoName = node["AmmoPrototypeName"]?.GetValue<string>();
-                    var ammoCount = node["AmmoCount"]?.GetValue<int>() ?? 0;
-                    var countVending = node["CountVendingMachine"]?.GetValue<uint>() ?? 1;
+                object? newObject = null;
+                switch (node["ClassType"]?.ToString())
+                {
+                    case "SimpleItemStalker":
+                        newObject = node.Deserialize<SimpleItemStalker>();
+                        break;
+                    case "StackItemStalker":
+                        newObject = node.Deserialize<StackItemStalker>();
+                        break;
+                    case "BatteryItemStalker":
+                        newObject = node.Deserialize<BatteryItemStalker>();
+                        break;
+                    case "AmmoItemStalker":
+                        newObject = node.Deserialize<AmmoItemStalker>();
+                        break;
+                    case "SolutionItemStalker":
+                        newObject = node.Deserialize<SolutionItemStalker>();
+                        break;
+                    case "AmmoContainerStalker":
+                        // Manual parsing required for backward compatibility with existing database entries.
+                        // Old format serialized EntProtoIds as [{"Id":"..."}] (EntProtoId objects).
+                        // New format serializes as ["..."] (plain strings).
+                        var protoName = node["PrototypeName"]?.GetValue<string>() ?? "";
+                        var ammoProtoName = node["AmmoPrototypeName"]?.GetValue<string>();
+                        var ammoCount = node["AmmoCount"]?.GetValue<int>() ?? 0;
+                        var countVending = node["CountVendingMachine"]?.GetValue<uint>() ?? 1;
 
-                    var entProtoIds = new List<string>();
-                    var entProtoIdsNode = node["EntProtoIds"]?.AsArray();
-                    if (entProtoIdsNode != null)
-                    {
-                        foreach (var item in entProtoIdsNode)
+                        var entProtoIds = new List<string>();
+                        var entProtoIdsNode = node["EntProtoIds"]?.AsArray();
+                        if (entProtoIdsNode != null)
                         {
-                            if (item == null)
-                                continue;
+                            foreach (var item in entProtoIdsNode)
+                            {
+                                if (item == null)
+                                    continue;
 
-                            // Old format: {"Id": "..."} - extract the Id property
-                            if (item is JsonObject obj && obj["Id"] != null)
-                            {
-                                entProtoIds.Add(obj["Id"]!.GetValue<string>());
-                            }
-                            // New format: "..." - use value directly
-                            else
-                            {
-                                entProtoIds.Add(item.GetValue<string>());
+                                if (item is JsonObject obj && obj["Id"] != null)
+                                    entProtoIds.Add(obj["Id"]!.GetValue<string>());
+                                else
+                                    entProtoIds.Add(item.GetValue<string>());
                             }
                         }
-                    }
 
-                    newObject = new AmmoContainerStalker(protoName, ammoProtoName, entProtoIds, ammoCount, countVending);
-                    if (newObject != null)
-                        playerInventory.AllItems.Add(newObject);
-                    break;
-                case "PaperItemStalker":
-                    newObject = node.Deserialize<PaperItemStalker>();
-                    if (newObject != null)
-                        playerInventory.AllItems.Add(newObject);
-                    break;
+                        newObject = new AmmoContainerStalker(protoName, ammoProtoName, entProtoIds, ammoCount, countVending);
+                        break;
+                    case "PaperItemStalker":
+                        newObject = node.Deserialize<PaperItemStalker>();
+                        break;
+                }
 
+                if (newObject != null)
+                    playerInventory.AllItems.Add(newObject);
+            }
+            catch (Exception e)
+            {
+                Logger.GetSawmill("stalker.storage").Error($"Failed to deserialize stash item entry: {e.Message}");
             }
         }
         return playerInventory;

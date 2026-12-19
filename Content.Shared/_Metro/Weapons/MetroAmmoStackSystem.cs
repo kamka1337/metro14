@@ -98,6 +98,7 @@ public sealed partial class MetroAmmoStackSystem : EntitySystem
             Deleted(target) ||
             !TryComp<BallisticAmmoProviderComponent>(target, out var targetAmmo) ||
             targetAmmo.Whitelist == null ||
+            _whitelist.IsWhitelistFail(targetAmmo.Whitelist, ent.Owner) ||
             !TryComp<StackComponent>(ent.Owner, out var stack))
         {
             return;
@@ -116,16 +117,19 @@ public sealed partial class MetroAmmoStackSystem : EntitySystem
             return;
 
         var coords = Transform(target).Coordinates;
-        var cartridge = Spawn(ent.Comp.CartridgeProto, coords);
+        var cartridge = SpawnAtPosition(ent.Comp.CartridgeProto, coords);
+
+        if (!_gun.CanInsertBallistic((target, targetAmmo), cartridge) || !_stack.TryUse((ent.Owner, stack), 1))
+        {
+            QueueDel(cartridge);
+            return;
+        }
 
         if (!_gun.TryBallisticInsert((target, targetAmmo), cartridge, args.User, suppressInsertionSound: true))
         {
             QueueDel(cartridge);
             return;
         }
-
-        if (!_stack.TryUse((ent.Owner, stack), 1))
-            return;
 
         _audio.PlayPvs(targetAmmo.SoundInsert, target);
 

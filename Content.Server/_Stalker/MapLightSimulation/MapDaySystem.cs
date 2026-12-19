@@ -23,8 +23,11 @@ public sealed partial class MapDaySystem : EntitySystem
         var query = EntityQueryEnumerator<MapDayComponent, MapLightComponent>();
         while (query.MoveNext(out var uid, out var day, out var light))
         {
+            if (!double.IsFinite(day.DayTime) || day.DayTime <= 0)
+                continue;
+
             var time = _timing.CurTime.TotalSeconds % day.DayTime;
-            var amount = (float)(time / day.DayTime);
+            var amount = Math.Clamp((float)(time / day.DayTime), 0f, 1f);
             var color = day.Colors.Count >= 2
                 ? InterpolateColor(day.Colors, amount)
                 : day.Colors.Count == 1 ? day.Colors[0] : Color.White;
@@ -46,12 +49,12 @@ public sealed partial class MapDaySystem : EntitySystem
         if (colors.Count < 2)
             throw new ArgumentException("At least two colors required for interpolation.");
 
-        var scale = fraction * (colors.Count - 1);
-        var startIndex = (int)Math.Floor(scale);
-        var endIndex = (int)Math.Ceiling(scale);
+        var scale = Math.Clamp(fraction, 0f, 1f) * (colors.Count - 1);
+        var startIndex = Math.Clamp((int)Math.Floor(scale), 0, colors.Count - 1);
+        var endIndex = Math.Clamp((int)Math.Ceiling(scale), 0, colors.Count - 1);
 
         var startColor = colors[startIndex];
-        var endColor = colors[Math.Min(endIndex, colors.Count - 1)];
+        var endColor = colors[endIndex];
 
         var localFraction = scale - startIndex;
         var r = startColor.R + (endColor.R - startColor.R) * localFraction;

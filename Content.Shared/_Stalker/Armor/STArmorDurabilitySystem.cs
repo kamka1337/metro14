@@ -17,7 +17,7 @@ public sealed class STArmorDurabilitySystem : EntitySystem
 
     public float GetDurabilityFraction(STArmorDurabilityComponent component)
     {
-        if (component.MaxDurability <= 0f)
+        if (!float.IsFinite(component.CurrentDurability) || component.MaxDurability <= 0f || !float.IsFinite(component.MaxDurability))
             return 0f;
 
         return Math.Clamp(component.CurrentDurability / component.MaxDurability, 0f, 1f);
@@ -52,6 +52,9 @@ public sealed class STArmorDurabilitySystem : EntitySystem
         var totalRelevantDamage = 0f;
         foreach (var entry in damage.DamageDict)
         {
+            if (entry.Value <= 0)
+                continue;
+
             var damageType = entry.Key.Id;
             if (!component.AffectedDamageTypes.Contains(damageType))
                 continue;
@@ -63,24 +66,27 @@ public sealed class STArmorDurabilitySystem : EntitySystem
             return;
 
         var durabilityLoss = totalRelevantDamage * component.DurabilityLossPerDamage;
-        if (durabilityLoss > 0f)
+        if (durabilityLoss > 0f && float.IsFinite(durabilityLoss))
         {
             component.CurrentDurability = MathF.Max(0f, component.CurrentDurability - durabilityLoss);
             Dirty(uid, component);
         }
 
         var durabilityFraction = GetDurabilityFraction(component);
+        var minProtection = float.IsFinite(component.MinProtectionFactor)
+            ? Math.Clamp(component.MinProtectionFactor, 0f, 1f)
+            : 1f;
+        var protectionFactor = minProtection + ((1f - minProtection) * durabilityFraction);
 
-        var protectionFactor = component.MinProtectionFactor +
-                               ((1f - component.MinProtectionFactor) * durabilityFraction);
-
-        foreach (var key in damage.DamageDict.Keys.ToList())
+        foreach (var key in damage.DamageDict.Keys.ToArray())
         {
             var damageType = key.Id;
             if (!component.AffectedDamageTypes.Contains(damageType))
                 continue;
 
             var currentDamage = damage.DamageDict[key];
+            if (currentDamage <= 0)
+                continue;
 
             var multiplier = 2f - protectionFactor;
             damage.DamageDict[key] = currentDamage * multiplier;

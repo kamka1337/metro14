@@ -10,7 +10,7 @@ public sealed partial class STWeightInsideReductionSystem : EntitySystem
         SubscribeLocalEvent<STWeightComponent, GetWeightModifiersEvent>(OnGetWeightModifiers);
     }
 
-    private void OnGetWeightModifiers(EntityUid uid, STWeightComponent comp, ref GetWeightModifiersEvent args)
+    private void OnGetWeightModifiers(EntityUid uid, STWeightComponent comp, GetWeightModifiersEvent args)
     {
         if (!TryComp<STWeightInsideReductionComponent>(uid, out var reduction) || reduction.ReductionFraction <= 0f)
             return;

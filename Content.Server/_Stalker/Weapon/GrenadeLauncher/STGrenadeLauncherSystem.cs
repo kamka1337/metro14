@@ -267,9 +267,16 @@ public sealed partial class STGrenadeLauncherSystem : STSharedGrenadeLauncherSys
         if (originMap.MapId != targetMap.MapId)
             return;
 
+        if (!float.IsFinite(originMap.Position.X) || !float.IsFinite(originMap.Position.Y) ||
+            !float.IsFinite(targetMap.Position.X) || !float.IsFinite(targetMap.Position.Y))
+            return;
+
         var direction = targetMap.Position - originMap.Position;
         if (direction == Vector2.Zero)
             direction = Vector2.UnitX;
+
+        const float maxGrenadeRange = 20f;
+        var distance = Math.Min(direction.Length(), maxGrenadeRange);
         var mapDirection = direction.Normalized();
 
         var projectile = Spawn(proto, originMap);
@@ -279,7 +286,7 @@ public sealed partial class STGrenadeLauncherSystem : STSharedGrenadeLauncherSys
             gunVelocity = gunPhysics.LinearVelocity;
 
         _gunSystem.ShootProjectile(projectile, mapDirection, gunVelocity, gun, user, launcherComp.ProjectileSpeed);
-        _targetedGrenade.Arm(projectile, direction.Length(), launcherComp.ProjectileSpeed, user);
+        _targetedGrenade.Arm(projectile, distance, launcherComp.ProjectileSpeed, user);
 
         if (launcherComp.SoundShot != null)
             _audio.PlayPvs(launcherComp.SoundShot, gun);
@@ -288,7 +295,9 @@ public sealed partial class STGrenadeLauncherSystem : STSharedGrenadeLauncherSys
         var flashEv = new MuzzleFlashEvent(GetNetEntity(targetEntity), "MuzzleNoFlashEffect", mapDirection.ToAngle());
         RaiseNetworkEvent(flashEv, Filter.Pvs(gun, entityManager: EntityManager));
 
-        _itemSlots.TryEject(launcher, launcherComp.ChamberSlotId, user, out _);
+        if (!_itemSlots.TryEject(launcher, launcherComp.ChamberSlotId, user, out _))
+            return;
+
         if (!TerminatingOrDeleted(grenadeEntity))
             Del(grenadeEntity);
     }

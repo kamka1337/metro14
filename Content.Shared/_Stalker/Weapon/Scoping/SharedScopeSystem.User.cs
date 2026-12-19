@@ -33,8 +33,22 @@ public partial class STSharedScopeSystem
 
     private void OnRemove(Entity<ScopingComponent> user, ref ComponentRemove args)
     {
+        if (user.Comp.Scope is { } scope &&
+            TryComp(scope, out ScopeComponent? scopeComponent) &&
+            scopeComponent.User == user.Owner)
+        {
+            scopeComponent.User = null;
+            scopeComponent.ScopingDirection = null;
+            Dirty(scope, scopeComponent);
+            _actionsSystem.SetToggled(scopeComponent.ScopingToggleActionEntity, false);
+        }
+
         if (!TerminatingOrDeleted(user))
+        {
+            _contentEye.ResetZoom(user);
+            user.Comp.EyeOffset = System.Numerics.Vector2.Zero;
             UpdateOffset(user);
+        }
     }
 
     private void OnMoveInput(Entity<ScopingComponent> ent, ref MoveInputEvent args)

@@ -2,7 +2,12 @@ using Content.Server.Hands.Systems;
 using Content.Server.Popups;
 using Content.Server.Stack;
 using Content.Shared._Stalker.Shop;
+using Content.Shared.Body;
+using Content.Shared.Clothing.Components;
+using Content.Shared.Implants.Components;
 using Content.Shared.Interaction;
+using Content.Shared.Interaction.Components;
+using Content.Shared.Mind.Components;
 using Content.Shared.Stacks;
 using Content.Shared.Storage;
 using Content.Shared.Weapons.Ranged.Components;
@@ -20,6 +25,14 @@ public sealed partial class STShopSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+
+    private readonly HashSet<EntityUid> _soldThisTick = new();
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        _soldThisTick.Clear();
+    }
 
     public override void Initialize()
     {
@@ -46,7 +59,10 @@ public sealed partial class STShopSystem : EntitySystem
 
     private void OnInteractUsing(Entity<STShopComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || TerminatingOrDeleted(args.Used) || _soldThisTick.Contains(args.Used))
+            return;
+
+        if (!IsSellableCandidate(args.Used))
             return;
 
         if (!_proto.TryIndex(ent.Comp.Preset, out var preset))
@@ -66,11 +82,20 @@ public sealed partial class STShopSystem : EntitySystem
             }
         }
 
-        if (buyback == null)
+        if (buyback == null || buyback.Price <= 0)
             return;
 
         args.Handled = true;
-        QueueDel(args.Used);
+        if (TryComp<StackComponent>(args.Used, out var usedStack) && usedStack.Count > 1)
+        {
+            _stack.SetCount((args.Used, usedStack), usedStack.Count - 1);
+        }
+        else
+        {
+            _soldThisTick.Add(args.Used);
+            QueueDel(args.Used);
+        }
+
         GiveCurrency(ent, args.User, buyback.Price);
         _popup.PopupEntity($"Продано за {buyback.Price} {ent.Comp.CurrencyName}", ent.Owner, args.User);
 
@@ -86,7 +111,7 @@ public sealed partial class STShopSystem : EntitySystem
     private void OnBuy(Entity<STShopComponent> ent, ref STShopBuyMessage args)
     {
         var user = args.Actor;
-        if (!_interaction.InRangeUnobstructed(user, ent.Owner))
+        if (TerminatingOrDeleted(user) || !_interaction.InRangeUnobstructed(user, ent.Owner))
             return;
 
         if (!_proto.TryIndex(ent.Comp.Preset, out var preset))
@@ -102,7 +127,7 @@ public sealed partial class STShopSystem : EntitySystem
             }
         }
 
-        if (listing == null || listing.Price < 0)
+        if (listing == null || listing.Price < 0 || !_proto.HasIndex<EntityPrototype>(listing.ProductEntity))
             return;
 
         if (!TrySpendCurrency(ent, user, listing.Price))
@@ -143,6 +168,9 @@ public sealed partial class STShopSystem : EntitySystem
         EntityUid? found = null;
         foreach (var item in items)
         {
+            if (TerminatingOrDeleted(item) || _soldThisTick.Contains(item) || !IsSellableCandidate(item))
+                continue;
+
             if (MetaData(item).EntityPrototype?.ID == buyback.ProductEntity.Id)
             {
                 found = item;
@@ -157,9 +185,14 @@ public sealed partial class STShopSystem : EntitySystem
         }
 
         if (TryComp<StackComponent>(found.Value, out var foundStack) && foundStack.Count > 1)
+        {
             _stack.SetCount((found.Value, foundStack), foundStack.Count - 1);
+        }
         else
+        {
+            _soldThisTick.Add(found.Value);
             QueueDel(found.Value);
+        }
         GiveCurrency(ent, user, buyback.Price);
         _popup.PopupEntity($"Продано за {buyback.Price} {ent.Comp.CurrencyName}", ent.Owner, user);
         SendPlayerState(ent, user);
@@ -171,30 +204,38 @@ public sealed partial class STShopSystem : EntitySystem
             return;
 
         var items = CollectPlayerItems(player);
-        var currency = 0;
+        long currency = 0;
         var sellableSet = new HashSet<string>();
         var sellCounts = new Dictionary<EntProtoId, int>();
 
         foreach (var b in preset.Buyback)
         {
-            sellableSet.Add(b.ProductEntity);
+            if (b.Price > 0)
+                sellableSet.Add(b.ProductEntity);
         }
 
         foreach (var item in items)
         {
-            if (TryComp<StackComponent>(item, out var stack) && stack.StackTypeId == ent.Comp.CurrencyStackType)
+            if (TerminatingOrDeleted(item) || _soldThisTick.Contains(item))
+                continue;
+
+            if (TryComp<StackComponent>(item, out var stack) && stack.StackTypeId == ent.Comp.CurrencyStackType && stack.Count > 0)
                 currency += stack.Count;
+
+            if (!IsSellableCandidate(item))
+                continue;
 
             var protoId = MetaData(item).EntityPrototype?.ID;
             if (protoId != null && sellableSet.Contains(protoId))
             {
                 var entProto = new EntProtoId(protoId);
-                var itemCount = TryComp<StackComponent>(item, out var itemStack) ? itemStack.Count : 1;
-                sellCounts[entProto] = sellCounts.GetValueOrDefault(entProto) + itemCount;
+                var itemCount = TryComp<StackComponent>(item, out var itemStack) ? Math.Max(0, itemStack.Count) : 1;
+                var totalCount = (long)sellCounts.GetValueOrDefault(entProto) + itemCount;
+                sellCounts[entProto] = (int)Math.Min(int.MaxValue, totalCount);
             }
         }
 
-        _ui.ServerSendUiMessage(ent.Owner, STShopUiKey.Key, new STShopPlayerStateMessage(currency, sellCounts), player);
+        _ui.ServerSendUiMessage(ent.Owner, STShopUiKey.Key, new STShopPlayerStateMessage((int)Math.Min(int.MaxValue, currency), sellCounts), player);
     }
 
     private bool TrySpendCurrency(Entity<STShopComponent> ent, EntityUid player, int amount)
@@ -202,13 +243,19 @@ public sealed partial class STShopSystem : EntitySystem
         if (amount == 0)
             return true;
 
+        if (amount < 0)
+            return false;
+
         var items = CollectPlayerItems(player);
         var stacks = new List<(EntityUid Uid, StackComponent Stack)>();
-        var total = 0;
+        long total = 0;
 
         foreach (var item in items)
         {
-            if (TryComp<StackComponent>(item, out var stack) && stack.StackTypeId == ent.Comp.CurrencyStackType)
+            if (TerminatingOrDeleted(item))
+                continue;
+
+            if (TryComp<StackComponent>(item, out var stack) && stack.StackTypeId == ent.Comp.CurrencyStackType && stack.Count > 0)
             {
                 total += stack.Count;
                 stacks.Add((item, stack));
@@ -270,6 +317,30 @@ public sealed partial class STShopSystem : EntitySystem
         }
     }
 
+    private bool IsSellableCandidate(EntityUid item)
+    {
+        if (HasComp<UnremoveableComponent>(item) ||
+            HasComp<SelfUnremovableClothingComponent>(item) ||
+            HasComp<OrganComponent>(item) ||
+            HasComp<SubdermalImplantComponent>(item) ||
+            HasComp<MindContainerComponent>(item))
+        {
+            return false;
+        }
+
+        // Prevent silently destroying items stored inside a sold container.
+        if (HasComp<StorageComponent>(item) && TryComp<ContainerManagerComponent>(item, out var containerMan))
+        {
+            foreach (var container in containerMan.Containers.Values)
+            {
+                if (container.ContainedEntities.Count > 0)
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
     private List<EntityUid> CollectPlayerItems(EntityUid player)
     {
         var result = new List<EntityUid>();
@@ -286,7 +357,7 @@ public sealed partial class STShopSystem : EntitySystem
             {
                 foreach (var item in container.ContainedEntities)
                 {
-                    if (Deleted(item))
+                    if (TerminatingOrDeleted(item))
                         continue;
 
                     result.Add(item);

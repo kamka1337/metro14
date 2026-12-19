@@ -160,12 +160,36 @@ public sealed partial class StalkerRepositoryMenu : DefaultWindow
         RepositoryWeight.Text = Loc.GetString("repository-weight-inside", ("weight", Math.Round(_curWeight, 2)), ("maxWeight", _maxWeight));
         foreach (var item in items)
         {
+            var itemName = item.Name ?? string.Empty;
             if (!string.IsNullOrEmpty(filter) &&
-                !item.Name.ToLowerInvariant().Contains(filter.Trim().ToLowerInvariant()))
+                !itemName.ToLowerInvariant().Contains(filter.Trim().ToLowerInvariant()))
             {
                 continue;
             }
-            var texture = item.Icon == null ? spriteSys.GetPrototypeIcon(item.ProductEntity).Default : null;
+
+            if (_currentCategory == _userCategory)
+            {
+                if (!item.UserItem)
+                    continue;
+            }
+            else if (_currentCategory == _allCategory)
+            {
+                if (item.UserItem)
+                    continue;
+            }
+            else if (item.Category != _currentCategory.Item1 || item.UserItem)
+            {
+                continue;
+            }
+
+            Texture? texture = null;
+            if (item.Icon == null &&
+                !string.IsNullOrEmpty(item.ProductEntity) &&
+                _proto.HasIndex<EntityPrototype>(item.ProductEntity))
+            {
+                texture = spriteSys.GetPrototypeIcon(item.ProductEntity).Default;
+            }
+
             var control = new StalkerRepositoryItemControl(item, texture);
             control.SelectButton.OnPressed += _ =>
             {
@@ -178,31 +202,34 @@ public sealed partial class StalkerRepositoryMenu : DefaultWindow
                 PutInsideButton.OnPressed += PutInsideHandler;
             };
 
-            if (_currentCategory == _userCategory)
-            {
-                if (item.UserItem)
-                {
-                    ContainedItems.AddChild(control);
-                    continue;
-                }
-            }
-
-            if (_currentCategory == _allCategory && !item.UserItem)
-            {
-                ContainedItems.AddChild(control);
-                continue;
-            }
-
-            if (item.Category != _currentCategory.Item1 || item.UserItem)
-                continue;
-
             ContainedItems.AddChild(control);
         }
     }
 
     private void Clear()
     {
+        _selectedControl = null;
+        CloseSlider();
         ContainedItems.RemoveAllChildren();
+    }
+
+    private void CloseSlider()
+    {
+        if (_slider == null)
+            return;
+
+        var slider = _slider;
+        _slider = null;
+        slider.Close();
+        slider.Dispose();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+            CloseSlider();
+
+        base.Dispose(disposing);
     }
     private string FormatDescription(string description)
     {
@@ -227,53 +254,53 @@ public sealed partial class StalkerRepositoryMenu : DefaultWindow
         if (_selectedControl == null)
             return;
 
-        var control = _selectedControl;
-        switch (control.ItemInfo.UserItem)
+        var itemInfo = _selectedControl.ItemInfo;
+        if (itemInfo.Count <= 0)
+            return;
+
+        switch (itemInfo.UserItem)
         {
-            case true when control.ItemInfo.Count == 1:
-                RepositoryButtonPutPressed?.Invoke(control.ItemInfo, 1);
+            case true when itemInfo.Count == 1:
+                RepositoryButtonPutPressed?.Invoke(itemInfo, 1);
                 break;
 
             case true:
-                {
-                    if (_slider?.IsOpen == true)
-                    {
-                        _slider.MoveToFront();
-                    }
-                    else
-                    {
-                        _slider = new RepositorySlider.RepositorySlider(control.ItemInfo.Count);
-                        _slider.ConfirmButtonPressed += () =>
-                        {
-                            RepositoryButtonPutPressed?.Invoke(control.ItemInfo, _slider.GetSliderValue());
-                        };
-                        _slider.OpenCentered();
-                    }
-                    break;
-                }
+                OpenSlider(itemInfo, isPut: true);
+                break;
 
-            case false when control.ItemInfo.Count == 1:
-                RepositoryButtonGetPressed?.Invoke(control.ItemInfo, 1);
-                return;
+            case false when itemInfo.Count == 1:
+                RepositoryButtonGetPressed?.Invoke(itemInfo, 1);
+                break;
 
             case false:
-                {
-                    if (_slider?.IsOpen == true)
-                    {
-                        _slider.MoveToFront();
-                    }
-                    else
-                    {
-                        _slider = new RepositorySlider.RepositorySlider(control.ItemInfo.Count);
-                        _slider.ConfirmButtonPressed += () =>
-                        {
-                            RepositoryButtonGetPressed?.Invoke(control.ItemInfo, _slider.GetSliderValue());
-                        };
-                        _slider.OpenCentered();
-                    }
-                    break;
-                }
+                OpenSlider(itemInfo, isPut: false);
+                break;
         }
+    }
+
+    private void OpenSlider(RepositoryItemInfo itemInfo, bool isPut)
+    {
+        CloseSlider();
+
+        var slider = new RepositorySlider.RepositorySlider(itemInfo.Count);
+        _slider = slider;
+        slider.ConfirmButtonPressed += () =>
+        {
+            var count = slider.GetSliderValue();
+            if (count <= 0)
+                return;
+
+            if (isPut)
+                RepositoryButtonPutPressed?.Invoke(itemInfo, count);
+            else
+                RepositoryButtonGetPressed?.Invoke(itemInfo, count);
+        };
+        slider.OnClose += () =>
+        {
+            if (_slider == slider)
+                _slider = null;
+        };
+        slider.OpenCentered();
     }
 
 
@@ -296,8 +323,8 @@ public sealed partial class StalkerRepositoryMenu : DefaultWindow
         PutInsideButton.Text = item.UserItem
             ? Loc.GetString("repository-insert-item")
             : Loc.GetString("repository-eject-item");
-        ItemName.Text = Loc.GetString("repository-item-name-display", ("name", control.ItemInfo.Name));
-        ItemDesc.Text = FormatDescription(Loc.GetString("repository-item-desc-display", ("description", control.ItemInfo.Desc)));
+        ItemName.Text = Loc.GetString("repository-item-name-display", ("name", control.ItemInfo.Name ?? string.Empty));
+        ItemDesc.Text = FormatDescription(Loc.GetString("repository-item-desc-display", ("description", control.ItemInfo.Desc ?? string.Empty)));
         ItemTexture.Texture = texture;
         ItemWeight.Text = Loc.GetString("repository-item-weight-display", ("weight", Math.Round(control.ItemInfo.Weight, 2)));
         ItemWeightSum.Text = Loc.GetString("repository-item-sum-weight-display",
@@ -325,6 +352,6 @@ public sealed partial class StalkerRepositoryMenu : DefaultWindow
 
     private string GetName(string id)
     {
-        return _proto.Index<EntityPrototype>(id).Name;
+        return _proto.TryIndex<EntityPrototype>(id, out var proto) ? proto.Name : id;
     }
 }

@@ -79,9 +79,10 @@ public sealed partial class MetroRoleLimitSystem : EntitySystem
     {
         if (_lockedPlayers.TryGetValue(ev.Player, out var lockedJob))
         {
+            var overCap = GetActiveCount(lockedJob) > MaxFightersPerFaction;
             for (var i = ev.Jobs.Count - 1; i >= 0; i--)
             {
-                if (ev.Jobs[i] != lockedJob)
+                if (ev.Jobs[i] != lockedJob || overCap)
                     ev.Jobs.RemoveSwap(i);
             }
 
@@ -103,6 +104,12 @@ public sealed partial class MetroRoleLimitSystem : EntitySystem
 
         if (_lockedPlayers.TryGetValue(ev.Player.UserId, out var lockedJob))
         {
+            if (GetActiveCount(lockedJob) > MaxFightersPerFaction)
+            {
+                ev.Cancelled = true;
+                return;
+            }
+
             foreach (var job in ev.Jobs)
             {
                 if (job != lockedJob)
@@ -129,9 +136,10 @@ public sealed partial class MetroRoleLimitSystem : EntitySystem
     {
         if (_lockedPlayers.TryGetValue(ev.Player.UserId, out var lockedJob))
         {
+            var overCap = GetActiveCount(lockedJob) > MaxFightersPerFaction;
             foreach (var job in _prototypeManager.EnumeratePrototypes<JobPrototype>())
             {
-                if (job.ID != lockedJob.Id)
+                if (job.ID != lockedJob.Id || overCap)
                     ev.Jobs.Add(job.ID);
             }
 

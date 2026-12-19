@@ -225,6 +225,9 @@ namespace Content.Shared.Preferences
                 new HashSet<ProtoId<TraitPrototype>>(other.TraitPreferences),
                 new Dictionary<string, RoleLoadout>(other.Loadouts))
         {
+            STAliasAdjective = other.STAliasAdjective;
+            STAliasNoun = other.STAliasNoun;
+            STAliasColor = other.STAliasColor;
         }
 
         /// <summary>
@@ -679,6 +682,9 @@ namespace Content.Shared.Preferences
             if (!Loadouts.SequenceEqual(other.Loadouts)) return false;
             if (FlavorText != other.FlavorText) return false;
             if (TTSVoice != other.TTSVoice) return false; // Corvax-TTS
+            if (STAliasAdjective != other.STAliasAdjective) return false;
+            if (STAliasNoun != other.STAliasNoun) return false;
+            if (STAliasColor != other.STAliasColor) return false;
             return Appearance.Equals(other.Appearance);
         }
 
@@ -827,6 +833,11 @@ namespace Content.Shared.Preferences
             Appearance = appearance;
             SpawnPriority = spawnPriority;
 
+            const int maxAliasLength = 64;
+            STAliasAdjective = string.IsNullOrEmpty(STAliasAdjective) ? string.Empty : (STAliasAdjective.Length > maxAliasLength ? STAliasAdjective[..maxAliasLength] : STAliasAdjective);
+            STAliasNoun = string.IsNullOrEmpty(STAliasNoun) ? string.Empty : (STAliasNoun.Length > maxAliasLength ? STAliasNoun[..maxAliasLength] : STAliasNoun);
+            STAliasColor = string.IsNullOrEmpty(STAliasColor) ? string.Empty : (STAliasColor.Length > maxAliasLength ? STAliasColor[..maxAliasLength] : STAliasColor);
+
             _jobPriorities.Clear();
 
             foreach (var (job, priority) in priorities)
@@ -966,6 +977,9 @@ namespace Content.Shared.Preferences
             hashCode.Add(_loadouts);
             hashCode.Add(Name);
             hashCode.Add(FlavorText);
+            hashCode.Add(STAliasAdjective);
+            hashCode.Add(STAliasNoun);
+            hashCode.Add(STAliasColor);
             hashCode.Add(Species);
             hashCode.Add(Age);
             hashCode.Add((int)Sex);

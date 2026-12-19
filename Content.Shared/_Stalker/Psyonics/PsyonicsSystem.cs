@@ -38,23 +38,25 @@ public sealed partial class PsyonicsSystem
 
     public int RegenPsy(Entity<PsyonicsComponent> psionics, int value)
     {
-        return SetPsy(psionics, psionics.Comp.Psy + value);
+        return SetPsy(psionics, (int)Math.Clamp((long)psionics.Comp.Psy + value, 0L, Math.Max(0, psionics.Comp.PsyMax)));
     }
 
     public int RemovePsy(Entity<PsyonicsComponent> psionics, int value)
     {
-        return SetPsy(psionics, psionics.Comp.Psy - value);
+        return SetPsy(psionics, (int)Math.Clamp((long)psionics.Comp.Psy - value, 0L, Math.Max(0, psionics.Comp.PsyMax)));
     }
 
     private int SetPsy(Entity<PsyonicsComponent> psionics, int value)
     {
-        var newValue = Math.Clamp(value, 0, psionics.Comp.PsyMax);
-        var psyMessage = new PsyEnergyChangedMessage(psionics.Comp.PsyMax, psionics.Comp.Psy, newValue);
+        var max = Math.Max(0, psionics.Comp.PsyMax);
+        var newValue = Math.Clamp(value, 0, max);
+        var psyMessage = new PsyEnergyChangedMessage(max, psionics.Comp.Psy, newValue);
 
         psionics.Comp.Psy = newValue;
         Dirty(psionics);
 
-        if (_mind.TryGetMind(psionics, out _, out var mind) &&
+        if (_net.IsServer &&
+            _mind.TryGetMind(psionics, out _, out var mind) &&
             _player.TryGetSessionById(mind.UserId, out var session))
         {
             RaiseNetworkEvent(psyMessage, session);

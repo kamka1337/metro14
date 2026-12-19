@@ -14,6 +14,8 @@ public sealed partial class STScopeSystem : STSharedScopeSystem
         if (base.StartScoping(scope, user) is not { } direction)
             return null;
 
+        // Clean up any previous relay before replacing it to prevent orphaned view subscribers.
+        DeleteRelay(scope, scope.Comp.User);
         scope.Comp.User = user;
 
         if (TryComp(user, out ActorComponent? actor))

@@ -80,12 +80,16 @@ public sealed partial class PsyonicsShieldVisualizerSystem : VisualizerSystem<Ps
 
         sprite.LayerSetState(index, component.State);
 
-        component.LightEntity ??= Spawn(null, new EntityCoordinates(uid, default));
+        if (component.LightEntity == null || TerminatingOrDeleted(component.LightEntity.Value))
+            component.LightEntity = Spawn(null, new EntityCoordinates(uid, default));
         var light = EnsureComp<PointLightComponent>(component.LightEntity.Value);
 
+        var clampedHealth = float.IsFinite(shieldHealth) ? Math.Clamp(shieldHealth, 0f, 1f) : 0f;
+        var maxRadius = float.IsFinite(component.LightRadius) ? Math.Max(0f, component.LightRadius) : 0f;
+        var maxEnergy = float.IsFinite(component.LightEnergy) ? Math.Max(0f, component.LightEnergy) : 0f;
         _lights.SetColor(component.LightEntity.Value, component.LightColor, light);
-        _lights.SetRadius(component.LightEntity.Value, Math.Clamp(1.5f + component.LightRadius * shieldHealth, 1.5f, 1.5f + component.LightRadius), light);
-        _lights.SetEnergy(component.LightEntity.Value, Math.Clamp(1 + component.LightEnergy * shieldHealth, 0f, 1 + component.LightEnergy), light);
+        _lights.SetRadius(component.LightEntity.Value, 1.5f + maxRadius * clampedHealth, light);
+        _lights.SetEnergy(component.LightEntity.Value, 1f + maxEnergy * clampedHealth, light);
 
     }
 }

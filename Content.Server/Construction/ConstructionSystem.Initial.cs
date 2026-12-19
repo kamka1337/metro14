@@ -319,8 +319,19 @@ namespace Content.Server.Construction
             return newEntity;
         }
 
+        private static bool IsAllowedClientRecipe(ConstructionPrototype proto)
+        {
+            return !proto.Hide && (proto.ID.StartsWith("ST") || proto.ID.StartsWith("Metro"));
+        }
+
         private async void HandleStartItemConstruction(TryStartItemConstructionMessage ev, EntitySessionEventArgs args)
         {
+            if (!ProtoMan.TryIndex(ev.PrototypeName, out ConstructionPrototype? constructionPrototype) ||
+                !IsAllowedClientRecipe(constructionPrototype))
+            {
+                return;
+            }
+
             if (args.SenderSession.AttachedEntity is {Valid: true} user)
                 await TryStartItemConstruction(ev.PrototypeName, user);
         }
@@ -410,6 +421,12 @@ namespace Content.Server.Construction
             if (!ProtoMan.TryIndex(ev.PrototypeName, out ConstructionPrototype? constructionPrototype))
             {
                 Log.Error($"Tried to start construction of invalid recipe '{ev.PrototypeName}'!");
+                RaiseNetworkEvent(new AckStructureConstructionMessage(ev.Ack));
+                return;
+            }
+
+            if (!IsAllowedClientRecipe(constructionPrototype))
+            {
                 RaiseNetworkEvent(new AckStructureConstructionMessage(ev.Ack));
                 return;
             }

@@ -34,7 +34,7 @@
         state: smoke
     - type: TargetAction
       checkCanAccess: false
-      range: 0
+      range: 10
     - type: WorldTargetAction
       event: !type:PsyonicsActionSmokeEvent
 

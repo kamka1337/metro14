@@ -18,16 +18,20 @@ public abstract partial class SharedDizzySystem : EntitySystem
 
     public void TryApplyDizziness(EntityUid uid, float power, StatusEffectsComponent? status = null)
     {
+        if (!float.IsFinite(power) || power <= 0f)
+            return;
+
+        var duration = TimeSpan.FromSeconds(Math.Min(power, 600f));
         if (!Resolve(uid, ref status, false))
             return;
 
         if (!_statusEffectsSystem.HasStatusEffect(uid, DizzyKey, status))
         {
-            _statusEffectsSystem.TryAddStatusEffect<DizzyComponent>(uid, DizzyKey, TimeSpan.FromSeconds(power), true, status);
+            _statusEffectsSystem.TryAddStatusEffect<DizzyComponent>(uid, DizzyKey, duration, true, status);
         }
         else
         {
-            _statusEffectsSystem.TryAddTime(uid, DizzyKey, TimeSpan.FromSeconds(power), status);
+            _statusEffectsSystem.TryAddTime(uid, DizzyKey, duration, status);
         }
     }
 

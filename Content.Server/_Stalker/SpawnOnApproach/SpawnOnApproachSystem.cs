@@ -63,7 +63,12 @@ public sealed partial class SpawnOnApproachSystem : EntitySystem
 
         var xform = Transform(entity);
 
-        var amount = _random.Next(comp.MinAmount, comp.MaxAmount);
+        var minAmount = Math.Max(0, comp.MinAmount);
+        var maxAmount = Math.Max(minAmount, comp.MaxAmount);
+        var amount = _random.Next(minAmount, maxAmount + 1);
+        if (comp.EntProtoIds == null || comp.EntProtoIds.Count == 0)
+            return;
+
         for (var i = 0; i < amount; i++)
         {
             var initialCoords = xform.Coordinates;
@@ -85,7 +90,9 @@ public sealed partial class SpawnOnApproachSystem : EntitySystem
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private EntityCoordinates RandomizeCoords(SpawnOnApproachComponent comp, EntityCoordinates initial)
     {
-        var offset = _random.NextFloat(comp.MinOffset, comp.MaxOffset);
+        var minOffset = Math.Min(comp.MinOffset, comp.MaxOffset);
+        var maxOffset = Math.Max(comp.MinOffset, comp.MaxOffset);
+        var offset = _random.NextFloat(minOffset, maxOffset);
         var xOffset = _random.NextFloat(-offset, offset);
         var yOffset = _random.NextFloat(-offset, offset);
         return initial.Offset(new Vector2(xOffset, yOffset));
@@ -94,13 +101,15 @@ public sealed partial class SpawnOnApproachSystem : EntitySystem
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private EntityCoordinates RandomizeUntilCorrect(SpawnOnApproachComponent comp, EntityCoordinates initial)
     {
-        var offset = new EntityCoordinates();
-        while (CheckBlocked(offset) && CheckEntities(offset, comp))
+        const int maxAttempts = 16;
+        for (var attempt = 0; attempt < maxAttempts; attempt++)
         {
-            offset = RandomizeCoords(comp, initial);
+            var offset = RandomizeCoords(comp, initial);
+            if (!CheckBlocked(offset) && !CheckEntities(offset, comp))
+                return offset;
         }
 
-        return offset;
+        return initial;
     }
 
     private bool CheckEntities(EntityCoordinates coords, SpawnOnApproachComponent comp)
@@ -115,7 +124,8 @@ public sealed partial class SpawnOnApproachSystem : EntitySystem
             if (meta.EntityPrototype == null)
                 continue;
 
-            return comp.RestrictedProtos.Contains(meta.EntityPrototype.ID);
+            if (comp.RestrictedProtos != null && comp.RestrictedProtos.Contains(meta.EntityPrototype.ID))
+                return true;
         }
         return false;
     }

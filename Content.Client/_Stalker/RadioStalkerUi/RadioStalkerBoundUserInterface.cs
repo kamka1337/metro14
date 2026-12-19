@@ -42,7 +42,14 @@ public sealed class RadioStalkerBoundUserInterface : BoundUserInterface
         base.Dispose(disposing);
         if (!disposing)
             return;
-        _menu?.Close();
+
+        if (_menu != null)
+        {
+            _menu.OnClose -= Close;
+            _menu.Close();
+            _menu.Dispose();
+            _menu = null;
+        }
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

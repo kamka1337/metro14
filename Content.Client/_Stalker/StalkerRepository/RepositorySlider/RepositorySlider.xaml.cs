@@ -11,17 +11,20 @@ public sealed partial class RepositorySlider : DefaultWindow
     {
         RobustXamlLoader.Load(this);
 
-        CountSlider.MaxValue = maxValue;
+        CountSlider.MinValue = 1;
+        CountSlider.MaxValue = Math.Max(1, maxValue);
+        CountSlider.Value = Math.Clamp(CountSlider.Value, 1, CountSlider.MaxValue);
 
         ConfirmButton.OnPressed += _ =>
         {
-            ConfirmButtonPressed?.Invoke();
+            if (GetSliderValue() > 0)
+                ConfirmButtonPressed?.Invoke();
             Close();
         };
     }
 
     public int GetSliderValue()
     {
-        return CountSlider.Value;
+        return Math.Clamp(CountSlider.Value, 1, Math.Max(1, CountSlider.MaxValue));
     }
 }

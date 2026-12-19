@@ -25,7 +25,7 @@ public sealed partial class EventManagerSystem : EntitySystem
     [Dependency] private RoundEndSystem _roundEnd = default!;
 
     public bool EventsEnabled { get; private set; }
-    private void SetEnabled(bool value) => EventsEnabled = false;
+    private void SetEnabled(bool value) => EventsEnabled = value;
 
     public Dictionary<EntityPrototype, StationEventComponent>? AllEventCache;
 

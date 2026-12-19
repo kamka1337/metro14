@@ -14,7 +14,10 @@ public sealed partial class TargetedGrenadeSystem : EntitySystem
         if (!TryComp<DetonateAtTargetComponent>(projectile, out var comp))
             return;
 
-        comp.RemainingTime = speed > 0f ? distance / speed : 0f;
+        if (!float.IsFinite(distance) || distance < 0f || !float.IsFinite(speed) || speed <= 0f)
+            comp.RemainingTime = 0f;
+        else
+            comp.RemainingTime = distance / speed;
         comp.User = user;
     }
 
@@ -25,6 +28,13 @@ public sealed partial class TargetedGrenadeSystem : EntitySystem
         var query = EntityQueryEnumerator<DetonateAtTargetComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
+            if (!float.IsFinite(comp.RemainingTime))
+            {
+                comp.RemainingTime = -1f;
+                QueueDel(uid);
+                continue;
+            }
+
             if (comp.RemainingTime < 0f)
                 continue;
 

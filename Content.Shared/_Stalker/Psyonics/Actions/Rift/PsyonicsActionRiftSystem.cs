@@ -16,11 +16,21 @@ public sealed partial class PsyonicsActionRiftSystem : BasePsyonicsActionSystem<
         base.OnAction(entity, ref args);
 
         var origin = _transform.GetMapCoordinates(entity);
-        var target = args.Target.ToMap(EntityManager, _transform);
+        var target = _transform.ToMapCoordinates(args.Target);
 
-        if (!_interaction.InRangeUnobstructed(origin, target, 0f, CollisionGroup.Opaque, uid => uid == entity.Owner))
+        if (origin.MapId != target.MapId ||
+            !float.IsFinite(target.Position.X) || !float.IsFinite(target.Position.Y) ||
+            !float.IsFinite(origin.Position.X) || !float.IsFinite(origin.Position.Y))
         {
-            // TODO: Popup
+            args.Handled = false;
+            return;
+        }
+
+        const float maxRiftRange = 12f;
+        var dist = (target.Position - origin.Position).Length();
+        if (dist > maxRiftRange ||
+            !_interaction.InRangeUnobstructed(origin, target, maxRiftRange, CollisionGroup.Opaque, uid => uid == entity.Owner))
+        {
             args.Handled = false;
             return;
         }

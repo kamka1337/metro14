@@ -38,6 +38,13 @@ public sealed partial class JumpscareSystem : EntitySystem
                 continue;
             comp.NextTimeUpdate = _timing.CurTime + TimeSpan.FromSeconds(comp.UpdateCooldown);
 
+            if (!TryComp<MobStateComponent>(uid, out var entityMobState) || !_mobState.IsAlive(uid, entityMobState))
+            {
+                comp.MovingToJumpTarget = false;
+                comp.OnCoolDown = true;
+                continue;
+            }
+
             if (comp.MovingToJumpTarget)
             {
                 MoveTowardsTarget(uid, comp, frameTime);
@@ -49,23 +56,19 @@ public sealed partial class JumpscareSystem : EntitySystem
 
             if (_timing.CurTime > comp.EndTime)
             {
+                var jitter = Math.Abs(comp.RandomiseReloadTime);
                 comp.StartTime = _timing.CurTime;
-                comp.EndTime = comp.StartTime + TimeSpan.FromSeconds(comp.ReloadTime + _random.NextFloat(-comp.RandomiseReloadTime, comp.RandomiseReloadTime));
+                comp.EndTime = comp.StartTime + TimeSpan.FromSeconds(Math.Max(0f, comp.ReloadTime + _random.NextFloat(-jitter, jitter)));
 
-                if (TryComp<MobStateComponent>(uid, out var entityMobState) && _mobState.IsAlive(uid, entityMobState))
-                {
-                    _movementMod.TryUpdateMovementSpeedModDuration(uid, "JumpscareSlowdownStatusEffect", TimeSpan.FromSeconds(0.4f), 0f, 0f);
-                    comp.PreparingStartTime = _timing.CurTime;
-                    comp.PreparingEndTime = comp.PreparingStartTime + comp.PreparingReloadTime;
-                    comp.OnCoolDown = false;
-                }
+                _movementMod.TryUpdateMovementSpeedModDuration(uid, "JumpscareSlowdownStatusEffect", TimeSpan.FromSeconds(0.4f), 0f, 0f);
+                comp.PreparingStartTime = _timing.CurTime;
+                comp.PreparingEndTime = comp.PreparingStartTime + comp.PreparingReloadTime;
+                comp.OnCoolDown = false;
             }
 
             if (_timing.CurTime > comp.PreparingEndTime && !comp.OnCoolDown)
             {
-                var startPos = _xform.GetWorldPosition(uid);
                 var targetPos = _xform.GetWorldPosition(humanTarget);
-                var direction = (targetPos - startPos).Normalized();
                 comp.JumpTarget = targetPos;
                 comp.CurrentStep = 0;
                 comp.NextStepTime = _timing.CurTime;
@@ -82,15 +85,16 @@ public sealed partial class JumpscareSystem : EntitySystem
 
         var currentPos = _xform.GetWorldPosition(uid);
         var targetPos = comp.JumpTarget;
-        var direction = (targetPos - currentPos).Normalized();
-        var distanceRemaining = (targetPos - currentPos).Length();
+        var delta = targetPos - currentPos;
+        var distanceRemaining = delta.Length();
 
-        if (distanceRemaining < 0.1f || comp.CurrentStep >= comp.TotalSteps)
+        if (distanceRemaining < 0.1f || comp.TotalSteps <= 0 || comp.CurrentStep >= comp.TotalSteps)
         {
             comp.MovingToJumpTarget = false;
             return;
         }
 
+        var direction = delta / distanceRemaining;
         var stepDistance = comp.JumpDistance / comp.TotalSteps;
         if (stepDistance > distanceRemaining)
             stepDistance = distanceRemaining;

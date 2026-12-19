@@ -39,6 +39,11 @@ public sealed partial class PsyonicsLightSystem : BasePsyonicsActionSystem<Psyon
                         UpdateAppearance(uid, comp);
                     }
                 }
+                else
+                {
+                    comp.IsActive = false;
+                    UpdateAppearance(uid, comp);
+                }
             }
         }
     }
@@ -46,12 +51,22 @@ public sealed partial class PsyonicsLightSystem : BasePsyonicsActionSystem<Psyon
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     protected override void OnAction(Entity<PsyonicsActionLightComponent> entity, ref PsyonicsActionLightEvent args)
     {
-        entity.Comp.IsActive = !entity.Comp.IsActive;
+        if (entity.Comp.IsActive)
+        {
+            entity.Comp.IsActive = false;
+            UpdateAppearance(entity.Owner, entity.Comp);
+            args.Handled = true;
+            return;
+        }
+
         if (!TryComp<PsyonicsComponent>(entity.Owner, out var psy))
             return;
+
         float remainingPsy = _psy.GetPsy((entity.Owner, psy));
         if (remainingPsy < entity.Comp.PricePerPeriod)
             return;
+
+        entity.Comp.IsActive = true;
         UpdateAppearance(entity.Owner, entity.Comp);
         args.Handled = true;
     }

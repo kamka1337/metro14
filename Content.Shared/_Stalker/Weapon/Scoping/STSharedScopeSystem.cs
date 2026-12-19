@@ -14,6 +14,7 @@ using Content.Shared.Weapons.Ranged.Systems;
 using Content.Shared.Wieldable;
 using Content.Shared.Wieldable.Components;
 using Robust.Shared.Containers;
+using Robust.Shared.Network;
 
 namespace Content.Shared._Stalker.Weapon.Scoping;
 
@@ -32,6 +33,7 @@ public abstract partial class STSharedScopeSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -126,6 +128,7 @@ public abstract partial class STSharedScopeSystem : EntitySystem
         args.AddAction(ref ent.Comp.ScopingToggleActionEntity, ent.Comp.ScopingToggleAction);
         if (ent.Comp.ScopingToggleActionEntity is { } actionEnt)
             _actionsSystem.SetEntityIcon(actionEnt, ent.Comp.ScopeIconEntity ?? ent.Owner);
+        Dirty(ent);
     }
 
     private void OnToggleAction(Entity<ScopeComponent> ent, ref ToggleActionEvent args)
@@ -250,46 +253,65 @@ public abstract partial class STSharedScopeSystem : EntitySystem
 
     private void Scope(Entity<ScopeComponent> scope, EntityUid user, Direction direction)
     {
-        if (TryComp(user, out ScopingComponent? scoping))
-            UserStopScoping((user, scoping));
+        if (TerminatingOrDeleted(scope) || TerminatingOrDeleted(user))
+            return;
+
+        if (TryComp(user, out ScopingComponent? existing) &&
+            existing.Scope is { } prevScope &&
+            prevScope != scope.Owner &&
+            TryComp(prevScope, out ScopeComponent? prevScopeComp) &&
+            prevScopeComp.User == user)
+        {
+            Unscope((prevScope, prevScopeComp), removeScopingComponent: false);
+        }
 
         scope.Comp.User = user;
         scope.Comp.ScopingDirection = direction;
 
         Dirty(scope);
 
-        scoping = EnsureComp<ScopingComponent>(user);
+        var scoping = EnsureComp<ScopingComponent>(user);
         scoping.Scope = scope;
         scoping.AllowMovement = scope.Comp.AllowMovement;
-        Dirty(user, scoping);
 
+        var zoom = float.IsFinite(scope.Comp.Zoom) && scope.Comp.Zoom > 0f ? scope.Comp.Zoom : 1f;
         var targetOffset = GetScopeOffset(scope, user);
         scoping.EyeOffset = targetOffset;
+        Dirty(user, scoping);
 
         var msgUser = Loc.GetString("st-action-popup-scoping-user", ("scope", scope.Owner));
         _popup.PopupEntity(msgUser, user);
 
         _actionsSystem.SetToggled(scope.Comp.ScopingToggleActionEntity, true);
-        _contentEye.SetZoom(user, Vector2.One * scope.Comp.Zoom, true);
+        _contentEye.SetZoom(user, Vector2.One * zoom, true);
         UpdateOffset(user);
     }
 
     protected virtual bool Unscope(Entity<ScopeComponent> scope)
     {
+        return Unscope(scope, removeScopingComponent: true);
+    }
+
+    private bool Unscope(Entity<ScopeComponent> scope, bool removeScopingComponent)
+    {
         if (scope.Comp.User is not { } user)
             return false;
 
-        RemCompDeferred<ScopingComponent>(user);
+        if (removeScopingComponent && !TerminatingOrDeleted(user))
+            RemCompDeferred<ScopingComponent>(user);
 
         scope.Comp.User = null;
         scope.Comp.ScopingDirection = null;
         Dirty(scope);
 
-        var msgUser = Loc.GetString("st-action-popup-scoping-stopping-user", ("scope", scope.Owner));
-        _popup.PopupClient(msgUser, user, user);
+        if (!TerminatingOrDeleted(user))
+        {
+            var msgUser = Loc.GetString("st-action-popup-scoping-stopping-user", ("scope", scope.Owner));
+            _popup.PopupEntity(msgUser, user, user);
+            _contentEye.ResetZoom(user);
+        }
 
         _actionsSystem.SetToggled(scope.Comp.ScopingToggleActionEntity, false);
-        _contentEye.ResetZoom(user);
         return true;
     }
 
@@ -323,12 +345,16 @@ public abstract partial class STSharedScopeSystem : EntitySystem
         else
             dirVec = dirVec.Normalized();
 
-        return dirVec * ((scope.Comp.Offset * scope.Comp.Zoom - 1f) / 2f);
+        var zoom = float.IsFinite(scope.Comp.Zoom) && scope.Comp.Zoom > 0f ? scope.Comp.Zoom : 1f;
+        return dirVec * ((scope.Comp.Offset * zoom - 1f) / 2f);
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        if (!_net.IsClient)
+            return;
 
         var query = EntityQueryEnumerator<ScopingComponent>();
         while (query.MoveNext(out var user, out var scoping))

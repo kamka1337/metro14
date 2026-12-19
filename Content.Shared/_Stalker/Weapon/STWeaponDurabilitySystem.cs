@@ -4,12 +4,14 @@ using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Network;
 using Robust.Shared.Random;
 
 namespace Content.Shared._Stalker.Weapon;
 
 public sealed partial class STWeaponDurabilitySystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedGunSystem _gun = default!;
 
@@ -22,10 +24,18 @@ public sealed partial class STWeaponDurabilitySystem : EntitySystem
 
     private void OnShot(EntityUid uid, STWeaponDurabilityComponent comp, ref ShotAttemptedEvent args)
     {
-        comp.CurrentDurability -= comp.DurabilityLossPerShot;
+        if (args.Cancelled || !_net.IsServer)
+            return;
 
-        if (comp.CurrentDurability < 0f)
-            comp.CurrentDurability = 0f;
+        if (comp.MaxDurability <= 0f || !float.IsFinite(comp.DurabilityLossPerShot))
+            return;
+
+        var oldSpread = GetSpreadMultiplier(comp.Ratio);
+        comp.CurrentDurability = Math.Clamp(comp.CurrentDurability - comp.DurabilityLossPerShot, 0f, comp.MaxDurability);
+        Dirty(uid, comp);
+
+        if (TryComp<GunComponent>(uid, out var gun) && GetSpreadMultiplier(comp.Ratio) != oldSpread)
+            _gun.RefreshModifiers((uid, gun));
 
         if (!comp.CanJam)
             return;

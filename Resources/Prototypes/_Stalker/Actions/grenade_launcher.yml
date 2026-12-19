@@ -15,7 +15,7 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
-    range: 0
+    range: 20
     repeat: false
     deselectOnMiss: false
   - type: WorldTargetAction

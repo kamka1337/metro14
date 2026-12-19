@@ -29,6 +29,7 @@ public sealed partial class STWeightSystem : EntitySystem
     private void SetMovementSpeedModifiers(Entity<STWeightComponent> weight, float modifier)
     {
         weight.Comp.MovementSpeedModifier = modifier;
+        Dirty(weight);
 
         _movementSpeedModifier.RefreshMovementSpeedModifiers(weight.Owner);
     }
@@ -38,12 +39,20 @@ public sealed partial class STWeightSystem : EntitySystem
         var ev = new GetWeightModifiersEvent(inside, weight.Comp.Self);
         RaiseLocalEvent(weight, ev);
 
-        weight.Comp.InsideWeight = ev.Inside;
+        weight.Comp.InsideWeight = float.IsFinite(ev.Inside) ? Math.Max(0f, ev.Inside) : 0f;
+        Dirty(weight);
 
-        var speedModifier = Math.Clamp(
-            1 - (weight.Comp.Total - weight.Comp.Overload) / (weight.Comp.TotalMaximum - weight.Comp.TotalOverload),
-            0f,
-            1f);
+        var denom = weight.Comp.TotalMaximum - weight.Comp.TotalOverload;
+        float speedModifier;
+        if (!float.IsFinite(denom) || denom <= 0f)
+        {
+            speedModifier = weight.Comp.Total >= weight.Comp.TotalMaximum ? 0f : 1f;
+        }
+        else
+        {
+            var raw = 1f - (weight.Comp.Total - weight.Comp.TotalOverload) / denom;
+            speedModifier = float.IsFinite(raw) ? Math.Clamp(raw, 0f, 1f) : 1f;
+        }
 
         SetMovementSpeedModifiers(weight, speedModifier);
 

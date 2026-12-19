@@ -31,6 +31,13 @@ public sealed partial class StalkerRepositoryComponent : Component
     /// </summary>
     [ViewVariables]
     public bool LoadoutOperationInProgress;
+
+    /// <summary>
+    /// Set to true only after the repository's backing DB key has finished loading.
+    /// Prevents overwriting persisted stash data with an empty snapshot.
+    /// </summary>
+    [ViewVariables]
+    public bool LoadedFromDb;
 }
 /// <summary>
 /// Raised on user entity

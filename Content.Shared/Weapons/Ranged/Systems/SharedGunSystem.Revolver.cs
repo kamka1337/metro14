@@ -415,7 +415,7 @@ public partial class SharedGunSystem
             // Delete the cartridge entity on client
             if (_netManager.IsClient)
             {
-                Del(ammoEnt);
+                QueueDel(ammoEnt);
             }
         }
 

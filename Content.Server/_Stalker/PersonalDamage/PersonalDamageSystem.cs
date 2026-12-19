@@ -34,7 +34,7 @@ public sealed partial class PersonalDamageSystem : EntitySystem
 
             var targets = new List<EntityUid>();
             var parent = uid;
-            while (!HasComp<MapComponent>(parent))
+            while (parent.IsValid() && !HasComp<MapComponent>(parent) && !HasComp<MapGridComponent>(parent))
             {
                 if (TerminatingOrDeleted(parent))
                     break;
@@ -85,7 +85,8 @@ public sealed partial class PersonalDamageSystem : EntitySystem
                     ? acc + component.Damage
                     : new DamageSpecifier(component.Damage);
 
-                stamina[target] = stamina.GetValueOrDefault(target) + component.StaminaDamage;
+                if (component.StaminaDamage != 0f)
+                    stamina[target] = stamina.GetValueOrDefault(target) + component.StaminaDamage;
             }
 
             component.NextDamage = now + TimeSpan.FromSeconds(component.Interval <= 0 ? 1f : component.Interval);

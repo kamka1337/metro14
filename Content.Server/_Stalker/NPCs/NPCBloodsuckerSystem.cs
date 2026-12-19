@@ -59,8 +59,17 @@ public sealed partial class NPCBloodsuckerSystem : EntitySystem
 
         user.Comp.NextTimeUpdate = _timing.CurTime + TimeSpan.FromSeconds(user.Comp.UpdateCooldown); // cooldown just only for ticks shit, since we dant want to iterate 33 times per second
 
-        if (!IsTargetInRange(user, user.Comp, target))
+        if (!TryComp<MobStateComponent>(user.Owner, out var userMobState) || !_mobState.IsAlive(user.Owner, userMobState))
+        {
+            user.Comp.IsSucking = false;
             return;
+        }
+
+        if (!IsTargetInRange(user, user.Comp, target))
+        {
+            user.Comp.IsSucking = false;
+            return;
+        }
 
         if (user.Comp.IsSucking) // continue stages if they are started already
         {
@@ -81,8 +90,9 @@ public sealed partial class NPCBloodsuckerSystem : EntitySystem
         user.Comp.CurrentStep = 0;
         user.Comp.NextStepTime = _timing.CurTime + TimeSpan.FromSeconds(1);
         user.Comp.StartTime = _timing.CurTime;
+        var jitter = Math.Abs(user.Comp.RandomiseReloadTime);
         user.Comp.EndTime = user.Comp.StartTime + TimeSpan.FromSeconds(
-            user.Comp.ReloadTime + _random.NextFloat(-user.Comp.RandomiseReloadTime, user.Comp.RandomiseReloadTime)
+            Math.Max(0f, user.Comp.ReloadTime + _random.NextFloat(-jitter, jitter))
         );
 
         if (TryComp<MobStateComponent>(target, out var mobState) && _mobState.IsAlive(target, mobState))
@@ -149,6 +159,9 @@ public sealed partial class NPCBloodsuckerSystem : EntitySystem
             return false;
 
         if (!TryComp<MobStateComponent>(target, out var mobState) || !_mobState.IsAlive(target, mobState))
+            return false;
+
+        if (Transform(uid).MapID != Transform(target).MapID)
             return false;
 
         var distance = (_xform.GetWorldPosition(uid) - _xform.GetWorldPosition(target)).Length();

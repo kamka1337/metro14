@@ -82,9 +82,10 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         if (component.ProjectileClass is { } pClass &&
             TryComp<DamageableComponent>(target, out var dmgComp) &&
             dmgComp.DamageModifierSetId != null &&
-            _prototype.TryIndex(dmgComp.DamageModifierSetId, out var damageModifierSetPrototype))
+            _prototype.TryIndex(dmgComp.DamageModifierSetId, out var damageModifierSetPrototype) &&
+            damageModifierSetPrototype.Class is { } modClass)
         {
-            ignoreResistance = pClass >= damageModifierSetPrototype.Class;
+            ignoreResistance = pClass >= modClass;
         }
 
         // it's here so this check is only done once before possible hit

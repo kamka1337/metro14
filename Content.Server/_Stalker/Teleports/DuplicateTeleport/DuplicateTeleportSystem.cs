@@ -3,10 +3,12 @@ using System.Numerics;
 using Content.Server._Stalker.StalkerDB;
 using Content.Server._Stalker.StalkerRepository;
 using Content.Server._Stalker.Storage;
+using Content.Server.Popups;
 using Content.Shared._Stalker.StalkerRepository;
 using Content.Shared._Stalker.Teleport;
 using Content.Shared.Access.Systems;
 using Content.Shared.GameTicking;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Teleportation.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.EntitySerialization;
@@ -28,43 +30,71 @@ public sealed partial class DuplicateTeleportSystem : SharedTeleportSystem
     [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
     [Dependency] private StalkerPortalSystem _stalkerPortals = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     private static readonly TimeSpan StashPortalCooldownTime = TimeSpan.FromSeconds(1.5);
     private readonly Dictionary<EntityUid, TimeSpan> _portalCooldowns = new();
     private ISawmill _sawmill = default!;
-    private Dictionary<string, EntityUid> ArenaMap { get; } = new();
-    private Dictionary<string, EntityUid?> ArenaGrid { get; } = new();
     public override void Initialize()
     {
         base.Initialize();
+        SubscribeLocalEvent<DuplicateTeleportComponent, ComponentInit>(OnComponentInit);
         SubscribeLocalEvent<DuplicateTeleportComponent, StartCollideEvent>(OnCollide);
         SubscribeLocalEvent<DuplicateTeleportComponent, EndCollideEvent>(OnEndCollide);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
         _sawmill = Logger.GetSawmill("duplicateRepositories");
     }
 
+    private void OnComponentInit(Entity<DuplicateTeleportComponent> entity, ref ComponentInit args)
+    {
+        _stalkerDbSystem.RegisterPrefix(entity.Comp.DuplicateString);
+    }
+
     private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
     {
-        ArenaMap.Clear();
-        ArenaGrid.Clear();
         _portalCooldowns.Clear();
     }
+
+    private void PruneCooldowns(TimeSpan curTime)
+    {
+        if (_portalCooldowns.Count < 128)
+            return;
+
+        var expired = _portalCooldowns
+            .Where(kv => !Exists(kv.Key) || TerminatingOrDeleted(kv.Key) || curTime >= kv.Value)
+            .Select(kv => kv.Key)
+            .ToList();
+        foreach (var key in expired)
+            _portalCooldowns.Remove(key);
+    }
+
     private void OnCollide(Entity<DuplicateTeleportComponent> entity, ref StartCollideEvent args)
     {
         var subject = args.OtherEntity;
         var portalEnt = args.OurEntity;
 
-        if (!TryComp<ActorComponent>(subject, out var actor))
+        if (!TryComp<ActorComponent>(subject, out var actor) || HasComp<GhostComponent>(subject))
             return;
 
         var curTime = _timing.CurTime;
+        PruneCooldowns(curTime);
         if (_portalCooldowns.TryGetValue(subject, out var nextAllowed) && curTime < nextAllowed)
             return;
 
         if (!_accessReaderSystem.IsAllowed(subject, portalEnt))
             return;
 
-        var (mapUid, gridUid) = StalkerAssertArenaLoaded(actor.PlayerSession.Name, actor.PlayerSession.UserId, entity.Comp, entity);
+        _stalkerDbSystem.RegisterPrefix(entity.Comp.DuplicateString);
+        var concatenated = entity.Comp.DuplicateString + actor.PlayerSession.Name;
+        if (!_stalkerDbSystem.TryGetInventoryJson(concatenated, out var loadedJson))
+        {
+            _ = _stalkerDbSystem.LoadPlayer(concatenated);
+            _portalCooldowns[subject] = curTime + TimeSpan.FromSeconds(1);
+            _popup.PopupEntity("Схрон загружается, попробуйте войти через секунду.", subject, subject);
+            return;
+        }
+
+        var (mapUid, gridUid) = StalkerAssertArenaLoaded(actor.PlayerSession.Name, loadedJson, entity.Comp, entity);
         if (!mapUid.IsValid())
             return;
 
@@ -85,7 +115,7 @@ public sealed partial class DuplicateTeleportSystem : SharedTeleportSystem
             RemCompDeferred<PortalTimeoutComponent>(args.OtherEntity);
     }
 
-    private (EntityUid Map, EntityUid? Grid) StalkerAssertArenaLoaded(string adminCkey, NetUserId userId, DuplicateTeleportComponent component, EntityUid? returnTeleportEntityUid)
+    private (EntityUid Map, EntityUid? Grid) StalkerAssertArenaLoaded(string adminCkey, string loadedJson, DuplicateTeleportComponent component, EntityUid? returnTeleportEntityUid)
     {
         var concatenated = component.DuplicateString + adminCkey;
 
@@ -106,51 +136,49 @@ public sealed partial class DuplicateTeleportSystem : SharedTeleportSystem
 
         if (grids is null || !isLoaded || map is null)
         {
+            if (map != null && Exists(map.Value.Owner))
+                QueueDel(map.Value.Owner);
             _sawmill.Error($"Couldn't load a map {component.ArenaMapPath} for {concatenated}");
             return (EntityUid.Invalid, null);
         }
 
-        ArenaMap[concatenated] = map.Value.Owner;
-        _metaDataSystem.SetEntityName(ArenaMap[concatenated], $"STALKER_MAP-{concatenated}");
+        var mapUid = map.Value.Owner;
+        _metaDataSystem.SetEntityName(mapUid, $"STALKER_MAP-{concatenated}");
 
         EntityUid? firstGrid = grids.Count != 0 ? grids.First() : null;
 
         if (firstGrid != null)
         {
             _metaDataSystem.SetEntityName(firstGrid.Value, $"STALKER_GRID-{concatenated}");
-            ArenaGrid[concatenated] = firstGrid;
         }
-        else
-            ArenaGrid[concatenated] = null;
 
         if (TryComp(firstGrid, out TransformComponent? xform))
         {
-            // TODO: Obsolete
             var enumerator = xform.ChildEnumerator;
             while (enumerator.MoveNext(out var entity))
             {
                 if (!TryComp(entity, out StalkerRepositoryComponent? stalkerRepositoryComponent))
                     continue;
 
-                stalkerRepositoryComponent.StorageOwner = concatenated;
-                stalkerRepositoryComponent.LoadedDbJson = _stalkerDbSystem.GetInventoryJson(concatenated);
-                _stalkerStorageSystem.LoadStalkerItemsByEntityUid(entity);
-                var ev = new RepositoryAdminSetEvent(GetNetEntity(entity), adminCkey);
-                RaiseLocalEvent(entity, ev);
-
-                // Repository weight
-                // Set specific for this repository maximum weight
+                // Set MaxWeight before loading items from DB.
                 if (component.MaxWeight != 0)
                 {
                     stalkerRepositoryComponent.MaxWeight = component.MaxWeight;
                 }
+
+                stalkerRepositoryComponent.StorageOwner = concatenated;
+                stalkerRepositoryComponent.LoadedDbJson = loadedJson;
+                stalkerRepositoryComponent.LoadedFromDb = true;
+                _stalkerStorageSystem.LoadStalkerItemsByEntityUid(entity);
+                var ev = new RepositoryAdminSetEvent(GetNetEntity(entity), adminCkey);
+                RaiseLocalEvent(entity, ev);
             }
         }
 
-        _stalkerPortals.StalkerArenaDataList.Add(new StalkerPortalSystem.StalkerArenaData(concatenated,ArenaMap[concatenated],ArenaGrid[concatenated]));
+        _stalkerPortals.StalkerArenaDataList.Add(new StalkerPortalSystem.StalkerArenaData(concatenated, mapUid, firstGrid));
 
-        _stalkerPortals.SetReturnPortal(ArenaGrid[concatenated],concatenated,returnTeleportEntityUid);
+        _stalkerPortals.SetReturnPortal(firstGrid, concatenated, returnTeleportEntityUid);
 
-        return (ArenaMap[concatenated], ArenaGrid[concatenated]);
+        return (mapUid, firstGrid);
     }
 }

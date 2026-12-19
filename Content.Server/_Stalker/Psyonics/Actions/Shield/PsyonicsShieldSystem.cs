@@ -32,7 +32,17 @@ public sealed partial class PsyonicsShieldSystem : BasePsyonicsActionSystem<Psyo
 
                 if (TryComp<PsyonicsComponent>(uid, out var psyComponent))
                 {
-                    _psy.RemovePsy((uid, psyComponent), comp.PricePerPeriod);
+                    var remaining = _psy.RemovePsy((uid, psyComponent), comp.PricePerPeriod);
+                    if (remaining <= 0)
+                    {
+                        comp.IsActive = false;
+                        UpdateAppearance(uid, comp);
+                    }
+                }
+                else
+                {
+                    comp.IsActive = false;
+                    UpdateAppearance(uid, comp);
                 }
             }
         }
@@ -50,12 +60,9 @@ public sealed partial class PsyonicsShieldSystem : BasePsyonicsActionSystem<Psyo
 
         foreach (var (damageType, damageValue) in args.Damage.DamageDict)
         {
-            if (component.IgnoredDamageTypes.Contains(damageType))
-                continue;
-
-            if (damageValue < 0)
+            if (component.IgnoredDamageTypes.Contains(damageType) || damageValue <= 0)
             {
-                // Healing, ignore this type of "damage"
+                remainingDamage.DamageDict[damageType] = damageValue;
                 continue;
             }
 
@@ -77,14 +84,7 @@ public sealed partial class PsyonicsShieldSystem : BasePsyonicsActionSystem<Psyo
             }
         }
 
-        if (component.Health <= 0)
-        {
-            args.Damage = remainingDamage;
-        }
-        else
-        {
-            args.Damage = new DamageSpecifier();
-        }
+        args.Damage = remainingDamage;
 
         component.Health = FixedPoint2.Max(component.Health, 0);
 
@@ -101,18 +101,21 @@ public sealed partial class PsyonicsShieldSystem : BasePsyonicsActionSystem<Psyo
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     protected override void OnAction(Entity<PsyonicsActionShieldComponent> entity, ref PsyonicsActionShieldEvent args)
     {
+        if (entity.Comp.IsActive)
+        {
+            entity.Comp.IsActive = false;
+            UpdateAppearance(entity.Owner, entity.Comp);
+            args.Handled = true;
+            return;
+        }
+
         base.OnAction(entity, ref args);
 
         if (!TryComp(entity.Owner, out AppearanceComponent? appearance))
             return;
 
-        if (entity.Comp.IsActive)
-            entity.Comp.IsActive = false;
-        else
-        {
-            entity.Comp.Health = entity.Comp.MaxHealth;
-            entity.Comp.IsActive = true;
-        }
+        entity.Comp.Health = entity.Comp.Health > 0 ? entity.Comp.Health : entity.Comp.MaxHealth;
+        entity.Comp.IsActive = true;
 
         UpdateAppearance(entity.Owner, entity.Comp);
         args.Handled = true;
@@ -126,6 +129,7 @@ public sealed partial class PsyonicsShieldSystem : BasePsyonicsActionSystem<Psyo
             return;
 
         _appearance.SetData(uid, ShieldVisuals.HasShield, shield.IsActive, appearance);
-        _appearance.SetData(uid, ShieldVisuals.ShieldHealth, shield.Health / shield.MaxHealth, appearance);
+        var ratio = shield.MaxHealth > 0 ? shield.Health / shield.MaxHealth : FixedPoint2.Zero;
+        _appearance.SetData(uid, ShieldVisuals.ShieldHealth, ratio.Float(), appearance);
     }
 }

@@ -57,7 +57,7 @@ public record struct STXoshiro128P
         _s2 ^= t;
         _s3 = RotateLeft(_s3, 11);
 
-        return Math.Abs((int) result);
+        return (int)(result >> 1);
     }
 
     public float NextFloat()

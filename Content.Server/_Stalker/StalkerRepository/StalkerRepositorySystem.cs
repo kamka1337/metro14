@@ -175,23 +175,25 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
     private void OnRequestUpdate(EntityUid uid, StalkerRepositoryComponent component,
         RequestUpdateRepositoryMessage msg)
     {
-        UpdateUiState(msg.Actor, GetEntity(msg.Entity), component);
+        UpdateUiState(msg.Actor, uid, component);
     }
 
     #endregion
 
     private HashSet<EntityUid> _currentlyProcessingEjects = new HashSet<EntityUid>();
-    private readonly object _ejectLock = new();
 
     private void OnEjectMessage(EntityUid uid, StalkerRepositoryComponent component, RepositoryEjectMessage msg)
     {
-        if (!Exists(msg.Actor) || _currentlyProcessingEjects.Contains(msg.Actor))
+        if (!Exists(msg.Actor) || Deleted(msg.Actor) || _currentlyProcessingEjects.Contains(msg.Actor))
             return;
 
-        // Block operations during loadout processing to prevent race conditions
-        if (component.LoadoutOperationInProgress)
+        if (msg.Count <= 0 || string.IsNullOrEmpty(msg.Identifier))
+            return;
+
+        // Block operations during loadout processing or before DB load completes.
+        if (component.LoadoutOperationInProgress || !component.LoadedFromDb)
         {
-            _sawmill.Debug($"Blocked eject during loadout operation for {Name(msg.Actor)}");
+            _sawmill.Debug($"Blocked eject during loadout/unloaded state for {Name(msg.Actor)}");
             return;
         }
 
@@ -199,37 +201,24 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
 
         try
         {
-            lock (_ejectLock)
+            var item = GetFirstItem(component.ContainedItems, msg.Identifier);
+            if (item == null || item.Count < msg.Count)
+                return;
+
+            item.Count -= msg.Count;
+
+            if (item.SStorageData is IItemStalkerStorage stalker)
             {
-                if (msg.Item.Weight < 0)
-                {
-                    var sum = component.CurrentWeight - msg.Item.Weight;
-                    if (Math.Round(sum, 2) > component.MaxWeight)
-                    {
-                        _sawmill.Debug($"Could not eject an item due to its weight. {msg.Item.Identifier} | item weight: {msg.Item.Weight} | repo weight: {component.CurrentWeight}");
-                        return;
-                    }
-                }
-
-                var item = GetFirstItem(component.ContainedItems, msg.Item.Identifier);
-                if (item == null || item.Count < msg.Count)
-                    return;
-
-                item.Count -= msg.Count;
-
-                if (item.SStorageData is IItemStalkerStorage stalker)
-                {
-                    stalker.CountVendingMachine -= (uint)msg.Count;
-                }
-
-                if (item.Count <= 0)
-                    component.ContainedItems.Remove(item);
-
-                EjectItems(GetEntity(msg.Entity), item, msg.Count);
-                _adminLogger.Add(LogType.Action, LogImpact.Low, $"Player {Name(msg.Actor):user} ejected {msg.Count} {msg.Item.Name} from repository");
-                _stalkerStorageSystem.SaveStorage(component);
-                UpdateUiState(msg.Actor, GetEntity(msg.Entity), component);
+                stalker.CountVendingMachine = (uint)Math.Max(0, item.Count);
             }
+
+            if (item.Count <= 0)
+                component.ContainedItems.Remove(item);
+
+            EjectItems(uid, item, msg.Count);
+            _adminLogger.Add(LogType.Action, LogImpact.Low, $"Player {Name(msg.Actor):user} ejected {msg.Count} {item.Name} from repository");
+            _stalkerStorageSystem.SaveStorage(component);
+            UpdateUiState(msg.Actor, uid, component);
         }
         finally
         {
@@ -242,30 +231,57 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
     private void OnInjectMessage(EntityUid uid, StalkerRepositoryComponent component,
         RepositoryInjectFromUserMessage msg)
     {
-        if (!Exists(msg.Actor))
+        if (!Exists(msg.Actor) || Deleted(msg.Actor))
             return;
 
-        // Block operations during loadout processing to prevent race conditions
-        if (component.LoadoutOperationInProgress)
+        if (msg.Count <= 0 || string.IsNullOrEmpty(msg.Identifier))
+            return;
+
+        // Block operations during loadout processing or before DB load completes.
+        if (component.LoadoutOperationInProgress || !component.LoadedFromDb)
         {
-            _sawmill.Debug($"Blocked inject during loadout operation for {Name(msg.Actor)}");
+            _sawmill.Debug($"Blocked inject during loadout/unloaded state for {Name(msg.Actor)}");
             return;
         }
 
-        // Check for weight is valid
-        var sum = component.CurrentWeight + msg.Item.Weight;
+        // Resolve matching entities strictly from the acting player's own inventory.
+        var matchingEntities = new List<EntityUid>();
+        foreach (var element in GetRecursiveContainerElements(msg.Actor))
+        {
+            if (TerminatingOrDeleted(element))
+                continue;
+
+            if (GenerateIdentifier(element) == msg.Identifier)
+                matchingEntities.Add(element);
+        }
+
+        if (matchingEntities.Count < msg.Count)
+            return;
+
+        var firstItem = matchingEntities[0];
+        var effectiveCount = msg.Count;
+        // Avoid duplicating container contents when multiple identical containers match.
+        if (HasComp<StorageComponent>(firstItem) || HasComp<ContainerManagerComponent>(firstItem))
+        {
+            if (effectiveCount != 1)
+                return;
+        }
+
+        var serverItem = GenerateItemInfo(firstItem, true);
+        if (string.IsNullOrEmpty(serverItem.Identifier) || !float.IsFinite(serverItem.Weight) || serverItem.Weight < 0f)
+            return;
+
+        var addedWeight = HasComp<ContainerManagerComponent>(firstItem) && float.IsFinite(serverItem.SumWeight)
+            ? serverItem.SumWeight * effectiveCount
+            : serverItem.Weight * effectiveCount;
+        var sum = component.CurrentWeight + addedWeight;
         if (Math.Round(sum, 2) > component.MaxWeight)
         {
-            _sawmill.Debug($"Could not insert an item due to its weight. {msg.Item.Identifier} | item weight: {msg.Item.Weight} | repo weight: {component.CurrentWeight}");
+            _sawmill.Debug($"Could not insert an item due to its weight. {serverItem.Identifier} | item weight: {addedWeight} | repo weight: {component.CurrentWeight}");
             return;
         }
-        // checks for items is really containing in players inventory, so it won't be hacked by putting one item out :D
-        if (!CheckContaining(msg.Actor, msg.Item, msg.Count))
-            return;
 
-        // inserts selected item and checks for container, so its recursive
-        // this method also returns us a hashset of entities to delete, so we are sure, we are deleting needed entity
-        var toDelete = InsertToRepositoryRecursively(msg.Actor, (uid, component), msg.Item, msg.Count);
+        var toDelete = InsertToRepositoryRecursively(msg.Actor, (uid, component), serverItem, effectiveCount, firstItem);
         if (toDelete == null)
             return;
 
@@ -273,46 +289,50 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
         RemoveItems(msg.Actor, toDelete.Value.Item1, toDelete.Value.Item2);
 
         // logging, saving, ui updating
-        _adminLogger.Add(LogType.Action, LogImpact.Low, $"Player {Name(msg.Actor):user} inserted {msg.Count} {msg.Item.Name} into repository");
+        _adminLogger.Add(LogType.Action, LogImpact.Low, $"Player {Name(msg.Actor):user} inserted {effectiveCount} {serverItem.Name} into repository");
         _stalkerStorageSystem.SaveStorage(component);
-        RaiseLocalEvent(msg.Actor, new RepositoryItemInjectedEvent(uid, msg.Item));
-        UpdateUiState(msg.Actor, GetEntity(msg.Entity), component);
+        RaiseLocalEvent(msg.Actor, new RepositoryItemInjectedEvent(uid, serverItem));
+        UpdateUiState(msg.Actor, uid, component);
     }
 
     private void OnInteractUsing(EntityUid uid, StalkerRepositoryComponent component, InteractUsingEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || TerminatingOrDeleted(args.Used))
+            return;
+
+        if (component.LoadoutOperationInProgress || !component.LoadedFromDb)
             return;
 
         // generate new item info for clicked entity
         var itemInfo = GenerateItemInfo(args.Used, true);
+        if (string.IsNullOrEmpty(itemInfo.Identifier) || !float.IsFinite(itemInfo.Weight) || itemInfo.Weight < 0f)
+            return;
+
         // check for valid weight
-        var sum = component.CurrentWeight + itemInfo.Weight;
+        var addedWeight = HasComp<ContainerManagerComponent>(args.Used) && float.IsFinite(itemInfo.SumWeight)
+            ? itemInfo.SumWeight
+            : itemInfo.Weight;
+        var sum = component.CurrentWeight + addedWeight;
         if (Math.Round(sum, 2) > component.MaxWeight)
         {
-            _sawmill.Debug($"Could not insert an item due to its weight. {itemInfo.Identifier} | item weight: {itemInfo.Weight} | repo weight: {component.CurrentWeight}");
+            _sawmill.Debug($"Could not insert an item due to its weight. {itemInfo.Identifier} | item weight: {addedWeight} | repo weight: {component.CurrentWeight}");
             return;
         }
         // inserts new item and checks for container, so its recursive
-        // this method also returns us a hashset of entities to delete, so we are sure, we are deleting needed entity
-        var toDelete = InsertToRepositoryRecursively(args.User, (uid, component), itemInfo);
+        var toDelete = InsertToRepositoryRecursively(args.User, (uid, component), itemInfo, 1, args.Used);
+        if (toDelete == null)
+            return;
+
+        // Mark as handled BEFORE deletion - prevents interaction system from continuing with deleted entity
+        args.Handled = true;
 
         // logging, saving, event raising
         _adminLogger.Add(LogType.Action, LogImpact.Low, $"Player {Name(args.User):user} inserted 1 {Name(args.Used)} into repository");
         _stalkerStorageSystem.SaveStorage(component);
         RaiseLocalEvent(args.User, new RepositoryItemInjectedEvent(args.Target, itemInfo));
 
-        // Mark as handled BEFORE deletion - prevents interaction system from continuing with deleted entity
-        args.Handled = true;
-
-        // removing by hashset we got from above
-        // i had to move it here because of references
-        if (toDelete == null)
-            return;
-
         // removing items
         RemoveItems(args.User, toDelete.Value.Item1, toDelete.Value.Item2);
-        args.Handled = true;
     }
 
     #endregion
@@ -326,12 +346,19 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
     public RepositoryItemInfo GenerateItemInfoByPrototype(string item)
     {
         // indexing prototype to get its data
-        if (!_prototypeMan.TryIndex<EntityPrototype>(item, out var proto))
+        if (!_prototypeMan.TryIndex<EntityPrototype>(item, out _))
             return new RepositoryItemInfo();
 
         var spawned = Spawn(item, MapCoordinates.Nullspace);
-
-        return GenerateItemInfo(spawned);
+        try
+        {
+            return GenerateItemInfo(spawned);
+        }
+        finally
+        {
+            if (Exists(spawned))
+                Del(spawned);
+        }
     }
     /// <summary>
     /// Generates full item info out of entityUid
@@ -355,7 +382,8 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
             return new RepositoryItemInfo();
 
         // Conversion for database type
-        var newSStorageData = _stalkerStorageSystem.ConvertToIItemStalkerStorage(item)[0];
+        var converted = _stalkerStorageSystem.ConvertToIItemStalkerStorage(item);
+        var newSStorageData = converted.Count > 0 ? converted[0] : null;
         // Identifier for items that had to be unique, items with the same identifier can be stacked.
         var newIdentifier = "";
 
@@ -423,18 +451,17 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
     /// <returns>True/False depending on result. True if increased.</returns>
     private bool AddCount(EntityUid item, ref List<RepositoryItemInfo> items)
     {
+        var converted = _stalkerStorageSystem.ConvertToIItemStalkerStorage(item);
+        if (converted.Count == 0)
+            return false;
+
+        var ident = converted[0];
+        var identifier = ident is IItemStalkerStorage itemStalker ? itemStalker.Identifier() : string.Empty;
+        if (string.IsNullOrEmpty(identifier))
+            return false;
+
         foreach (var element in items)
         {
-            // generates stalker storage data
-            var ident = _stalkerStorageSystem.ConvertToIItemStalkerStorage(item)[0];
-            var identifier = string.Empty;
-
-            // gets identifier to determine duplicates
-            if (ident is IItemStalkerStorage itemStalker)
-            {
-                identifier = itemStalker.Identifier();
-            }
-
             // sieve non-duplicates
             if (identifier != element.Identifier)
                 continue;
@@ -443,9 +470,9 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
             if (HasComp<StorageComponent>(item))
                 continue;
             element.Count++;
-            if (ident is IItemStalkerStorage stalker)
+            if (element.SStorageData is IItemStalkerStorage stalker)
             {
-                stalker.CountVendingMachine++;
+                stalker.CountVendingMachine = (uint)element.Count;
             }
             return true;
         }
@@ -464,20 +491,30 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
     /// <param name="amount">Amount of items to eject</param>
     private void EjectItems(EntityUid repository, RepositoryItemInfo item, int amount = 1)
     {
+        if (amount <= 0)
+            return;
+
         // get transform of repository to determine coordinates to spawn items
         var xform = Transform(repository);
         if (!TryComp<StalkerRepositoryComponent>(repository, out var repoComp))
             return;
+
+        if (!_prototypeMan.HasIndex<EntityPrototype>(item.ProductEntity))
+        {
+            _sawmill.Error($"Cannot eject unknown prototype '{item.ProductEntity}' from repository.");
+            return;
+        }
+
         // loop while we are not ejected all items
-        while (amount != 0)
+        while (amount > 0)
         {
             // spawn and reduce weight
             var spawned = Spawn(item.ProductEntity, xform.Coordinates);
-            repoComp.CurrentWeight -= item.Weight;
+            repoComp.CurrentWeight = Math.Max(0f, repoComp.CurrentWeight - item.Weight);
             if (item.SStorageData is IItemStalkerStorage iss)
             {
                 // call spawnedItem method to restore data inside all components of that item
-                _stalkerStorageSystem.SpawnedItem(spawned,iss);
+                _stalkerStorageSystem.SpawnedItem(spawned, iss);
             }
             else
             {
@@ -535,21 +572,25 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
     /// <param name="toRemove">Hashset of entities to delete</param>
     private void RemoveItems(EntityUid player, EntityUid uid, int amount)
     {
-        if (amount - 1 == 0)
-        {
-            Del(uid);
+        if (amount <= 0)
             return;
-        }
 
         var itemId = GenerateIdentifier(uid);
-        Del(uid);
+        if (Exists(uid) && !TerminatingOrDeleted(uid))
+            Del(uid);
         amount--;
+
+        if (amount <= 0)
+            return;
 
         var items = GetRecursiveContainerElements(player);
         foreach (var item in items)
         {
-            if (amount == 0)
+            if (amount <= 0)
                 return;
+
+            if (TerminatingOrDeleted(item))
+                continue;
 
             var identifier = GenerateIdentifier(item);
             if (identifier != itemId)
@@ -643,50 +684,53 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
     /// <param name="amount">Amount of such items to insert</param>
     /// <returns>Hashset of inserted items, so you can delete them later</returns>
     private (EntityUid, int)? InsertToRepositoryRecursively(EntityUid user, Entity<StalkerRepositoryComponent> entity,
-        RepositoryItemInfo toInsertItem, int amount = 1)
+        RepositoryItemInfo toInsertItem, int amount = 1, EntityUid? explicitItem = null)
     {
-        var allowInsert = true;
-        // little hack to not iterate through player items to find needed
-        EntityUid? playerItem;
-        switch (toInsertItem.Entities)
+        if (amount <= 0)
+            return null;
+
+        // Resolve only from the caller's inventory (or explicit server-validated EntityUid).
+        EntityUid? playerItem = explicitItem;
+        if (playerItem == null)
         {
-            case null:
-            {
-                var playerItems = GetRecursiveContainerElements(user);
-                playerItem = GetFirstItem(playerItems, toInsertItem.Identifier);
-                break;
-            }
-            default:
-                playerItem = GetEntity(toInsertItem.Entities.First(u => GenerateIdentifier(GetEntity(u)) == toInsertItem.Identifier));
-                break;
+            var playerItems = GetRecursiveContainerElements(user);
+            playerItem = GetFirstItem(playerItems, toInsertItem.Identifier);
         }
 
-        if (playerItem == null)
+        if (playerItem == null || TerminatingOrDeleted(playerItem.Value))
             return null;
-        // if we dont have containerManager we don't need to insert it recursively
+
+        if (HasComp<UnremoveableComponent>(playerItem.Value) ||
+            HasComp<SelfUnremovableClothingComponent>(playerItem.Value))
+            return null;
+
         if (!TryComp<ContainerManagerComponent>(playerItem, out var containerMan))
         {
-            allowInsert = CheckForWhitelist(entity, toInsertItem);
-            if (!allowInsert)
+            if (!CanStoreItem(entity, playerItem.Value))
                 return null;
             InsertIntoRepository(entity, toInsertItem, amount);
             DropDependencies(user, playerItem.Value);
             return (playerItem.Value, amount);
         }
-        // so we have contManComp, get all elements inside main entity
-        var elements = GetRecursiveContainerElements(playerItem.Value);
 
-        bool allowInsertRecursively = true;
+        // Only allow inserting one container at a time to avoid duplicating nested items.
+        if (amount != 1)
+            return null;
+
+        if (!CanStoreItem(entity, playerItem.Value))
+            return null;
+
         var items = new List<EntityUid>();
 
         foreach (var container in containerMan.Containers)
         {
-            if (container.Key == "toggleable-clothing") // We don't need to add something from this container
+            if (container.Key == "toggleable-clothing" || container.Key.StartsWith("solution@")) // We don't need to add something from this container
                 continue;
             foreach (var item in container.Value.ContainedEntities)
             {
-                allowInsertRecursively = CheckForWhitelist(entity, GenerateItemInfo(item));
-                elements.Remove(item);
+                if (TerminatingOrDeleted(item))
+                    continue;
+
                 // another large blacklist
                 if (HasComp<SolutionComponent>(item) || // Do not insert solutions
                     HasComp<InstantActionComponent>(item) || // Do not insert actions
@@ -700,33 +744,29 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
             }
         }
 
-        if (allowInsertRecursively)
+        foreach (var item in items.Where(i => Exists(i) && !TerminatingOrDeleted(i)))
         {
-            foreach (var item in items.Where(Exists))
+            if (!CanStoreItem(entity, item))
+                continue;
+
+            var childInfo = GenerateItemInfo(item);
+            if (string.IsNullOrEmpty(childInfo.Identifier))
+                continue;
+
+            if (TryComp<ContainerManagerComponent>(item, out _))
             {
-                // checking for inner entities contMan, if it is, call recursively, else just insert
-                if (TryComp<ContainerManagerComponent>(item, out _))
-                {
-                    InsertToRepositoryRecursively(user, entity, GenerateItemInfo(item), amount);
-                }
-                else
-                {
-                    allowInsert = CheckForWhitelist(entity, toInsertItem);
-                    if (!allowInsert)
-                        continue;
-                    InsertIntoRepository(entity, GenerateItemInfo(item), amount);
-                }
+                InsertToRepositoryRecursively(user, entity, childInfo, 1, item);
+            }
+            else
+            {
+                InsertIntoRepository(entity, childInfo, 1);
             }
         }
 
-        // inserting main entity, adding to deleting hashset
-        allowInsert = CheckForWhitelist(entity, toInsertItem);
-        if (!allowInsert)
-            return null;
-        InsertIntoRepository(entity, toInsertItem, amount);
+        InsertIntoRepository(entity, toInsertItem, 1);
         // dropping dependent items
         DropDependencies(user, playerItem.Value);
-        return (playerItem.Value, amount);
+        return (playerItem.Value, 1);
     }
     /// <summary>
     /// Method to drop dependent items, like gun in back slot, but we inserted our coat into repository, so we need to drop the gun
@@ -749,14 +789,14 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
             if (_inventory.TryGetSlotContainer(user, "pocket1", out var slotCont, out var _) &&
                 _inventory.TryGetSlotContainer(user, "pocket2", out var slotCont2, out _))
             {
-                foreach (var item in slotCont.ContainedEntities)
+                foreach (var item in slotCont.ContainedEntities.ToArray())
                 {
                     if(!_container.TryGetContainingContainer(user, item, out var container))
                         return;
                     _container.Remove(item, container);
                     _xforms.DropNextTo(user, item);
                 }
-                foreach (var item in slotCont2.ContainedEntities)
+                foreach (var item in slotCont2.ContainedEntities.ToArray())
                 {
                     if(!_container.TryGetContainingContainer(user, item, out var container))
                         return;
@@ -778,7 +818,7 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
 
             if (!_inventory.TryGetSlotContainer(user, "suitstorage", out var slotCont, out _))
                 return;
-            foreach (var item in slotCont.ContainedEntities)
+            foreach (var item in slotCont.ContainedEntities.ToArray())
             {
                 if(!_container.TryGetContainingContainer(user, item, out var container))
                     return;
@@ -837,39 +877,41 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
         // get any repoInfo if it exists with our identifier
         var repoItem = GetFirstItem(entity.Comp.ContainedItems, toInsertItem.Identifier);
 
+        var countDelta = amount ?? toInsertItem.Count;
         // if not null -> increase count, update storage data and return
         if (repoItem != null)
         {
-            repoItem.Count += amount ?? toInsertItem.Count;
+            repoItem.Count += countDelta;
             repoItem.UserItem = false;
-            entity.Comp.CurrentWeight += toInsertItem.Weight * amount ?? toInsertItem.Count;
+            entity.Comp.CurrentWeight += toInsertItem.Weight * countDelta;
             if (repoItem.SStorageData is IItemStalkerStorage stalker)
             {
-                stalker.CountVendingMachine += amount == null ? (uint) toInsertItem.Count : (uint) amount;
+                stalker.CountVendingMachine = (uint)Math.Max(0, repoItem.Count);
                 repoItem.SStorageData = stalker;
             }
             return;
         }
         // if null, add new one with our amount and create new storage data
         toInsertItem.UserItem = false;
-        toInsertItem.Count = amount ?? toInsertItem.Count;
+        toInsertItem.Count = countDelta;
         if (toInsertItem.SStorageData is IItemStalkerStorage stalkerItem)
         {
-            stalkerItem.CountVendingMachine = amount == null ? (uint) toInsertItem.Count : (uint) amount;
+            stalkerItem.CountVendingMachine = (uint)Math.Max(0, toInsertItem.Count);
             // when inserting with OnInteract for some reason ReagentQuantity will got cleaned up after RemoveItems
             // here we're creating copies
-            if (stalkerItem is SolutionItemStalker solutionItem)
+            if (stalkerItem is SolutionItemStalker solutionItem && solutionItem.Contents != null)
             {
                 var newContents = new Dictionary<string, List<Shared.Chemistry.Reagent.ReagentQuantity>>();
                 foreach (var kvp in solutionItem.Contents)
                 {
-                    newContents[kvp.Key] = kvp.Value.Select(reagent => _serializationManager.CreateCopy(reagent)).ToList();
+                    newContents[kvp.Key] = (kvp.Value ?? new List<Shared.Chemistry.Reagent.ReagentQuantity>())
+                        .Select(reagent => _serializationManager.CreateCopy(reagent)).ToList();
                 }
                 solutionItem.Contents = newContents;
             }
         }
         entity.Comp.ContainedItems.Add(toInsertItem);
-        entity.Comp.CurrentWeight += toInsertItem.Weight * amount ?? toInsertItem.Count;
+        entity.Comp.CurrentWeight += toInsertItem.Weight * countDelta;
     }
     /// <summary>
     /// Used in <see cref="StalkerStorageSystem"/>, idk why
@@ -879,30 +921,31 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
     /// <param name="amount">Amount of items to insert</param>
     public void InsertToRepo(Entity<StalkerRepositoryComponent> entity, RepositoryItemInfo toInsertItem, int? amount = null)
     {
+        var countDelta = amount ?? toInsertItem.Count;
         var repoItem = GetFirstItem(entity.Comp.ContainedItems, toInsertItem.Identifier);
 
         if (repoItem != null)
         {
-            repoItem.Count += amount ?? toInsertItem.Count;
+            repoItem.Count += countDelta;
             repoItem.UserItem = false;
-            entity.Comp.CurrentWeight += toInsertItem.Weight * amount ?? toInsertItem.Count;
-            if (toInsertItem.SStorageData is IItemStalkerStorage stalker)
+            entity.Comp.CurrentWeight += toInsertItem.Weight * countDelta;
+            if (repoItem.SStorageData is IItemStalkerStorage stalker)
             {
-                stalker.CountVendingMachine = amount == null ? (uint) toInsertItem.Count : (uint) amount;
-                toInsertItem.SStorageData = stalker;
+                stalker.CountVendingMachine = (uint)Math.Max(0, repoItem.Count);
+                repoItem.SStorageData = stalker;
             }
             return;
         }
 
         toInsertItem.UserItem = false;
-        toInsertItem.Count = amount ?? toInsertItem.Count;
+        toInsertItem.Count = countDelta;
         if (toInsertItem.SStorageData is IItemStalkerStorage stalkerItem)
         {
-            stalkerItem.CountVendingMachine = amount == null ? (uint) toInsertItem.Count : (uint) amount;
+            stalkerItem.CountVendingMachine = (uint)Math.Max(0, toInsertItem.Count);
             toInsertItem.SStorageData = stalkerItem;
         }
         entity.Comp.ContainedItems.Add(toInsertItem);
-        entity.Comp.CurrentWeight += toInsertItem.Weight * amount ?? toInsertItem.Count;
+        entity.Comp.CurrentWeight += toInsertItem.Weight * countDelta;
     }
 
     #endregion
@@ -919,7 +962,7 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
             return 0;
 
         // get all elements in given range, we don't care what are them, we just need to delete certain amount
-        var range = toRemove.GetRange(0, amount);
+        var range = toRemove.GetRange(0, Math.Clamp(amount, 0, toRemove.Count));
         var removedCount = 0;
         foreach (var item in range)
         {
@@ -962,8 +1005,8 @@ public sealed partial class StalkerRepositorySystem : EntitySystem
     /// <returns>Identifier in string</returns>
     private string GenerateIdentifier(EntityUid item)
     {
-        var newSStorageData = _stalkerStorageSystem.ConvertToIItemStalkerStorage(item)[0];
-        if (newSStorageData is IItemStalkerStorage iss)
+        var converted = _stalkerStorageSystem.ConvertToIItemStalkerStorage(item);
+        if (converted.Count > 0 && converted[0] is IItemStalkerStorage iss)
         {
             return iss.Identifier();
         }

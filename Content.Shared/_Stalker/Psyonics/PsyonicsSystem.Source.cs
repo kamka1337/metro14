@@ -32,11 +32,14 @@ public sealed partial class PsyonicsSystem : EntitySystem
 
     private void Absorb(Entity<PsyonicsAbsorbableComponent> absorbable, Entity<PsyonicsComponent> psionics)
     {
+        if (TerminatingOrDeleted(absorbable))
+            return;
+
         if (_net.IsServer)
             _popup.PopupEntity(Loc.GetString(absorbable.Comp.VerbPopup, ("user", Identity.Entity(psionics, EntityManager))), psionics, PopupType.Large);
 
         RegenPsy(psionics, absorbable.Comp.PsyRecovery);
-        if (!absorbable.Comp.IsPersistent)
+        if (_net.IsServer && !absorbable.Comp.IsPersistent)
             Del(absorbable);
     }
 }

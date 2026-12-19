@@ -17,6 +17,6 @@ namespace Content.Shared.Damage.Prototypes
         public string ID { get; private set; } = default!;
 
         [DataField("class")]
-        public int Class;
+        public int? Class;
     }
 }

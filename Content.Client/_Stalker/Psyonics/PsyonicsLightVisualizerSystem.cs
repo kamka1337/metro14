@@ -83,12 +83,15 @@ public sealed partial class PsyonicsLightVisualizerSystem : VisualizerSystem<Psy
 
         sprite.LayerSetState(index, component.State);
 
-        component.LightEntity ??= Spawn(null, new EntityCoordinates(uid, default));
+        if (component.LightEntity == null || TerminatingOrDeleted(component.LightEntity.Value))
+            component.LightEntity = Spawn(null, new EntityCoordinates(uid, default));
         var light = EnsureComp<PointLightComponent>(component.LightEntity.Value);
 
+        var radius = float.IsFinite(component.LightRadius) ? Math.Max(1.5f, component.LightRadius) : 1.5f;
+        var energy = float.IsFinite(component.LightEnergy) ? Math.Max(1f, component.LightEnergy) : 1f;
         _lights.SetColor(component.LightEntity.Value, component.LightColor, light);
-        _lights.SetRadius(component.LightEntity.Value, Math.Clamp(component.LightRadius, 1.5f, 1.5f + component.LightRadius), light);
-        _lights.SetEnergy(component.LightEntity.Value, Math.Clamp(component.LightEnergy, 1f, 1f + component.LightEnergy), light);
+        _lights.SetRadius(component.LightEntity.Value, radius, light);
+        _lights.SetEnergy(component.LightEntity.Value, energy, light);
 
     }
 }

@@ -1,7 +1,11 @@
+using System.Linq;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.EntityTable;
+using Content.Shared.Mind.Components;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Storage;
 using Content.Shared.Storage.Components;
+using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Stalker.Storage;
@@ -37,6 +41,7 @@ public sealed partial class STTimedStorageRefillSystem : EntitySystem
         base.Update(frameTime);
 
         var curTime = _timing.CurTime;
+        var minInterval = TimeSpan.FromSeconds(1);
         var query = EntityQueryEnumerator<STTimedStorageRefillComponent>();
         while (query.MoveNext(out var uid, out var refill))
         {
@@ -46,7 +51,8 @@ public sealed partial class STTimedStorageRefillSystem : EntitySystem
             if (refill.NextRefill > curTime)
                 continue;
 
-            refill.NextRefill = curTime + refill.Interval;
+            var interval = refill.Interval < minInterval ? minInterval : refill.Interval;
+            refill.NextRefill = curTime + interval;
             Refill((uid, refill));
         }
     }
@@ -57,10 +63,16 @@ public sealed partial class STTimedStorageRefillSystem : EntitySystem
         {
             if (ent.Comp.ClearBeforeRefill)
             {
-                var contained = storage.Container.ContainedEntities;
-                for (var i = contained.Count - 1; i >= 0; i--)
+                var contained = storage.Container.ContainedEntities.ToArray();
+                foreach (var item in contained)
                 {
-                    Del(contained[i]);
+                    if (!TerminatingOrDeleted(item) &&
+                        !HasComp<ActorComponent>(item) &&
+                        !HasComp<MindContainerComponent>(item) &&
+                        !HasComp<MobStateComponent>(item))
+                    {
+                        Del(item);
+                    }
                 }
             }
 
@@ -79,10 +91,16 @@ public sealed partial class STTimedStorageRefillSystem : EntitySystem
         {
             if (ent.Comp.ClearBeforeRefill)
             {
-                var contained = entityStorage.Contents.ContainedEntities;
-                for (var i = contained.Count - 1; i >= 0; i--)
+                var contained = entityStorage.Contents.ContainedEntities.ToArray();
+                foreach (var item in contained)
                 {
-                    Del(contained[i]);
+                    if (!TerminatingOrDeleted(item) &&
+                        !HasComp<ActorComponent>(item) &&
+                        !HasComp<MindContainerComponent>(item) &&
+                        !HasComp<MobStateComponent>(item))
+                    {
+                        Del(item);
+                    }
                 }
             }
 

@@ -22,12 +22,12 @@ public sealed partial class PsyonicsActionDizzySystem : BasePsyonicsActionSystem
 
         _dizzy.TryApplyDizziness(args.Target, (float)entity.Comp.Duration.TotalSeconds);
 
-        if (entity.Comp.Damage is null)
-            return;
-        if (!TryComp<DamageableComponent>(args.Target, out var damageable))
-            return;
+        if (entity.Comp.Damage is not null && TryComp<DamageableComponent>(args.Target, out _))
+        {
+            _damageable.TryChangeDamage(args.Target, entity.Comp.Damage);
+        }
 
-        _damageable.TryChangeDamage(args.Target, entity.Comp.Damage);
+        args.Handled = true;
 
         // Stalker-TODO: This solution is temporary. Remove this after proper fix in systems
         // Stalker-Temporary-Fix-Start
@@ -40,11 +40,11 @@ public sealed partial class PsyonicsActionDizzySystem : BasePsyonicsActionSystem
                 continue;
 
             if (!TryComp(action, out MetaDataComponent? metaData))
-                return;
+                continue;
 
             var actionProto = metaData.EntityPrototype?.ID ?? string.Empty;
 
-            if (actionProto != entity.Comp.ActionId || actionProto != entity.Comp.MutantActionId)
+            if (actionProto != entity.Comp.ActionId && actionProto != entity.Comp.MutantActionId)
                 continue;
 
             if (_actions.IsCooldownActive(actionComp, _timing.CurTime))

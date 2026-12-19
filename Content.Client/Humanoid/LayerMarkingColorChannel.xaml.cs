@@ -41,9 +41,14 @@ public sealed partial class LayerMarkingColorChannel : BoxContainer
         };
     }
 
+    private GridContainer? _paletteGrid;
+
     public void SetNaturalHairPaletteOnly()
     {
         ColorSliders.Visible = false;
+
+        if (_paletteGrid != null)
+            return;
 
         var grid = new GridContainer
         {
@@ -73,6 +78,7 @@ public sealed partial class LayerMarkingColorChannel : BoxContainer
             grid.AddChild(swatch);
         }
 
+        _paletteGrid = grid;
         AddChild(grid);
     }
 
@@ -83,7 +89,7 @@ public sealed partial class LayerMarkingColorChannel : BoxContainer
 
     public void SetColor(Color color)
     {
-        _paletteColor = color;
         ColorSliders.Color = color;
+        _paletteColor = color;
     }
 }

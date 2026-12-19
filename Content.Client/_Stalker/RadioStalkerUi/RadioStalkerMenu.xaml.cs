@@ -22,12 +22,14 @@ public sealed partial class RadioStalkerMenu : FancyWindow
         MicButton.OnPressed += args =>
         {
             OnMicPressed?.Invoke(args.Button.Pressed);
-            SpeakerButton.Pressed = false;
+            if (args.Button.Pressed)
+                SpeakerButton.Pressed = false;
         };
         SpeakerButton.OnPressed += args =>
         {
             OnSpeakerPressed?.Invoke(args.Button.Pressed);
-            MicButton.Pressed = false;
+            if (args.Button.Pressed)
+                MicButton.Pressed = false;
         };
         ChannelInput.OnTextEntered += args => InputTextEntered?.Invoke(args.Text);
     }
@@ -36,6 +38,7 @@ public sealed partial class RadioStalkerMenu : FancyWindow
     {
         MicButton.Pressed = state.MicEnabled;
         SpeakerButton.Pressed = state.SpeakerEnabled;
-        ChannelInput.Text = state.CurrentFrequency ?? string.Empty;
+        if (!ChannelInput.HasKeyboardFocus())
+            ChannelInput.Text = state.CurrentFrequency ?? string.Empty;
     }
 }

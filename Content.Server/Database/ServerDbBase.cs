@@ -1569,7 +1569,9 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         {
             await using var db = await GetDb();
 
-            var record = await db.DbContext.Stalkers.SingleOrDefaultAsync(s => s.Login == login);
+            var record = await db.DbContext.Stalkers
+                .OrderByDescending(s => s.Id)
+                .FirstOrDefaultAsync(s => s.Login == login);
 
             return record?.Storage;
         }
@@ -1578,13 +1580,24 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         {
             await using var db = await GetDb();
 
-            var record = await db.DbContext.Stalkers.SingleOrDefaultAsync(s => s.Login == login);
-            if (record is null)
+            var records = await db.DbContext.Stalkers
+                .Where(s => s.Login == login)
+                .OrderByDescending(s => s.Id)
+                .ToListAsync();
+
+            if (records.Count == 0)
             {
-                db.DbContext.Stalkers.Add(record = new Stalker(jsonItems, login));
+                db.DbContext.Stalkers.Add(new Stalker(jsonItems, login));
+            }
+            else
+            {
+                records[0].Storage = jsonItems;
+                for (var i = 1; i < records.Count; i++)
+                {
+                    db.DbContext.Stalkers.Remove(records[i]);
+                }
             }
 
-            record.Storage = jsonItems;
             await db.DbContext.SaveChangesAsync();
         }
 

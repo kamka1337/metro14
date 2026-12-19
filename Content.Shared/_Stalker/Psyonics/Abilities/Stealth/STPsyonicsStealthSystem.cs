@@ -1,10 +1,12 @@
 ﻿using Content.Shared._Stalker.Invisibility;
 using Content.Shared.Actions;
+using Robust.Shared.Network;
 
 namespace Content.Shared._Stalker.Psyonics.Abilities.Stealth;
 
 public sealed partial class STPsyonicsStealthSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
 
     public override void Initialize()
@@ -18,13 +20,18 @@ public sealed partial class STPsyonicsStealthSystem : EntitySystem
 
     private void OnStartup(Entity<STPsyonicsStealthComponent> entity, ref ComponentStartup args)
     {
+        if (!_net.IsServer)
+            return;
+
         entity.Comp.Action = _actions.AddAction(entity, entity.Comp.ActionId);
         Dirty(entity);
     }
 
     private void OnShutdown(Entity<STPsyonicsStealthComponent> entity, ref ComponentShutdown args)
     {
-        if (entity.Comp.Action is null)
+        RemCompDeferred<STInvisibleComponent>(entity);
+
+        if (!_net.IsServer || entity.Comp.Action is null)
             return;
 
         _actions.RemoveAction(entity.Owner, entity.Comp.Action.Value);

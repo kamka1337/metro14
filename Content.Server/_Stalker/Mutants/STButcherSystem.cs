@@ -70,6 +70,9 @@ public sealed partial class STButcherSystem : EntitySystem
         if (args.Handled || args.Cancelled)
             return;
 
+        if (!TryComp<MobStateComponent>(ent, out var mobState) || mobState.CurrentState != MobState.Dead)
+            return;
+
         args.Handled = true;
 
         if (args.Used is { } used && TryComp<ToolComponent>(used, out var tool) && tool.UseSound != null)

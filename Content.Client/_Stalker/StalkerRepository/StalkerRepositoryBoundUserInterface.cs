@@ -11,6 +11,7 @@ public sealed class StalkerRepositoryBoundUserInterface : BoundUserInterface
 {
     [ViewVariables]
     private StalkerRepositoryMenu? _menu;
+    private bool _disposed;
 
     public StalkerRepositoryBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -27,11 +28,13 @@ public sealed class StalkerRepositoryBoundUserInterface : BoundUserInterface
 
         _menu.RepositoryButtonPutPressed += (item, count) =>
         {
-            SendMessage(new RepositoryInjectFromUserMessage(item, count));
+            if (count > 0)
+                SendMessage(new RepositoryInjectFromUserMessage(item.Identifier, count));
         };
         _menu.RepositoryButtonGetPressed += (item, count) =>
         {
-            SendMessage(new RepositoryEjectMessage(item, count));
+            if (count > 0)
+                SendMessage(new RepositoryEjectMessage(item.Identifier, count));
         };
     }
 
@@ -39,17 +42,22 @@ public sealed class StalkerRepositoryBoundUserInterface : BoundUserInterface
     {
         base.UpdateState(state);
 
+        if (_disposed)
+            return;
+
         if (_menu == null || _menu.Disposed)
         {
             _menu = new StalkerRepositoryMenu();
             _menu.OnClose += Close;
             _menu.RepositoryButtonPutPressed += (item, count) =>
             {
-                SendMessage(new RepositoryInjectFromUserMessage(item, count));
+                if (count > 0)
+                    SendMessage(new RepositoryInjectFromUserMessage(item.Identifier, count));
             };
             _menu.RepositoryButtonGetPressed += (item, count) =>
             {
-                SendMessage(new RepositoryEjectMessage(item, count));
+                if (count > 0)
+                    SendMessage(new RepositoryEjectMessage(item.Identifier, count));
             };
         }
 
@@ -73,8 +81,14 @@ public sealed class StalkerRepositoryBoundUserInterface : BoundUserInterface
         if (!disposing)
             return;
 
-        _menu?.Close();
-        _menu?.Dispose();
+        _disposed = true;
+        if (_menu != null)
+        {
+            _menu.OnClose -= Close;
+            _menu.Close();
+            _menu.Dispose();
+            _menu = null;
+        }
     }
 }
 
