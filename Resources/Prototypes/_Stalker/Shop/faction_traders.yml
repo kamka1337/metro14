@@ -453,7 +453,7 @@
       priority: 14
     - productEntity: MetroClothingHeadGrayAssaultHelmet
       category: STShopArmor
-      price: 120
+      price: 55
       priority: 15
     - productEntity: MetroClothingOuterBronyaT3
       category: STShopArmor
