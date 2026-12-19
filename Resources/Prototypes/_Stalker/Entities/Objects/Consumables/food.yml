@@ -51,7 +51,7 @@
       state: icon
 
 - type: entity
-  parent: BaseItem
+  parent: FoodBreadPlain
   id: STFoodBreadPlain
   name: буханка хлеба
   description: Свежая буханка серого хлеба из подземных пекарен. Простая, но сытная еда.
@@ -64,7 +64,7 @@
       state: plain
 
 - type: entity
-  parent: BaseItem
+  parent: FoodTinMRE
   id: STFoodCannedMeat
   name: мясная консерва
   description: Жестяная банка тушёнки. Хорошо хранится и отлично утоляет голод в дороге.
