@@ -10,12 +10,14 @@
     state: matras
     noRot: true
   - type: HealOnBuckle
+    healTime: 1
+    sleepMultiplier: 1
     damage:
       groups:
-        Brute: -0.8
-        Burn: -0.8
-        Airloss: -0.8
-        Toxin: -0.8
+        Brute: -2
+        Burn: -2
+        Airloss: -2
+        Toxin: -2
 
 - type: entity
   parent: STMatrassBedBase

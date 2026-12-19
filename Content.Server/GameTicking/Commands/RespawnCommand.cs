@@ -1,6 +1,8 @@
 using System.Linq;
 using Content.Server.Administration;
+using Content.Server.Administration.Managers;
 using Content.Server.Mind;
+using Content.Shared.Administration;
 using Content.Shared.Players;
 using Robust.Server.Player;
 using Robust.Shared.Console;
@@ -8,8 +10,10 @@ using Robust.Shared.Network;
 
 namespace Content.Server.GameTicking.Commands
 {
+    [AnyCommand]
     sealed partial class RespawnCommand : LocalizedEntityCommands
     {
+        [Dependency] private IAdminManager _adminManager = default!;
         [Dependency] private IPlayerManager _player = default!;
         [Dependency] private IPlayerLocator _locator = default!;
         [Dependency] private ServerGameTicker _gameTicker = default!;
@@ -39,6 +43,12 @@ namespace Content.Server.GameTicking.Commands
             }
             else
             {
+                if (player != null && !_adminManager.HasAdminFlag(player, AdminFlags.Admin))
+                {
+                    shell.WriteError(Loc.GetString("cmd-respawn-invalid-args"));
+                    return;
+                }
+
                 var located = await _locator.LookupIdByNameOrIdAsync(args[0]);
 
                 if (located == null)

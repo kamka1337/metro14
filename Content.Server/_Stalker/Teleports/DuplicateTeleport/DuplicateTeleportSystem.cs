@@ -27,8 +27,10 @@ public sealed partial class DuplicateTeleportSystem : SharedTeleportSystem
     [Dependency] private StalkerStorageSystem _stalkerStorageSystem = default!;
     [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
     [Dependency] private StalkerPortalSystem _stalkerPortals = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
-    private static readonly TimeSpan StashPortalCooldownTime = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan StashPortalCooldownTime = TimeSpan.FromSeconds(1.5);
+    private readonly Dictionary<EntityUid, TimeSpan> _portalCooldowns = new();
     private ISawmill _sawmill = default!;
     private Dictionary<string, EntityUid> ArenaMap { get; } = new();
     private Dictionary<string, EntityUid?> ArenaGrid { get; } = new();
@@ -45,28 +47,34 @@ public sealed partial class DuplicateTeleportSystem : SharedTeleportSystem
     {
         ArenaMap.Clear();
         ArenaGrid.Clear();
+        _portalCooldowns.Clear();
     }
     private void OnCollide(Entity<DuplicateTeleportComponent> entity, ref StartCollideEvent args)
     {
         var subject = args.OtherEntity;
         var portalEnt = args.OurEntity;
 
-        if (HasComp<PortalTimeoutComponent>(subject))
+        if (!TryComp<ActorComponent>(subject, out var actor))
             return;
 
-        if (!TryComp<ActorComponent>(subject, out var actor))
+        var curTime = _timing.CurTime;
+        if (_portalCooldowns.TryGetValue(subject, out var nextAllowed) && curTime < nextAllowed)
             return;
 
         if (!_accessReaderSystem.IsAllowed(subject, portalEnt))
             return;
 
+        var (mapUid, gridUid) = StalkerAssertArenaLoaded(actor.PlayerSession.Name, actor.PlayerSession.UserId, entity.Comp, entity);
+        if (!mapUid.IsValid())
+            return;
+
+        _portalCooldowns[subject] = curTime + StashPortalCooldownTime;
+
+        RemComp<PortalTimeoutComponent>(subject);
         var timeout = EnsureComp<PortalTimeoutComponent>(subject);
         timeout.EnteredPortal = portalEnt;
         Dirty(subject, timeout);
 
-        var (mapUid, gridUid) = StalkerAssertArenaLoaded(actor.PlayerSession.Name, actor.PlayerSession.UserId, entity.Comp, entity);
-        if (!mapUid.IsValid())
-            return;
         TeleportEntity(subject, new EntityCoordinates(gridUid ?? mapUid, Vector2.One));
     }
 

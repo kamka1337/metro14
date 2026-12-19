@@ -64,10 +64,10 @@
   - type: Door
     bumpOpen: false
     clickOpen: true
-    closeTimeOne: 0.2
-    closeTimeTwo: 0.6
-    openTimeOne: 0.6
-    openTimeTwo: 0.2
+    closeTimeOne: 0
+    closeTimeTwo: 0
+    openTimeOne: 0
+    openTimeTwo: 0
     openSound:
       path: /Audio/_Stalker/Effects/door_metal_open.ogg
     closeSound:
@@ -89,10 +89,10 @@
   - type: Door
     bumpOpen: false
     clickOpen: true
-    closeTimeOne: 0.2
-    closeTimeTwo: 0.6
-    openTimeOne: 0.6
-    openTimeTwo: 0.2
+    closeTimeOne: 0
+    closeTimeTwo: 0
+    openTimeOne: 0
+    openTimeTwo: 0
     openSound:
       path: /Audio/_Stalker/Effects/door_metal_open.ogg
     closeSound:

@@ -32,13 +32,15 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
     [Dependency] private StalkerDbSystem _stalkerDbSystem = default!;
     [Dependency] private StalkerStorageSystem _stalkerStorageSystem = default!;
     [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
-    private const float StashPortalCooldownTime = 5f;
+    private static readonly TimeSpan StashPortalCooldownTime = TimeSpan.FromSeconds(1.5);
+    private readonly Dictionary<EntityUid, TimeSpan> _portalCooldowns = new();
     private ISawmill _sawmill = default!;
 
 
     //Путь к карте сталкер арены
-    public const string ArenaMapPath = "/Maps/_StalkerMaps/PersonalStalkerArena/StalkerMap.yml";
+    public const string ArenaMapPath = "/Maps/_ST/PersonalStalkerArena/StalkerMap.yml";
     public Dictionary<NetUserId, EntityUid> ArenaMap { get; } = new();
     public Dictionary<NetUserId, EntityUid?> ArenaGrid { get; } = new();
 
@@ -64,6 +66,7 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
         StalkerArenaDataList.Clear();
         ArenaMap.Clear();
         ArenaGrid.Clear();
+        _portalCooldowns.Clear();
     }
 
     private void OnInteractStalkerPortal(EntityUid uid, StalkerPortalComponent component, GetVerbsEvent<InteractionVerb> args)
@@ -86,14 +89,10 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
         if (!TryComp(otherEntity, out ActorComponent? actor))
             return;
 
-         // Check cooldown first
-        if (TryComp<PortalTimeoutComponent>(otherEntity, out var existingTimeout))
-        {
-            if (existingTimeout.EnteredPortal != ourEntity)
-                RemCompDeferred<PortalTimeoutComponent>(otherEntity);
-            else
-                return;
-        }
+        // Check cooldown first
+        var curTime = _timing.CurTime;
+        if (_portalCooldowns.TryGetValue(otherEntity, out var nextAllowed) && curTime < nextAllowed)
+            return;
 
         // Check for access
         if (!component.AllowAll)
@@ -104,8 +103,13 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
 
         var player = actor.PlayerSession;
         var (mapUid, gridUid) = StalkerAssertArenaLoaded(player, component.PortalName, uid);
+        if (!mapUid.IsValid())
+            return;
 
-        // Set cooldown before teleport
+        _portalCooldowns[otherEntity] = curTime + StashPortalCooldownTime;
+
+        // Clear any stale timeout before setting the new one
+        RemComp<PortalTimeoutComponent>(otherEntity);
         var timeout = EnsureComp<PortalTimeoutComponent>(otherEntity);
         timeout.EnteredPortal = ourEntity;
         Dirty(otherEntity, timeout);
@@ -126,10 +130,11 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
         for (var i = StalkerArenaDataList.Count - 1; i >= 0; i--)
         {
             var data = StalkerArenaDataList[i];
-            if (data.GridId is not { } gridId || !HasComp<MapGridComponent>(gridId))
+            if (data.GridId is not { } gridId || !HasComp<MapGridComponent>(gridId) || TerminatingOrDeleted(gridId))
             {
-                if (Exists(data.MapId))
+                if (Exists(data.MapId) && !TerminatingOrDeleted(data.MapId))
                     QueueDel(data.MapId);
+                RemoveArenaFromDictionaries(data.MapId, data.GridId);
                 StalkerArenaDataList.RemoveAt(i);
                 continue;
             }
@@ -140,7 +145,22 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
                 continue;
 
             QueueDel(data.MapId);
+            RemoveArenaFromDictionaries(data.MapId, data.GridId);
             StalkerArenaDataList.RemoveAt(i);
+        }
+    }
+
+    private void RemoveArenaFromDictionaries(EntityUid mapId, EntityUid? gridId)
+    {
+        var mapKeys = ArenaMap.Where(kv => kv.Value == mapId).Select(kv => kv.Key).ToList();
+        foreach (var key in mapKeys)
+            ArenaMap.Remove(key);
+
+        if (gridId != null)
+        {
+            var gridKeys = ArenaGrid.Where(kv => kv.Value == gridId).Select(kv => kv.Key).ToList();
+            foreach (var key in gridKeys)
+                ArenaGrid.Remove(key);
         }
     }
 
@@ -178,25 +198,24 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
 
     private void HandleStalkerPortalPersonal(EntityUid uid, StalkerPortalPersonalComponent component, EntityUid otherEntity, EntityUid ourEntity)
     {
-        if (!TryComp<ActorComponent>(otherEntity, out var actor))
+        if (!TryComp<ActorComponent>(otherEntity, out _))
             return;
 
-        if (TryComp<PortalTimeoutComponent>(otherEntity, out var existingTimeout))
-        {
-            if (existingTimeout.EnteredPortal != ourEntity)
-                RemCompDeferred<PortalTimeoutComponent>(otherEntity);
-            else
-                return;
-        }
+        var curTime = _timing.CurTime;
+        if (_portalCooldowns.TryGetValue(otherEntity, out var nextAllowed) && curTime < nextAllowed)
+            return;
 
-        if (component.ReturnPortalEntity.IsValid())
-        {
-            var timeout = EnsureComp<PortalTimeoutComponent>(otherEntity);
-            timeout.EnteredPortal = ourEntity;
-            Dirty(otherEntity, timeout);
+        if (!component.ReturnPortalEntity.IsValid() || TerminatingOrDeleted(component.ReturnPortalEntity))
+            return;
 
-            TeleportEntity(otherEntity, new EntityCoordinates(component.ReturnPortalEntity, new Vector2(0, -1f)));
-        }
+        _portalCooldowns[otherEntity] = curTime + StashPortalCooldownTime;
+
+        RemComp<PortalTimeoutComponent>(otherEntity);
+        var timeout = EnsureComp<PortalTimeoutComponent>(otherEntity);
+        timeout.EnteredPortal = ourEntity;
+        Dirty(otherEntity, timeout);
+
+        TeleportEntity(otherEntity, new EntityCoordinates(component.ReturnPortalEntity, new Vector2(0, -1f)));
     }
 
 
@@ -303,8 +322,10 @@ public sealed partial class StalkerPortalSystem : SharedTeleportSystem
             if (data.Login != inputLogin)
                 continue;
 
-            if (!Exists(data.MapId) || (data.GridId != null && !Exists(data.GridId.Value)))
+            if (!Exists(data.MapId) || TerminatingOrDeleted(data.MapId) ||
+                (data.GridId != null && (!Exists(data.GridId.Value) || TerminatingOrDeleted(data.GridId.Value))))
             {
+                RemoveArenaFromDictionaries(data.MapId, data.GridId);
                 StalkerArenaDataList.RemoveAt(i);
                 return false;
             }

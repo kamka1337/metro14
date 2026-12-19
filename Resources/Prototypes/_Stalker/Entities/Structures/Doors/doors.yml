@@ -27,12 +27,12 @@
       bumpOpen: false
       clickOpen: true
       canCrush: false
-      closeTimeOne: 0.2
-      closeTimeTwo: 0.6
-      openTimeOne: 0.6
-      openTimeTwo: 0.2
-      openingAnimationTime: 1.2
-      closingAnimationTime: 1.2
+      closeTimeOne: 0
+      closeTimeTwo: 0
+      openTimeOne: 0
+      openTimeTwo: 0
+      openingAnimationTime: 0
+      closingAnimationTime: 0
       openSound:
         path: /Audio/Effects/stonedoor_openclose.ogg
       closeSound:
