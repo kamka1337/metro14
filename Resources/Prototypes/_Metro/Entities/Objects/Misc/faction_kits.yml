@@ -20,6 +20,7 @@
       path: /Audio/Effects/unwrap.ogg
     items:
     - id: MetroClothingOuterBronyaT2
+    - id: MetroClothingHeadGrayAssaultHelmet
     - id: MetroClothingBeltRPSBlack
     - id: STWeaponRifleUblyudok
     - id: STMedkitAI2
@@ -53,6 +54,7 @@
       path: /Audio/Effects/unwrap.ogg
     items:
     - id: MetroKrasnayaOuterBronyaT2
+    - id: MetroKrasnayaHeadGreenHelmetT2
     - id: MetroClothingBeltRPSGreen
     - id: STWeaponRifleUblyudok
     - id: STMedkitAI2
