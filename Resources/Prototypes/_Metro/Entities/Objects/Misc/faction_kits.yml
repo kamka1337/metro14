@@ -65,3 +65,77 @@
     - id: Metro545MagUblyudokFMJ
     - id: Metro545MagUblyudokFMJ
     - id: Metro545MagUblyudokFMJ
+
+- type: entity
+  parent: BaseItem
+  id: MetroKitMetromachtT3
+  name: улучшенный набор снаряжения Метромахта
+  description: Коробка с улучшенным снаряжением Метромахта.
+  suffix: Metro
+  components:
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,3,3
+  - type: Sprite
+    sprite: _Stalker/Structures/Furniture/carton_box.rsi
+    state: kb2
+  - type: Icon
+    sprite: _Stalker/Structures/Furniture/carton_box.rsi
+    state: kb2
+  - type: SpawnItemsOnUse
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+    items:
+    - id: MetroClothingOuterBronyaT3
+    - id: MetroClothingHeadGrayAssaultHelmet
+    - id: MetroClothingBeltRPSBlack
+    - id: ClothingBackpackStalkerZaryaGreen
+    - id: STWeaponRifleAKS74
+    - id: STMedkitAI2
+    - id: STMedkitAI2
+    - id: MetroBandage
+    - id: MetroBandage
+    - id: MetroBandage
+    - id: Metro545Mag30FMJ
+    - id: Metro545Mag30FMJ
+    - id: Metro545Mag20FMJ
+    - id: Metro545Mag20FMJ
+    - id: Metro545Mag20FMJ
+
+- type: entity
+  parent: BaseItem
+  id: MetroKitRedLineT3
+  name: улучшенный набор снаряжения Красной Линии
+  description: Коробка с улучшенным снаряжением Красной Линии.
+  suffix: Metro
+  components:
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,3,3
+  - type: Sprite
+    sprite: _Stalker/Structures/Furniture/carton_box.rsi
+    state: kb2
+  - type: Icon
+    sprite: _Stalker/Structures/Furniture/carton_box.rsi
+    state: kb2
+  - type: SpawnItemsOnUse
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+    items:
+    - id: MetroKrasnayaOuterBronyaT3
+    - id: MetroKrasnayaHeadGreenHelmetT2
+    - id: MetroClothingBeltRPSGreen
+    - id: ClothingBackpackStalkerZaryaGreen
+    - id: STWeaponRifleAKS74
+    - id: STMedkitAI2
+    - id: STMedkitAI2
+    - id: MetroBandage
+    - id: MetroBandage
+    - id: MetroBandage
+    - id: Metro545Mag30FMJ
+    - id: Metro545Mag30FMJ
+    - id: Metro545Mag20FMJ
+    - id: Metro545Mag20FMJ
+    - id: Metro545Mag20FMJ

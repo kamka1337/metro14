@@ -30,6 +30,28 @@
     capacity: 30
 
 - type: entity
+  parent: 545Mag20
+  id: Metro545Mag20FMJ
+  name: магазин 5,45x39 (20) FMJ
+  description: Магазин 5,45x39 на 20 патронов, заполненный патронами 5,45 FMJ.
+  suffix: Metro
+  components:
+  - type: BallisticAmmoProvider
+    proto: STCartridge545FMJ
+    capacity: 20
+
+- type: entity
+  parent: 545Mag30
+  id: Metro545Mag30FMJ
+  name: магазин 5,45x39 (30) FMJ
+  description: Магазин 5,45x39 на 30 патронов, заполненный патронами 5,45 FMJ.
+  suffix: Metro
+  components:
+  - type: BallisticAmmoProvider
+    proto: STCartridge545FMJ
+    capacity: 30
+
+- type: entity
   parent: STWeaponRifleUblyudok
   id: MetroWeaponRifleUblyudokFMJ
   name: Ублюдок
