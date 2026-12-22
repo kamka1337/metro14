@@ -166,8 +166,8 @@
 - type: entity
   parent: ClothingMaskGas
   id: STMaskBalaclavaOlive
-  name: оливковая балаклава
-  description: Плотная балаклава защитного цвета.
+  name: чёрная трёхдырчатая балаклава
+  description: Плотная чёрная балаклава с тремя прорезями.
   suffix: ST
   components:
     - type: Sprite
