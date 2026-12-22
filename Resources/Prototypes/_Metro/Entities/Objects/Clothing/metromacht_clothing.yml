@@ -177,7 +177,7 @@
 # === ГОЛОВНЫЕ УБОРЫ И ШЛЕМЫ (HEAD) ===
 
 - type: entity
-  parent: MetroClothingHeadHelmetT3Base
+  parent: MetroClothingHeadHelmetT2Base
   id: MetroClothingHeadGrayAssaultHelmet
   name: серый штурмовой шлем 
   description: Закрытый штурмовой шлем серого цвета
