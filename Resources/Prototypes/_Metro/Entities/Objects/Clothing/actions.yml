@@ -1,0 +1,19 @@
+- type: entity
+  parent: BaseAction
+  id: ActionMetroToggleVisor
+  name: Забрало
+  description: Поднять или опустить забрало шлема.
+  components:
+  - type: Action
+    useDelay: 0.3
+    itemIconStyle: BigItem
+    checkCanInteract: false
+    checkConsciousness: false
+    icon:
+      sprite: _Metro/Objects/Clothing/Head/krasnaya_altyn_t3.rsi
+      state: icon
+    iconOn:
+      sprite: _Metro/Objects/Clothing/Head/krasnaya_altyn_t3.rsi
+      state: icon-up
+  - type: InstantAction
+    event: !type:MetroToggleVisorEvent

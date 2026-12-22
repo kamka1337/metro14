@@ -804,7 +804,7 @@
 
 - type: entity
   parent: PosterBaseStalker
-  id: PosterReich
+  id: PosterMacht
   name: "Флаг Метромахта"
   description: "Флаг Метромахта."
   suffix: Metro, Mapping
@@ -812,5 +812,5 @@
   - type: Sprite
     drawdepth: OverMobs
     sprite: _Stalker/Structures/Wallmounts/metro.rsi
-    state: reich
+    state: macht
     snapCardinals: true

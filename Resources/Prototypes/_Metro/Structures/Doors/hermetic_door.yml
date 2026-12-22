@@ -65,6 +65,7 @@
     - Toggle
     - Open
     - Close
+  - type: MetroBreachableDoor
 
 - type: entity
   id: MetroHermeticDoorButton

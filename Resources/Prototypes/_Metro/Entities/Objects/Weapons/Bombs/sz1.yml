@@ -1,0 +1,34 @@
+- type: entity
+  name: Сосредоточенный заряд СЗ-1
+  description: Инженерный сосредоточенный заряд для подрыва гермозатворов и укреплений. Таймер 30 секунд, радиус поражения около 4 метров. Можно активировать на полу или закрепить на гермозатворе.
+  parent: BasePlasticExplosive
+  id: StalkerBombC3
+  suffix: Metro, Бомба
+  components:
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,1,1
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Bombs/C3.rsi
+    state: icon
+    layers:
+    - state: icon
+      map: ["base"]
+      scale: 0.7, 0.7
+  - type: TimerTrigger
+    keysIn:
+    - trigger
+    - stuck
+    delay: 30
+    delayOptions: [30]
+    initialBeepDelay: 0
+    beepSound: /Audio/Machines/Nuke/general_beep.ogg
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 20
+    intensitySlope: 4
+    totalIntensity: 320
+    canCreateVacuum: false
+  - type: MetroBreachCharge
+    breachRadius: 1.6

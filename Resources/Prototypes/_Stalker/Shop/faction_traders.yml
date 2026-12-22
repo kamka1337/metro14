@@ -4,6 +4,10 @@
   id: STShopBandit
   listings:
     # Оружие
+    - productEntity: RGD5Grenade
+      category: STShopWeapons
+      price: 30
+      priority: 1
     - productEntity: STWeaponShotgunTOZ34
       category: STShopWeapons
       price: 55
@@ -11,65 +15,65 @@
     - productEntity: STWeaponRifleUblyudok
       category: STShopWeapons
       price: 85
-      priority: 2
+      priority: 1
     - productEntity: STWeaponRifleAKS74
       category: STShopWeapons
       price: 125
-      priority: 3
+      priority: 1
     - productEntity: STWeaponRifleAKM
       category: STShopWeapons
       price: 140
-      priority: 4
+      priority: 1
     - productEntity: STWeaponRifleAKMC
       category: STShopWeapons
       price: 145
-      priority: 5
+      priority: 1
     - productEntity: STWeaponSniperMosin
       category: STShopWeapons
       price: 150
-      priority: 6
-    - productEntity: RGD5Grenade
+      priority: 1
+    - productEntity: STWeaponSniperVSK94
       category: STShopWeapons
-      price: 30
-      priority: 7
+      price: 150
+      priority: 1
     - productEntity: GrenadeVOG25
       category: STShopWeapons
       price: 180
-      priority: 8
+      priority: 1
     - productEntity: STModuleLauncherGP25
       category: STShopWeapons
       price: 2750
-      priority: 9
+      priority: 1
 
-    # Боеприпасы T2-T3
+    # Боеприпасы
+    - productEntity: 754FMJBox
+      category: STShopAmmo
+      price: 12
+      priority: 1
     - productEntity: 7mmBuckshotBox
       category: STShopAmmo
       price: 14
       priority: 1
-    - productEntity: 754FMJBox
-      category: STShopAmmo
-      price: 12
-      priority: 2
-    - productEntity: 754PCBox
-      category: STShopAmmo
-      price: 18
-      priority: 3
     - productEntity: 545FMJBox
       category: STShopAmmo
       price: 16
-      priority: 4
-    - productEntity: 545PCBox
+      priority: 1
+    - productEntity: 754PCBox
       category: STShopAmmo
-      price: 22
-      priority: 5
+      price: 18
+      priority: 1
     - productEntity: 739FMJBox
       category: STShopAmmo
       price: 18
-      priority: 6
+      priority: 1
+    - productEntity: 545PCBox
+      category: STShopAmmo
+      price: 22
+      priority: 1
     - productEntity: 739PCBox
       category: STShopAmmo
       price: 24
-      priority: 7
+      priority: 1
 
     # Магазины
     - productEntity: Base545MagUblyudok
@@ -79,129 +83,149 @@
     - productEntity: Base545Mag10
       category: STShopMagazines
       price: 8
-      priority: 2
-    - productEntity: 545Mag20
-      category: STShopMagazines
-      price: 16
-      priority: 3
-    - productEntity: 545Mag30
-      category: STShopMagazines
-      price: 24
-      priority: 4
+      priority: 1
     - productEntity: Base739Mag10
       category: STShopMagazines
       price: 12
-      priority: 5
+      priority: 1
+    - productEntity: 545Mag20
+      category: STShopMagazines
+      price: 16
+      priority: 1
+    - productEntity: Base545MagVSV
+      category: STShopMagazines
+      price: 20
+      priority: 1
+    - productEntity: 545Mag30
+      category: STShopMagazines
+      price: 24
+      priority: 1
     - productEntity: 739Mag30
       category: STShopMagazines
       price: 28
-      priority: 6
+      priority: 1
 
     # Модули
+    - productEntity: STModuleScopeRiflesT2Ru
+      category: STShopModules
+      price: 45
+      priority: 1
     - productEntity: STModuleSniperSightT1
       category: STShopModules
       price: 100
       priority: 1
-    - productEntity: STModuleScopeRiflesT2Ru
-      category: STShopModules
-      price: 45
-      priority: 2
 
     # Броня
-    - productEntity: MetroClothingOuter6B2Black
+    - productEntity: MetroClothingBeltRPSGreen
+      category: STShopArmor
+      price: 10
+      priority: 1
+    - productEntity: MetroBanditOuterArmorT2
       category: STShopArmor
       price: 40
       priority: 1
+    - productEntity: MetroBanditOuterArmorT3
+      category: STShopArmor
+      price: 170
+      priority: 1
 
     # Медицина
+    - productEntity: MetroBandage
+      category: STShopMedicine
+      price: 4
+      priority: 1
+    - productEntity: MetroBloodpack
+      category: STShopMedicine
+      price: 5
+      priority: 1
     - productEntity: STMedkitAI2
       category: STShopMedicine
       price: 12
       priority: 1
-    - productEntity: MetroBandage
-      category: STShopMedicine
-      price: 4
-      priority: 2
-    - productEntity: MetroBloodpack
-      category: STShopMedicine
-      price: 5
-      priority: 3
 
     # Провизия
     - productEntity: STFoodBreadPlain
       category: STShopFood
       price: 2
       priority: 1
-    - productEntity: STFoodCannedMeat
-      category: STShopFood
-      price: 4
-      priority: 2
     - productEntity: DrinkWaterBottleFull
       category: STShopFood
       price: 2
-      priority: 3
+      priority: 1
+    - productEntity: STFoodCannedMeat
+      category: STShopFood
+      price: 4
+      priority: 1
 
     # Снаряжение
     - productEntity: Zipties
       category: STShopGear
       price: 1
       priority: 1
-    - productEntity: ClothingBackpackStalkerZaryaGreen
-      category: STShopGear
-      price: 15
-      priority: 2
-    - productEntity: PowerCellHyper
-      category: STShopGear
-      price: 10
-      priority: 2
-    - productEntity: STFlashlightSeclite
-      category: STShopGear
-      price: 6
-      priority: 3
-    - productEntity: CombatKnife
-      category: STShopGear
-      price: 12
-      priority: 4
-    - productEntity: Binocularus2
-      category: STShopGear
-      price: 60
-      priority: 5
-    - productEntity: STShoesArmy
-      category: STShopGear
-      price: 5
-      priority: 6
-    - productEntity: STMaskBalaclavaBlack
-      category: STShopGear
-      price: 3
-      priority: 7
-    - productEntity: STMaskBalaclavaOlive
-      category: STShopGear
-      price: 3
-      priority: 8
-    - productEntity: ClothingMaskNeckBalaklava1
-      category: STShopGear
-      price: 3
-      priority: 9
-    - productEntity: ClothingMaskNeckBalaklava2
-      category: STShopGear
-      price: 3
-      priority: 10
-    - productEntity: ClothingMaskNeckBalaklava3
-      category: STShopGear
-      price: 3
-      priority: 11
-    - productEntity: ClothingMaskNeckBalaklava4
-      category: STShopGear
-      price: 3
-      priority: 12
     - productEntity: Paper
       category: STShopGear
       price: 1
-      priority: 13
+      priority: 1
     - productEntity: Pen
       category: STShopGear
       price: 1
-      priority: 14
+      priority: 1
+    - productEntity: STMaskBalaclavaBlack
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: STMaskBalaclavaOlive
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava1
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava2
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava3
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava4
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: STShoesArmy
+      category: STShopGear
+      price: 5
+      priority: 1
+    - productEntity: CraftBag
+      category: STShopGear
+      price: 5
+      priority: 1
+    - productEntity: STFlashlightSeclite
+      category: STShopGear
+      price: 6
+      priority: 1
+    - productEntity: PowerCellHyper
+      category: STShopGear
+      price: 10
+      priority: 1
+    - productEntity: CombatKnife
+      category: STShopGear
+      price: 12
+      priority: 1
+    - productEntity: ClothingBackpackStalkerZaryaGreen
+      category: STShopGear
+      price: 15
+      priority: 1
+    - productEntity: STspade
+      category: STShopGear
+      price: 40
+      priority: 1
+    - productEntity: Binocularus2
+      category: STShopGear
+      price: 60
+      priority: 1
 
   buyback:
     - productEntity: MutantPartRatTooth
@@ -299,6 +323,10 @@
   id: STShopMetromacht
   listings:
     # Оружие
+    - productEntity: RGD5Grenade
+      category: STShopWeapons
+      price: 30
+      priority: 1
     - productEntity: STWeaponShotgunTOZ34
       category: STShopWeapons
       price: 55
@@ -306,65 +334,69 @@
     - productEntity: STWeaponRifleUblyudok
       category: STShopWeapons
       price: 85
-      priority: 2
+      priority: 1
     - productEntity: STWeaponRifleAKS74
       category: STShopWeapons
       price: 125
-      priority: 3
+      priority: 1
     - productEntity: STWeaponRifleAKM
       category: STShopWeapons
       price: 140
-      priority: 4
+      priority: 1
     - productEntity: STWeaponRifleAKMC
       category: STShopWeapons
       price: 145
-      priority: 5
+      priority: 1
     - productEntity: STWeaponSniperMosin
       category: STShopWeapons
       price: 150
-      priority: 6
-    - productEntity: RGD5Grenade
+      priority: 1
+    - productEntity: STWeaponSniperVSK94
       category: STShopWeapons
-      price: 30
-      priority: 7
+      price: 150
+      priority: 1
     - productEntity: GrenadeVOG25
       category: STShopWeapons
       price: 180
-      priority: 8
+      priority: 1
+    - productEntity: StalkerBombC3
+      category: STShopWeapons
+      price: 800
+      priority: 1
     - productEntity: STModuleLauncherGP25
       category: STShopWeapons
       price: 2750
-      priority: 9
+      priority: 1
 
-    # Боеприпасы T2-T3
+    # Боеприпасы
+    - productEntity: 754FMJBox
+      category: STShopAmmo
+      price: 12
+      priority: 1
     - productEntity: 7mmBuckshotBox
       category: STShopAmmo
       price: 14
       priority: 1
-    - productEntity: 754FMJBox
-      category: STShopAmmo
-      price: 12
-      priority: 2
-    - productEntity: 754PCBox
-      category: STShopAmmo
-      price: 18
-      priority: 3
     - productEntity: 545FMJBox
       category: STShopAmmo
       price: 16
-      priority: 4
-    - productEntity: 545PCBox
+      priority: 1
+    - productEntity: 754PCBox
       category: STShopAmmo
-      price: 22
-      priority: 5
+      price: 18
+      priority: 1
     - productEntity: 739FMJBox
       category: STShopAmmo
       price: 18
-      priority: 6
+      priority: 1
+    - productEntity: 545PCBox
+      category: STShopAmmo
+      price: 22
+      priority: 1
     - productEntity: 739PCBox
       category: STShopAmmo
       price: 24
-      priority: 7
+      priority: 1
 
     # Магазины
     - productEntity: Base545MagUblyudok
@@ -374,197 +406,219 @@
     - productEntity: Base545Mag10
       category: STShopMagazines
       price: 8
-      priority: 2
-    - productEntity: 545Mag20
-      category: STShopMagazines
-      price: 16
-      priority: 3
-    - productEntity: 545Mag30
-      category: STShopMagazines
-      price: 24
-      priority: 4
+      priority: 1
     - productEntity: Base739Mag10
       category: STShopMagazines
       price: 12
-      priority: 5
+      priority: 1
+    - productEntity: 545Mag20
+      category: STShopMagazines
+      price: 16
+      priority: 1
+    - productEntity: Base545MagVSV
+      category: STShopMagazines
+      price: 20
+      priority: 1
+    - productEntity: 545Mag30
+      category: STShopMagazines
+      price: 24
+      priority: 1
     - productEntity: 739Mag30
       category: STShopMagazines
       price: 28
-      priority: 6
+      priority: 1
 
     # Модули
+    - productEntity: STModuleScopeRiflesT2Ru
+      category: STShopModules
+      price: 45
+      priority: 1
     - productEntity: STModuleSniperSightT1
       category: STShopModules
       price: 100
       priority: 1
-    - productEntity: STModuleScopeRiflesT2Ru
-      category: STShopModules
-      price: 45
-      priority: 2
 
-    # Броня и форма Метромахта (без 6Б2 и 6Б13)
-    - productEntity: ClothingBandageStalkerWhite
-      category: STShopArmor
-      price: 1
-      priority: 1
-    - productEntity: MetroClothingHandsBlackGloves
-      category: STShopArmor
-      price: 10
-      priority: 2
-    - productEntity: MetroClothingHeadGrayCap
-      category: STShopArmor
-      price: 10
-      priority: 2
-    - productEntity: MetroClothingHeadGrayOfficerFurazhka
-      category: STShopArmor
-      price: 12
-      priority: 3
-    - productEntity: MetroClothingTorsoBlackTurtleneck
-      category: STShopArmor
-      price: 10
-      priority: 4
-    - productEntity: MetroClothingTorsoOfficerKurtka
-      category: STShopArmor
-      price: 12
-      priority: 5
-    - productEntity: MetroClothingLegsGray
-      category: STShopArmor
-      price: 12
-      priority: 6
-    - productEntity: MetroClothingLegsLightBrown
-      category: STShopArmor
-      price: 12
-      priority: 7
-    - productEntity: MetroClothingCloakOfficerPlash
-      category: STShopArmor
-      price: 15
-      priority: 8
-    - productEntity: MetroClothingOuterSoldatKurtka
-      category: STShopArmor
-      price: 15
-      priority: 9
-    - productEntity: MetroClothingOuterOfficerMundir
-      category: STShopArmor
-      price: 15
-      priority: 10
+    # Броня
     - productEntity: MetroClothingMaskFourlinse
       category: STShopArmor
       price: 35
-      priority: 11
+      priority: 1
     - productEntity: MetroClothingBeltRPSBlack
       category: STShopArmor
       price: 35
-      priority: 12
+      priority: 1
     - productEntity: MetroClothingBeltRPSWhite
       category: STShopArmor
       price: 35
-      priority: 13
-    - productEntity: MetroClothingOuterBronyaT2
-      category: STShopArmor
-      price: 80
-      priority: 14
+      priority: 1
     - productEntity: MetroClothingHeadGrayAssaultHelmet
       category: STShopArmor
       price: 55
-      priority: 15
+      priority: 1
+    - productEntity: MetroClothingOuterBronyaT2
+      category: STShopArmor
+      price: 80
+      priority: 1
+    - productEntity: MetroHeadAltynBlackT3
+      category: STShopArmor
+      price: 130
+      priority: 1
     - productEntity: MetroClothingOuterBronyaT3
       category: STShopArmor
       price: 170
-      priority: 16
+      priority: 1
+
+    # Одежда
+    - productEntity: ClothingBandageStalkerWhite
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingHandsBlackGloves
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingHeadGrayCap
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingHeadGrayOfficerFurazhka
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingTorsoBlackTurtleneck
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingTorsoOfficerKurtka
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingLegsGray
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingLegsLightBrown
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingCloakOfficerPlash
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingOuterSoldatKurtka
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingOuterOfficerMundir
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroPatchMetromacht
+      category: STShopClothing
+      price: 1
+      priority: 1
 
     # Медицина
+    - productEntity: MetroBandage
+      category: STShopMedicine
+      price: 4
+      priority: 1
+    - productEntity: MetroBloodpack
+      category: STShopMedicine
+      price: 5
+      priority: 1
     - productEntity: STMedkitAI2
       category: STShopMedicine
       price: 12
       priority: 1
-    - productEntity: MetroBandage
-      category: STShopMedicine
-      price: 4
-      priority: 2
-    - productEntity: MetroBloodpack
-      category: STShopMedicine
-      price: 5
-      priority: 3
 
     # Провизия
     - productEntity: STFoodBreadPlain
       category: STShopFood
       price: 2
       priority: 1
-    - productEntity: STFoodCannedMeat
-      category: STShopFood
-      price: 4
-      priority: 2
     - productEntity: DrinkWaterBottleFull
       category: STShopFood
       price: 2
-      priority: 3
+      priority: 1
+    - productEntity: STFoodCannedMeat
+      category: STShopFood
+      price: 4
+      priority: 1
 
     # Снаряжение
     - productEntity: Zipties
       category: STShopGear
       price: 1
       priority: 1
-    - productEntity: ClothingBackpackStalkerZaryaGreen
-      category: STShopGear
-      price: 15
-      priority: 2
-    - productEntity: PowerCellHyper
-      category: STShopGear
-      price: 10
-      priority: 2
-    - productEntity: STFlashlightSeclite
-      category: STShopGear
-      price: 6
-      priority: 3
-    - productEntity: CombatKnife
-      category: STShopGear
-      price: 12
-      priority: 4
-    - productEntity: Binocularus2
-      category: STShopGear
-      price: 60
-      priority: 5
-    - productEntity: BarberScissors
-      category: STShopGear
-      price: 25
-      priority: 6
-    - productEntity: STShoesArmy
-      category: STShopGear
-      price: 5
-      priority: 7
-    - productEntity: STMaskBalaclavaBlack
-      category: STShopGear
-      price: 3
-      priority: 8
-    - productEntity: STMaskBalaclavaOlive
-      category: STShopGear
-      price: 3
-      priority: 9
-    - productEntity: ClothingMaskNeckBalaklava1
-      category: STShopGear
-      price: 3
-      priority: 10
-    - productEntity: ClothingMaskNeckBalaklava2
-      category: STShopGear
-      price: 3
-      priority: 11
-    - productEntity: ClothingMaskNeckBalaklava3
-      category: STShopGear
-      price: 3
-      priority: 12
-    - productEntity: ClothingMaskNeckBalaklava4
-      category: STShopGear
-      price: 3
-      priority: 13
     - productEntity: Paper
       category: STShopGear
       price: 1
-      priority: 14
+      priority: 1
     - productEntity: Pen
       category: STShopGear
       price: 1
-      priority: 15
+      priority: 1
+    - productEntity: STMaskBalaclavaBlack
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: STMaskBalaclavaOlive
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava1
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava2
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava3
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava4
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: STShoesArmy
+      category: STShopGear
+      price: 5
+      priority: 1
+    - productEntity: CraftBag
+      category: STShopGear
+      price: 5
+      priority: 1
+    - productEntity: STFlashlightSeclite
+      category: STShopGear
+      price: 6
+      priority: 1
+    - productEntity: PowerCellHyper
+      category: STShopGear
+      price: 10
+      priority: 1
+    - productEntity: CombatKnife
+      category: STShopGear
+      price: 12
+      priority: 1
+    - productEntity: ClothingBackpackStalkerZaryaGreen
+      category: STShopGear
+      price: 15
+      priority: 1
+    - productEntity: BarberScissors
+      category: STShopGear
+      price: 25
+      priority: 1
+    - productEntity: STspade
+      category: STShopGear
+      price: 40
+      priority: 1
+    - productEntity: Binocularus2
+      category: STShopGear
+      price: 60
+      priority: 1
 
   buyback:
     - productEntity: MutantPartRatTooth
@@ -662,6 +716,10 @@
   id: STShopKrasnayaLiniya
   listings:
     # Оружие
+    - productEntity: RGD5Grenade
+      category: STShopWeapons
+      price: 30
+      priority: 1
     - productEntity: STWeaponShotgunTOZ34
       category: STShopWeapons
       price: 55
@@ -669,65 +727,69 @@
     - productEntity: STWeaponRifleUblyudok
       category: STShopWeapons
       price: 85
-      priority: 2
+      priority: 1
     - productEntity: STWeaponRifleAKS74
       category: STShopWeapons
       price: 125
-      priority: 3
+      priority: 1
     - productEntity: STWeaponRifleAKM
       category: STShopWeapons
       price: 140
-      priority: 4
+      priority: 1
     - productEntity: STWeaponRifleAKMC
       category: STShopWeapons
       price: 145
-      priority: 5
+      priority: 1
     - productEntity: STWeaponSniperMosin
       category: STShopWeapons
       price: 150
-      priority: 6
-    - productEntity: RGD5Grenade
+      priority: 1
+    - productEntity: STWeaponSniperVSK94
       category: STShopWeapons
-      price: 30
-      priority: 7
+      price: 150
+      priority: 1
     - productEntity: GrenadeVOG25
       category: STShopWeapons
       price: 180
-      priority: 8
+      priority: 1
+    - productEntity: StalkerBombC3
+      category: STShopWeapons
+      price: 800
+      priority: 1
     - productEntity: STModuleLauncherGP25
       category: STShopWeapons
       price: 2750
-      priority: 9
+      priority: 1
 
-    # Боеприпасы T2-T3
+    # Боеприпасы
+    - productEntity: 754FMJBox
+      category: STShopAmmo
+      price: 12
+      priority: 1
     - productEntity: 7mmBuckshotBox
       category: STShopAmmo
       price: 14
       priority: 1
-    - productEntity: 754FMJBox
-      category: STShopAmmo
-      price: 12
-      priority: 2
-    - productEntity: 754PCBox
-      category: STShopAmmo
-      price: 18
-      priority: 3
     - productEntity: 545FMJBox
       category: STShopAmmo
       price: 16
-      priority: 4
-    - productEntity: 545PCBox
+      priority: 1
+    - productEntity: 754PCBox
       category: STShopAmmo
-      price: 22
-      priority: 5
+      price: 18
+      priority: 1
     - productEntity: 739FMJBox
       category: STShopAmmo
       price: 18
-      priority: 6
+      priority: 1
+    - productEntity: 545PCBox
+      category: STShopAmmo
+      price: 22
+      priority: 1
     - productEntity: 739PCBox
       category: STShopAmmo
       price: 24
-      priority: 7
+      priority: 1
 
     # Магазины
     - productEntity: Base545MagUblyudok
@@ -737,173 +799,191 @@
     - productEntity: Base545Mag10
       category: STShopMagazines
       price: 8
-      priority: 2
-    - productEntity: 545Mag20
-      category: STShopMagazines
-      price: 16
-      priority: 3
-    - productEntity: 545Mag30
-      category: STShopMagazines
-      price: 24
-      priority: 4
+      priority: 1
     - productEntity: Base739Mag10
       category: STShopMagazines
       price: 12
-      priority: 5
+      priority: 1
+    - productEntity: 545Mag20
+      category: STShopMagazines
+      price: 16
+      priority: 1
+    - productEntity: Base545MagVSV
+      category: STShopMagazines
+      price: 20
+      priority: 1
+    - productEntity: 545Mag30
+      category: STShopMagazines
+      price: 24
+      priority: 1
     - productEntity: 739Mag30
       category: STShopMagazines
       price: 28
-      priority: 6
+      priority: 1
 
     # Модули
+    - productEntity: STModuleScopeRiflesT2Ru
+      category: STShopModules
+      price: 45
+      priority: 1
     - productEntity: STModuleSniperSightT1
       category: STShopModules
       price: 100
       priority: 1
-    - productEntity: STModuleScopeRiflesT2Ru
-      category: STShopModules
-      price: 45
-      priority: 2
 
-    # Броня и форма Красной Линии
-    - productEntity: ClothingBandageStalkerRed
-      category: STShopArmor
-      price: 1
-      priority: 1
-    - productEntity: MetroClothingTorsoFufaika
-      category: STShopArmor
-      price: 10
-      priority: 2
-    - productEntity: MetroKrasnayaHandsBrownGloves
-      category: STShopArmor
-      price: 10
-      priority: 3
-    - productEntity: MetroKrasnayaHeadFurazhka
-      category: STShopArmor
-      price: 12
-      priority: 2
-    - productEntity: MetroKrasnayaLegsBrownPants
-      category: STShopArmor
-      price: 12
-      priority: 3
-    - productEntity: MetroKrasnayaOuterKurtkaT1
-      category: STShopArmor
-      price: 15
-      priority: 4
+    # Броня
     - productEntity: MetroKrasnayaBeltRPSBrown
       category: STShopArmor
       price: 35
-      priority: 5
+      priority: 1
     - productEntity: MetroKrasnayaHeadGreenHelmetT2
       category: STShopArmor
       price: 65
-      priority: 6
+      priority: 1
     - productEntity: MetroKrasnayaOuterBronyaT2
       category: STShopArmor
       price: 80
-      priority: 7
+      priority: 1
     - productEntity: MetroKrasnayaHeadAltynT3
       category: STShopArmor
       price: 130
-      priority: 8
+      priority: 1
     - productEntity: MetroKrasnayaOuterBronyaT3
       category: STShopArmor
       price: 170
-      priority: 9
+      priority: 1
+
+    # Одежда
+    - productEntity: ClothingBandageStalkerRed
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroClothingTorsoFufaika
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroKrasnayaHeadFurazhka
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroKrasnayaHandsBrownGloves
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroKrasnayaLegsBrownPants
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroKrasnayaOuterKurtkaT1
+      category: STShopClothing
+      price: 1
+      priority: 1
+    - productEntity: MetroPatchRedLine
+      category: STShopClothing
+      price: 1
+      priority: 1
 
     # Медицина
+    - productEntity: MetroBandage
+      category: STShopMedicine
+      price: 4
+      priority: 1
+    - productEntity: MetroBloodpack
+      category: STShopMedicine
+      price: 5
+      priority: 1
     - productEntity: STMedkitAI2
       category: STShopMedicine
       price: 12
       priority: 1
-    - productEntity: MetroBandage
-      category: STShopMedicine
-      price: 4
-      priority: 2
-    - productEntity: MetroBloodpack
-      category: STShopMedicine
-      price: 5
-      priority: 3
 
     # Провизия
     - productEntity: STFoodBreadPlain
       category: STShopFood
       price: 2
       priority: 1
-    - productEntity: STFoodCannedMeat
-      category: STShopFood
-      price: 4
-      priority: 2
     - productEntity: DrinkWaterBottleFull
       category: STShopFood
       price: 2
-      priority: 3
+      priority: 1
+    - productEntity: STFoodCannedMeat
+      category: STShopFood
+      price: 4
+      priority: 1
 
     # Снаряжение
     - productEntity: Zipties
       category: STShopGear
       price: 1
       priority: 1
-    - productEntity: ClothingBackpackStalkerZaryaGreen
-      category: STShopGear
-      price: 15
-      priority: 2
-    - productEntity: PowerCellHyper
-      category: STShopGear
-      price: 10
-      priority: 2
-    - productEntity: STFlashlightSeclite
-      category: STShopGear
-      price: 6
-      priority: 3
-    - productEntity: CombatKnife
-      category: STShopGear
-      price: 12
-      priority: 4
-    - productEntity: Binocularus2
-      category: STShopGear
-      price: 60
-      priority: 5
-    - productEntity: BarberScissors
-      category: STShopGear
-      price: 25
-      priority: 6
-    - productEntity: STShoesArmy
-      category: STShopGear
-      price: 5
-      priority: 7
-    - productEntity: STMaskBalaclavaBlack
-      category: STShopGear
-      price: 3
-      priority: 8
-    - productEntity: STMaskBalaclavaOlive
-      category: STShopGear
-      price: 3
-      priority: 9
-    - productEntity: ClothingMaskNeckBalaklava1
-      category: STShopGear
-      price: 3
-      priority: 10
-    - productEntity: ClothingMaskNeckBalaklava2
-      category: STShopGear
-      price: 3
-      priority: 11
-    - productEntity: ClothingMaskNeckBalaklava3
-      category: STShopGear
-      price: 3
-      priority: 12
-    - productEntity: ClothingMaskNeckBalaklava4
-      category: STShopGear
-      price: 3
-      priority: 13
     - productEntity: Paper
       category: STShopGear
       price: 1
-      priority: 14
+      priority: 1
     - productEntity: Pen
       category: STShopGear
       price: 1
-      priority: 15
+      priority: 1
+    - productEntity: STMaskBalaclavaBlack
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: STMaskBalaclavaOlive
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava1
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava2
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava3
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: ClothingMaskNeckBalaklava4
+      category: STShopGear
+      price: 3
+      priority: 1
+    - productEntity: STShoesArmy
+      category: STShopGear
+      price: 5
+      priority: 1
+    - productEntity: CraftBag
+      category: STShopGear
+      price: 5
+      priority: 1
+    - productEntity: STFlashlightSeclite
+      category: STShopGear
+      price: 6
+      priority: 1
+    - productEntity: PowerCellHyper
+      category: STShopGear
+      price: 10
+      priority: 1
+    - productEntity: CombatKnife
+      category: STShopGear
+      price: 12
+      priority: 1
+    - productEntity: ClothingBackpackStalkerZaryaGreen
+      category: STShopGear
+      price: 15
+      priority: 1
+    - productEntity: BarberScissors
+      category: STShopGear
+      price: 25
+      priority: 1
+    - productEntity: STspade
+      category: STShopGear
+      price: 40
+      priority: 1
+    - productEntity: Binocularus2
+      category: STShopGear
+      price: 60
+      priority: 1
 
   buyback:
     - productEntity: MutantPartRatTooth

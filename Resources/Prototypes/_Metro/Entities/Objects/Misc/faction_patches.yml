@@ -1,0 +1,39 @@
+- type: entity
+  parent: BaseItem
+  id: MetroPatchMetromacht
+  name: нашивка Метромахта
+  description: Нашивка Метромахта.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.1
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _Metro/Interface/Factions/fourth.rsi
+    state: icon
+    scale: 0.5, 0.5
+  - type: MetroFactionPatch
+    requiredUserAccess: MetroMetromacht
+    bandStatusIcon: fourth
+    bandName: Метромахт
+
+- type: entity
+  parent: BaseItem
+  id: MetroPatchRedLine
+  name: нашивка Красной Линии
+  description: Нашивка Красной Линии.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.1
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _Metro/Interface/Factions/redline.rsi
+    state: icon
+    scale: 0.5, 0.5
+  - type: MetroFactionPatch
+    requiredUserAccess: MetroRedLine
+    bandStatusIcon: redline
+    bandName: Красная линия

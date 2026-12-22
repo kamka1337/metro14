@@ -68541,7 +68541,7 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 309.5,-17.5
-- proto: PosterReich
+- proto: PosterMacht
   entities:
   - uid: 7517
     components:

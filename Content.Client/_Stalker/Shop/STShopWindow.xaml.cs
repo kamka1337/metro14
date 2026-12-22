@@ -157,8 +157,9 @@ public sealed partial class STShopWindow : DefaultWindow
         }
 
         var listings = _preset.Listings
-            .Where(l => _selectedCategory == null || l.Category == _selectedCategory)
-            .OrderBy(l => l.Priority);
+            .Where(l => !string.IsNullOrEmpty(_search) || _selectedCategory == null || l.Category == _selectedCategory)
+            .OrderBy(l => l.Priority)
+            .ThenBy(l => l.Price);
 
         foreach (var listing in listings)
         {

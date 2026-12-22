@@ -61,7 +61,7 @@
 - type: entity
   parent: MetroClothingHeadHelmetT3Base
   id: MetroKrasnayaHeadAltynT3
-  name: Шлем Алтын 
+  name: Шлем Алтын
   description: Тяжёлый штурмовой шлем с титановым куполом и защитным забралом.
   suffix: Metro
   components:
@@ -69,8 +69,22 @@
     self: 2.5
   - type: Sprite
     sprite: _Metro/Objects/Clothing/Head/krasnaya_altyn_t3.rsi
+    layers:
+    - state: icon
+      map: ["enum.MetroVisorVisuals.IsUp"]
   - type: Clothing
     sprite: _Metro/Objects/Clothing/Head/krasnaya_altyn_t3.rsi
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MetroVisorVisuals.IsUp:
+        enum.MetroVisorVisuals.IsUp:
+          True: { state: icon-up }
+          False: { state: icon }
+  - type: IdentityBlocker
+    coverage: FULL
+    enabled: true
+  - type: MetroVisor
 
 - type: entity
   parent: ClothingHeadBase

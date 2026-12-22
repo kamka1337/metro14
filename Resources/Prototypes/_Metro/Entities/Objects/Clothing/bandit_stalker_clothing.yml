@@ -1,0 +1,145 @@
+# === БРОНЯ БАНДИТОВ И СТАЛКЕРОВ ===
+
+- type: entity
+  parent: MetroClothingOuterT2Base
+  id: MetroBanditOuterArmorT2
+  name: усиленный тёмный бронежилет
+  description: Прочный бронежилет среднего класса защиты с дополнительными подсумками и тёмной обшивкой.
+  suffix: Metro, T2
+  components:
+  - type: STWeight
+    self: 5.5
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/bandit_t2.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/bandit_t2.rsi
+
+- type: entity
+  parent: MetroClothingOuterT3Base
+  id: MetroBanditOuterArmorT3
+  name: тяжёлый тёмный бронежилет
+  description: Тяжёлый штурмовой бронежилет третьего класса защиты с усиленными пластинами.
+  suffix: Metro, T3
+  components:
+  - type: STWeight
+    self: 9.0
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/bandit_t3.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/bandit_t3.rsi
+
+- type: entity
+  parent: MetroClothingOuterT2Base
+  id: MetroStalkerOuterGreenVestT2
+  name: зелёный бронежилет
+  description: Надёжный походный бронежилет второго класса защиты защитного зелёного цвета.
+  suffix: Metro, T2
+  components:
+  - type: STWeight
+    self: 5.2
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/outerClothing/t2_greenvest.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/outerClothing/t2_greenvest.rsi
+
+# === РПС ===
+
+- type: entity
+  parent: MetroClothingBeltRPSBase
+  id: MetroClothingBeltRPSGreen
+  name: зелёная РПС
+  description: Чёрно-зелёная ременно-плечевая система с шестью подсумками под магазины и снаряжение.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 1.2
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/belt/rps_blackgreen.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/belt/rps_blackgreen.rsi
+
+# === ОДЕЖДА СТАЛКЕРОВ ===
+
+- type: entity
+  parent: STClothingTorsoBase
+  id: MetroClothingTorsoBlackBlueShirt
+  name: чёрно-синяя рубашка
+  description: Простая повседневная рубашка в тёмно-синих тонах.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.4
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Torso/black_blue_shirt.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Torso/black_blue_shirt.rsi
+
+- type: entity
+  parent: STClothingTorsoBase
+  id: MetroClothingTorsoBlueKofta
+  name: синяя кофта
+  description: Тёплая вязаная кофта синего цвета для прохладных тоннелей.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.5
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Torso/blue_kofta.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Torso/blue_kofta.rsi
+
+- type: entity
+  parent: STClothingTorsoBase
+  id: MetroClothingTorsoLightBrownVodolazka
+  name: светло-коричневая водолазка
+  description: Плотная водолазка светло-коричневого оттенка с высоким горлом.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.4
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Torso/light_brownvodolazka.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Torso/light_brownvodolazka.rsi
+
+- type: entity
+  parent: STClothingLegsBase
+  id: MetroClothingLegsBlueJeans
+  name: синие джинсы
+  description: Обычные потёртые синие джинсы.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.7
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Legs/blue_jeans.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Legs/blue_jeans.rsi
+
+- type: entity
+  parent: STClothingLegsBase
+  id: MetroClothingLegsLightBlueJeans
+  name: голубые джинсы
+  description: Светлые изношенные джинсы.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.7
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Legs/light_blue_jeans.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Legs/light_blue_jeans.rsi
+
+- type: entity
+  parent: STClothingLegsBase
+  id: MetroClothingLegsLightBlueJeans2
+  name: светло-голубые джинсы
+  description: Выцветшие светло-голубые джинсы.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 0.7
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Legs/light_blue_jeans2.rsi
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Legs/light_blue_jeans2.rsi

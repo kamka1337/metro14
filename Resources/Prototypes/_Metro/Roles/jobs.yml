@@ -19,11 +19,22 @@
     - type: Access
       tags:
       - MetroStalker
+  - !type:MetroRandomGearSpecial
+    slots:
+      torso:
+      - MetroClothingTorsoBlackBlueShirt
+      - MetroClothingTorsoBlueKofta
+      - MetroClothingTorsoLightBrownVodolazka
+      legs:
+      - MetroClothingLegsBlueJeans
+      - MetroClothingLegsLightBlueJeans
+      - MetroClothingLegsLightBlueJeans2
 
 - type: startingGear
   id: MetroStalkerGear
   equipment:
-    outerClothing: STArmor6B2
+    outerClothing: MetroStalkerOuterGreenVestT2
+    belt: MetroClothingBeltRPSGreen
     shoes: STShoesArmyFilled
     back2: STWeaponShotgunTOZ34
     torso: MetroClothingTorsoFufaika
@@ -56,7 +67,8 @@
 - type: startingGear
   id: MetroBanditGear
   equipment:
-    outerClothing: MetroClothingOuter6B2Black
+    outerClothing: MetroBanditOuterArmorT2
+    belt: MetroClothingBeltRPSBlack
     shoes: STShoesArmyFilled
     back2: MetroWeaponRifleUblyudokFMJ
     torso: MetroClothingTorsoBlackTurtleneck
@@ -89,6 +101,8 @@
     - type: Bands
       bandStatusIcon: redline
       bandName: Красная линия
+    - type: MetroFactionCommand
+      factionAccess: MetroRedLine
 
 - type: job
   id: MetroRedLineOfficer
@@ -112,6 +126,8 @@
     - type: Bands
       bandStatusIcon: redline
       bandName: Красная линия
+    - type: MetroFactionCommand
+      factionAccess: MetroRedLine
 
 - type: job
   id: MetroRedLineFighter
@@ -167,6 +183,8 @@
     - type: Bands
       bandStatusIcon: fourth
       bandName: Метромахт
+    - type: MetroFactionCommand
+      factionAccess: MetroMetromacht
 
 - type: job
   id: MetroMetromachtOfficer
@@ -190,6 +208,8 @@
     - type: Bands
       bandStatusIcon: fourth
       bandName: Метромахт
+    - type: MetroFactionCommand
+      factionAccess: MetroMetromacht
 
 - type: job
   id: MetroMetromachtFighter

@@ -191,6 +191,34 @@
     sprite: _Metro/Objects/Clothing/Head/gray_assault_helmet.rsi
 
 - type: entity
+  parent: MetroClothingHeadHelmetT3Base
+  id: MetroHeadAltynBlackT3
+  name: чёрный шлем Алтын
+  description: Тяжёлый штурмовой шлем с титановым куполом и защитным забралом в чёрном окрасе.
+  suffix: Metro
+  components:
+  - type: STWeight
+    self: 2.5
+  - type: Sprite
+    sprite: _Metro/Objects/Clothing/Head/altyn_black.rsi
+    layers:
+    - state: icon
+      map: ["enum.MetroVisorVisuals.IsUp"]
+  - type: Clothing
+    sprite: _Metro/Objects/Clothing/Head/altyn_black.rsi
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MetroVisorVisuals.IsUp:
+        enum.MetroVisorVisuals.IsUp:
+          True: { state: icon-up }
+          False: { state: icon }
+  - type: IdentityBlocker
+    coverage: FULL
+    enabled: true
+  - type: MetroVisor
+
+- type: entity
   parent: ClothingHeadBase
   id: MetroClothingHeadGrayCap
   name: серое кепи 
