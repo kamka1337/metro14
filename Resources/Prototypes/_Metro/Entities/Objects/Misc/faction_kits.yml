@@ -1,0 +1,65 @@
+- type: entity
+  parent: BaseItem
+  id: MetroKitMetromacht
+  name: набор снаряжения Метромахта
+  description: Коробка со стандартным снаряжением Метромахта.
+  suffix: Metro
+  components:
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,3,3
+  - type: Sprite
+    sprite: _Stalker/Structures/Furniture/carton_box.rsi
+    state: kb2
+  - type: Icon
+    sprite: _Stalker/Structures/Furniture/carton_box.rsi
+    state: kb2
+  - type: SpawnItemsOnUse
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+    items:
+    - id: MetroClothingOuterBronyaT2
+    - id: MetroClothingBeltRPSBlack
+    - id: STWeaponRifleUblyudok
+    - id: STMedkitAI2
+    - id: STMedkitAI2
+    - id: MetroBandage
+    - id: MetroBandage
+    - id: MetroBandage
+    - id: Metro545MagUblyudokFMJ
+    - id: Metro545MagUblyudokFMJ
+    - id: Metro545MagUblyudokFMJ
+
+- type: entity
+  parent: BaseItem
+  id: MetroKitRedLine
+  name: набор снаряжения Красной Линии
+  description: Коробка со стандартным снаряжением Красной Линии.
+  suffix: Metro
+  components:
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,3,3
+  - type: Sprite
+    sprite: _Stalker/Structures/Furniture/carton_box.rsi
+    state: kb2
+  - type: Icon
+    sprite: _Stalker/Structures/Furniture/carton_box.rsi
+    state: kb2
+  - type: SpawnItemsOnUse
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+    items:
+    - id: MetroKrasnayaOuterBronyaT2
+    - id: MetroClothingBeltRPSGreen
+    - id: STWeaponRifleUblyudok
+    - id: STMedkitAI2
+    - id: STMedkitAI2
+    - id: MetroBandage
+    - id: MetroBandage
+    - id: MetroBandage
+    - id: Metro545MagUblyudokFMJ
+    - id: Metro545MagUblyudokFMJ
+    - id: Metro545MagUblyudokFMJ
