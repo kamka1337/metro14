@@ -22,6 +22,7 @@
     - id: MetroClothingOuterBronyaT2
     - id: MetroClothingHeadGrayAssaultHelmet
     - id: MetroClothingBeltRPSBlack
+    - id: ClothingBackpackStalkerZaryaGreen
     - id: STWeaponRifleUblyudok
     - id: STMedkitAI2
     - id: STMedkitAI2
@@ -56,6 +57,7 @@
     - id: MetroKrasnayaOuterBronyaT2
     - id: MetroKrasnayaHeadGreenHelmetT2
     - id: MetroClothingBeltRPSGreen
+    - id: ClothingBackpackStalkerZaryaGreen
     - id: STWeaponRifleUblyudok
     - id: STMedkitAI2
     - id: STMedkitAI2
