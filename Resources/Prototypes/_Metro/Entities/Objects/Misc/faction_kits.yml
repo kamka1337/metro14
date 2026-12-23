@@ -22,6 +22,7 @@
     - id: MetroClothingOuterBronyaT2
     - id: MetroClothingHeadGrayAssaultHelmet
     - id: MetroClothingBeltRPSBlack
+    - id: MetroClothingHandsBlackGloves
     - id: ClothingBackpackStalkerZaryaGreen
     - id: STWeaponRifleUblyudok
     - id: STMedkitAI2
@@ -38,6 +39,10 @@
     - id: Zipties
     - id: STFoodCannedMeat
     - id: DrinkWaterBottleFull
+    - id: MetroBloodpack
+    - id: MetroBloodpack
+    - id: RGD5Grenade
+    - id: RGD5Grenade
 
 - type: entity
   parent: BaseItem
@@ -63,6 +68,7 @@
     - id: MetroKrasnayaOuterBronyaT2
     - id: MetroKrasnayaHeadGreenHelmetT2
     - id: MetroKrasnayaBeltRPSBrown
+    - id: MetroKrasnayaHandsBrownGloves
     - id: ClothingBackpackStalkerZaryaGreen
     - id: STWeaponRifleUblyudok
     - id: STMedkitAI2
@@ -79,6 +85,10 @@
     - id: Zipties
     - id: STFoodCannedMeat
     - id: DrinkWaterBottleFull
+    - id: MetroBloodpack
+    - id: MetroBloodpack
+    - id: RGD5Grenade
+    - id: RGD5Grenade
 
 - type: entity
   parent: BaseItem
@@ -104,6 +114,7 @@
     - id: MetroClothingOuterBronyaT3
     - id: MetroClothingHeadGrayAssaultHelmet
     - id: MetroClothingBeltRPSBlack
+    - id: MetroClothingHandsBlackGloves
     - id: ClothingBackpackStalkerZaryaGreen
     - id: STWeaponRifleAKS74
     - id: STMedkitAI2
@@ -122,6 +133,10 @@
     - id: Zipties
     - id: STFoodCannedMeat
     - id: DrinkWaterBottleFull
+    - id: MetroBloodpack
+    - id: MetroBloodpack
+    - id: RGD5Grenade
+    - id: RGD5Grenade
 
 - type: entity
   parent: BaseItem
@@ -147,6 +162,7 @@
     - id: MetroKrasnayaOuterBronyaT3
     - id: MetroKrasnayaHeadGreenHelmetT2
     - id: MetroKrasnayaBeltRPSBrown
+    - id: MetroKrasnayaHandsBrownGloves
     - id: ClothingBackpackStalkerZaryaGreen
     - id: STWeaponRifleAKS74
     - id: STMedkitAI2
@@ -165,3 +181,7 @@
     - id: Zipties
     - id: STFoodCannedMeat
     - id: DrinkWaterBottleFull
+    - id: MetroBloodpack
+    - id: MetroBloodpack
+    - id: RGD5Grenade
+    - id: RGD5Grenade
