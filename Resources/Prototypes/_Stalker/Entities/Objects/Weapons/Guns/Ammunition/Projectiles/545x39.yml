@@ -93,6 +93,6 @@
     projectileClass: 6
     damage:
       types:
-        Piercing: 23
+        Piercing: 18
   - type: StaminaDamageOnCollide
     damage: 0
