@@ -32,6 +32,12 @@
     - id: Metro545MagUblyudokFMJ
     - id: Metro545MagUblyudokFMJ
     - id: Metro545MagUblyudokFMJ
+    - id: STFlashlightSeclite
+    - id: PowerCellHyper
+    - id: Zipties
+    - id: Zipties
+    - id: STFoodCannedMeat
+    - id: DrinkWaterBottleFull
 
 - type: entity
   parent: BaseItem
@@ -67,6 +73,12 @@
     - id: Metro545MagUblyudokFMJ
     - id: Metro545MagUblyudokFMJ
     - id: Metro545MagUblyudokFMJ
+    - id: STFlashlightSeclite
+    - id: PowerCellHyper
+    - id: Zipties
+    - id: Zipties
+    - id: STFoodCannedMeat
+    - id: DrinkWaterBottleFull
 
 - type: entity
   parent: BaseItem
@@ -104,6 +116,12 @@
     - id: Metro545Mag20FMJ
     - id: Metro545Mag20FMJ
     - id: Metro545Mag20FMJ
+    - id: STFlashlightSeclite
+    - id: PowerCellHyper
+    - id: Zipties
+    - id: Zipties
+    - id: STFoodCannedMeat
+    - id: DrinkWaterBottleFull
 
 - type: entity
   parent: BaseItem
@@ -141,3 +159,9 @@
     - id: Metro545Mag20FMJ
     - id: Metro545Mag20FMJ
     - id: Metro545Mag20FMJ
+    - id: STFlashlightSeclite
+    - id: PowerCellHyper
+    - id: Zipties
+    - id: Zipties
+    - id: STFoodCannedMeat
+    - id: DrinkWaterBottleFull
