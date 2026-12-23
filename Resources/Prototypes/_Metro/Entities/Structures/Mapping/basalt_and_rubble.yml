@@ -1,0 +1,133 @@
+- type: entity
+  id: StalkerRock02
+  name: валун
+  description: Крупный обломок породы. Неразрушаемый.
+  suffix: Metro, Mapping
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/rocks.rsi
+    state: rock2
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.6
+        density: 1000
+        layer:
+        - HalfWallLayer
+        - Opaque
+  - type: Climbable
+
+- type: entity
+  parent: StalkerRock02
+  id: StalkerRock01
+  components:
+  - type: Sprite
+    state: rock1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.8
+        density: 1000
+        layer:
+        - HalfWallLayer
+        - Opaque
+
+- type: entity
+  parent: StalkerRock02
+  id: StalkerRock03
+  components:
+  - type: Sprite
+    state: rock3
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.8
+        density: 1000
+        layer:
+        - HalfWallLayer
+        - Opaque
+
+- type: entity
+  parent: StalkerRock02
+  id: StalkerRock04
+  components:
+  - type: Sprite
+    state: rock4
+
+- type: entity
+  parent: StalkerRock02
+  id: StalkerRock05
+  components:
+  - type: Sprite
+    state: rock5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.7
+        density: 1000
+        layer:
+        - HalfWallLayer
+        - Opaque
+
+- type: entity
+  parent: StalkerRock02
+  id: StalkerRock06
+  components:
+  - type: Sprite
+    state: rock6
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.7
+        density: 1000
+        layer:
+        - HalfWallLayer
+        - Opaque
+
+- type: entity
+  id: MetroBasaltRubbleIndestructible
+  name: базальтовый завал
+  description: Плотный неразрушаемый завал из базальта и щебня.
+  suffix: Metro, Mapping
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Sprite
+    noRot: true
+    sprite: _Stalker/Objects/Decoration/basalt-cube.rsi
+    state: basalt-cube-giant
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+        - Opaque
+  - type: Occluder

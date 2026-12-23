@@ -51,8 +51,8 @@
 - type: entity
   parent: PosterBaseStalker
   id: PosterContrabandTeam
-  name: "Набор в долг"
-  description: "Свободные сталкеры, ветераны и охотники — вливайтесь в ряды «Долга»! Защитить мир от заразы Зоны — наша общая цель и задача!"
+  name: "Набор"
+  description: "Плакат с призывом вступать в отряд."
   suffix: ST, Mapping
   components:
   - type: Sprite
@@ -352,8 +352,8 @@
 - type: entity
   parent: PosterBaseStalker
   id: PosterLegitDolg
-  name: "Долг - закон"
-  description: "Смертельные аномалии, опасные мутанты, анархисты и бандиты не остановят Долг, победоносной поступью идущий на помощь мирным гражданам всей планеты!"
+  name: "Агитационный плакат"
+  description: "Старый агитационный плакат."
   suffix: ST, Mapping
   components:
   - type: Sprite

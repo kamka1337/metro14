@@ -1,0 +1,346 @@
+- type: entity
+  id: WoodenBox2
+  parent: STBaseStructure
+  name: деревянная коробка
+  description: Старая деревянная коробка.
+  placement:
+    mode: PlaceFree
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/boxes.rsi
+    state: 2
+
+- type: entity
+  id: WoodenBox1
+  parent: WoodenBox2
+  name: ящик
+  components:
+  - type: Sprite
+    state: 1
+
+- type: entity
+  id: WoodenBox1a2
+  parent: WoodenBox2
+  name: деревянные коробки
+  components:
+  - type: Sprite
+    state: 1-2
+
+- type: entity
+  id: WoodenBox0
+  parent: WoodenBox1
+  components:
+  - type: Sprite
+    state: 0
+
+- type: entity
+  id: WoodenBox3
+  parent: WoodenBox2
+  components:
+  - type: Sprite
+    state: 3
+
+- type: entity
+  id: WoodenBox4
+  parent: WoodenBox2
+  components:
+  - type: Sprite
+    state: 4
+
+- type: entity
+  id: WoodenBox5
+  parent: WoodenBox2
+  components:
+  - type: Sprite
+    state: 5
+
+- type: entity
+  id: WoodenBox6
+  parent: WoodenBox2
+  components:
+  - type: Sprite
+    state: 6
+
+- type: entity
+  id: WoodenBox7
+  parent: WoodenBox2
+  components:
+  - type: Sprite
+    state: 7
+
+- type: entity
+  id: WoodenBox8
+  parent: WoodenBox2
+  components:
+  - type: Sprite
+    state: 8
+
+- type: entity
+  id: WoodenBox9
+  parent: WoodenBox2
+  components:
+  - type: Sprite
+    state: 9
+
+- type: entity
+  id: WoodenYaschik1
+  parent: WoodenBox2
+  name: старая деревянная тумбочка
+  description: Старая закрытая тумбочка.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/yashik.rsi
+    state: yaschik
+
+- type: entity
+  id: WoodenYaschik2
+  parent: WoodenBox2
+  name: пустой ящик
+  description: Старый деревянный ящик.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/yashik.rsi
+    state: yaschik1
+
+- type: entity
+  id: WoodenYaschik3
+  parent: WoodenBox2
+  name: ящик с мешочками
+  description: Деревянный ящик со старыми мешками.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/yashik.rsi
+    state: yaschik2
+
+- type: entity
+  id: WoodenYaschik4
+  parent: WoodenBox2
+  name: ящик с картоном
+  description: Деревянный ящик с картонными коробками.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/yashik.rsi
+    state: yaschik3
+
+- type: entity
+  id: WoodenYaschik5
+  parent: WoodenBox2
+  name: ящик с колбами
+  description: Деревянный ящик со старыми колбами.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/yashik.rsi
+    state: yaschik4
+
+- type: entity
+  id: WoodenKorzina1
+  parent: WoodenBox2
+  name: корзина
+  description: Старая плетёная корзина.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/korzina.rsi
+    state: korzina1
+
+- type: entity
+  id: WoodenKorzina2
+  parent: WoodenBox2
+  name: пустая корзина
+  description: Пустая плетёная корзина.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/korzina.rsi
+    state: korzina2
+
+- type: entity
+  id: WoodenKorzina3
+  parent: WoodenBox2
+  name: корзина с камнями
+  description: Плетёная корзина с камнями.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/korzina.rsi
+    state: korzina3
+
+- type: entity
+  id: GreenBox
+  parent: WoodenBox2
+  name: армейский ящик
+  description: Армейский ящик для оружия и снаряжения.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Environment/environment.rsi
+    state: base
+  - type: Icon
+    sprite: _Stalker/Objects/Decoration/Environment/environment.rsi
+    state: base
+
+- type: entity
+  id: WoodenGreenBox1Center
+  parent: BaseStructure
+  name: зелёный армейский ящик
+  description: Закрытый армейский ящик.
+  suffix: Metro, Center, Mapping
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/green_yashik.rsi
+    state: box1
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.29"
+        density: 50
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: WoodenGreenBox1
+  parent: WoodenBox2
+  name: зелёный армейский ящик
+  description: Закрытый армейский ящик.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/green_yashik.rsi
+    state: box1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.29"
+        density: 50
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: WoodenGreenBox2
+  parent: WoodenBox2
+  name: зелёный ящик
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/green_yashik.rsi
+    state: box2
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.29"
+        density: 50
+        mask:
+        - SmallMobMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  id: WoodenGreenBox3
+  parent: BaseStructure
+  name: поддон зелёных ящиков
+  description: Закрытые старые армейские ящики.
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/green_yashik.rsi
+    state: box3
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: WoodenGreenBox4
+  parent: WoodenBox2
+  name: старый зелёный ящик
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/green_yashik.rsi
+    state: box4
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.20"
+        density: 50
+        mask:
+        - SmallMobMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  id: WoodenGreenBox5
+  parent: WoodenBox2
+  name: ржавый ящик
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/green_yashik.rsi
+    state: box5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.25"
+        density: 50
+        mask:
+        - SmallMobMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  id: STWoodenGreenBoxWeapon
+  parent: WoodenBox2
+  name: ящик с оружием
+  description: Закрытый ящик с маркировкой оружия.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/new_box.rsi
+    state: box2
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.25"
+        density: 50
+        mask:
+        - SmallMobMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  id: STWoodenGreenBoxMed
+  parent: WoodenBox2
+  name: медицинский ящик
+  description: Закрытый ящик с красным крестом.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/new_box.rsi
+    state: box1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.25"
+        density: 50
+        mask:
+        - SmallMobMask
+        layer:
+        - MachineLayer

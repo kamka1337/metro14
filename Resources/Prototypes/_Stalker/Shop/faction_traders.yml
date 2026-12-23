@@ -10,11 +10,15 @@
       priority: 1
     - productEntity: STWeaponShotgunTOZ34
       category: STShopWeapons
-      price: 55
+      price: 60
       priority: 1
     - productEntity: STWeaponRifleUblyudok
       category: STShopWeapons
-      price: 85
+      price: 90
+      priority: 1
+    - productEntity: STWeaponRifleAKS74U
+      category: STShopWeapons
+      price: 120
       priority: 1
     - productEntity: STWeaponRifleAKS74
       category: STShopWeapons
@@ -333,11 +337,15 @@
       priority: 1
     - productEntity: STWeaponShotgunTOZ34
       category: STShopWeapons
-      price: 55
+      price: 60
       priority: 1
     - productEntity: STWeaponRifleUblyudok
       category: STShopWeapons
-      price: 85
+      price: 90
+      priority: 1
+    - productEntity: STWeaponRifleAKS74U
+      category: STShopWeapons
+      price: 120
       priority: 1
     - productEntity: STWeaponRifleAKS74
       category: STShopWeapons
@@ -730,11 +738,15 @@
       priority: 1
     - productEntity: STWeaponShotgunTOZ34
       category: STShopWeapons
-      price: 55
+      price: 60
       priority: 1
     - productEntity: STWeaponRifleUblyudok
       category: STShopWeapons
-      price: 85
+      price: 90
+      priority: 1
+    - productEntity: STWeaponRifleAKS74U
+      category: STShopWeapons
+      price: 120
       priority: 1
     - productEntity: STWeaponRifleAKS74
       category: STShopWeapons

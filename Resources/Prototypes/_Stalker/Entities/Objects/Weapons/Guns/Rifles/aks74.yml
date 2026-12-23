@@ -336,6 +336,17 @@
   parent: STBaseWeaponRifleAKS74U
   id: STWeaponRifleAKS74U
   name: AKS-74U
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Weapons/Guns/Rifles/aks74u.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - map: ["enum.GunVisualLayers.Mag"]
+    - map: ["scope"]
+    - map: ["muzzle"]
+  - type: Gun
+    fireRate: 5.5
 
 - type: entity
   parent: STBaseWeaponRifleAKS74U
