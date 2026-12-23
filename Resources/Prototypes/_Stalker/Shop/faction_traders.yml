@@ -158,6 +158,10 @@
       priority: 1
 
     # Снаряжение
+    - productEntity: BaseRadio
+      category: STShopGear
+      price: 1
+      priority: 1
     - productEntity: Zipties
       category: STShopGear
       price: 1
@@ -547,6 +551,10 @@
       priority: 1
 
     # Снаряжение
+    - productEntity: BaseRadio
+      category: STShopGear
+      price: 1
+      priority: 1
     - productEntity: Zipties
       category: STShopGear
       price: 1
@@ -912,6 +920,10 @@
       priority: 1
 
     # Снаряжение
+    - productEntity: BaseRadio
+      category: STShopGear
+      price: 1
+      priority: 1
     - productEntity: Zipties
       category: STShopGear
       price: 1
