@@ -1,0 +1,221 @@
+- type: metroRadioStation
+  id: sovietwave
+  name: "Неосоветская Волна"
+  icon: /Textures/_Metro/Interface/Radio/stations/sovietwave.png
+  tracks:
+  - name: "КИНО - Бездельник 1"
+    sound: /Audio/_Metro/Radio/sovietwave/KINOBezd.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_KINOBezd.png
+  - name: "Маяк - Выше Звезд"
+    sound: /Audio/_Metro/Radio/sovietwave/MayakVZ.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_MayakVZ.png
+  - name: "Альянс - На Заре"
+    sound: /Audio/_Metro/Radio/sovietwave/NaZaReee.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_NaZaReee.png
+  - name: "Владимир Высоцкий - Баллада об уходе в рай"
+    sound: /Audio/_Metro/Radio/sovietwave/ObUchRaj.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_ObUchRaj.png
+  - name: "Буран - Воскрешение"
+    sound: /Audio/_Metro/Radio/sovietwave/BuranVoskresh.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_BuranVoskresh.png
+  - name: "Георгий Свиридов - Время, вперед!"
+    sound: /Audio/_Metro/Radio/sovietwave/SviridovVremya.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_SviridovVremya.png
+  - name: "Эдуард Артемьев - Курьер"
+    sound: /Audio/_Metro/Radio/sovietwave/EACourier.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_EACourier.png
+  - name: "Эдуард Артемьев - Сибириада"
+    sound: /Audio/_Metro/Radio/sovietwave/EASibiriade.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_EASibiriade.png
+  - name: "Эдуард Артемьев - Медитация"
+    sound: /Audio/_Metro/Radio/sovietwave/EAMeditacia.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_EAMeditacia.png
+  - name: "Эдуард Артемьев - На сельской станции"
+    sound: /Audio/_Metro/Radio/sovietwave/EANaStancii.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_EANaStancii.png
+  - name: "Импульс 80 - Свет маяка"
+    sound: /Audio/_Metro/Radio/sovietwave/Impulse80SM.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_Impulse80SM.png
+  - name: "Наукоград - Время"
+    sound: /Audio/_Metro/Radio/sovietwave/NaukogrVremya.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_NaukogrVremya.png
+  - name: "Президиум - Звёздный циферблат"
+    sound: /Audio/_Metro/Radio/sovietwave/PresidiumCifer.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_PresidiumCifer.png
+  - name: "20 Years - Закат"
+    sound: /Audio/_Metro/Radio/sovietwave/20yZakat.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_20yZakat.png
+  - name: "Марксэн - Экспериментальная установка"
+    sound: /Audio/_Metro/Radio/sovietwave/MarsmanUstan.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_MarsmanUstan.png
+  - name: "Оркестр Павла Овсянникова - Мелодия"
+    sound: /Audio/_Metro/Radio/sovietwave/OvsyanMelod.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_OvsyanMelod.png
+  - name: "Зодиак - Зодиак"
+    sound: /Audio/_Metro/Radio/sovietwave/ZodZod.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/sovietwave_ZodZod.png
+
+- type: metroRadioStation
+  id: metro_rock
+  name: "Подземный Рок"
+  icon: /Textures/_Metro/Interface/Radio/stations/metro_rock.png
+  tracks:
+  - name: "Кино - Группа Крови"
+    sound: /Audio/_Metro/Radio/metro_rock/doomerwojak.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_doomerwojak.png
+  - name: "Кино - Невесёлая Песня"
+    sound: /Audio/_Metro/Radio/metro_rock/kinonotfunny.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_kinonotfunny.png
+  - name: "Сектор Газа - Туман"
+    sound: /Audio/_Metro/Radio/metro_rock/fog.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_fog.png
+  - name: "Гражданская Оборона - Долгая Счастливая Жизнь"
+    sound: /Audio/_Metro/Radio/metro_rock/lahl.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_lahl.png
+  - name: "Гражданская Оборона - Далеко Бежит Дорога (Впереди Веселья Много)"
+    sound: /Audio/_Metro/Radio/metro_rock/thelongroad.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_thelongroad.png
+  - name: "Сплин - Линия Жизни"
+    sound: /Audio/_Metro/Radio/metro_rock/splean.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_splean.png
+  - name: "Сплин - Выхода Нет"
+    sound: /Audio/_Metro/Radio/metro_rock/thereisnoexit.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_thereisnoexit.png
+  - name: "7Б - Молодые Ветра"
+    sound: /Audio/_Metro/Radio/metro_rock/youngwinds.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_youngwinds.png
+  - name: "Смысловые Галлюцинации - Вечно Молодой"
+    sound: /Audio/_Metro/Radio/metro_rock/semantichallucinations.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_semantichallucinations.png
+  - name: "Пикник - Королевство Кривых"
+    sound: /Audio/_Metro/Radio/metro_rock/pcrooked.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_pcrooked.png
+  - name: "Чёрный Обелиск - Я Остаюсь"
+    sound: /Audio/_Metro/Radio/metro_rock/iwillstay.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_iwillstay.png
+  - name: "Nautilus Pompilius - Связанные Одной Цепью"
+    sound: /Audio/_Metro/Radio/metro_rock/chained.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_chained.png
+  - name: "Агата Кристи - Как На Войне"
+    sound: /Audio/_Metro/Radio/metro_rock/likeonwar.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_likeonwar.png
+  - name: "ДДТ - Что Такое Осень"
+    sound: /Audio/_Metro/Radio/metro_rock/ddt.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_ddt.png
+  - name: "Кино - Хочу Перемен"
+    sound: /Audio/_Metro/Radio/metro_rock/chosu.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_chosu.png
+  - name: "Машина Времени - Однажды Мир Прогнётся Под Нас"
+    sound: /Audio/_Metro/Radio/metro_rock/mashinavremeni.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_mashinavremeni.png
+  - name: "Проект-А - Возвращайся Обратно Домой"
+    sound: /Audio/_Metro/Radio/metro_rock/projecta.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_projecta.png
+  - name: "Утро - Как Же Я Был Слаб В Те Дни"
+    sound: /Audio/_Metro/Radio/metro_rock/utro.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_utro.png
+  - name: "Никого Нет Дома - Солнечный День"
+    sound: /Audio/_Metro/Radio/metro_rock/sunnyday.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/metro_rock_sunnyday.png
+
+- type: metroRadioStation
+  id: heavy_rock
+  name: "Гитары и Свинец"
+  icon: /Textures/_Metro/Interface/Radio/stations/heavy_rock.png
+  tracks:
+  - name: "Чёрный Обелиск - Шар Цвета Хаки"
+    sound: /Audio/_Metro/Radio/heavy_rock/khaki.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_khaki.png
+  - name: "Кипелов - Вавилон"
+    sound: /Audio/_Metro/Radio/heavy_rock/babylon.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_babylon.png
+  - name: "Nautilus Pompilius - Гуд бай, Америка!"
+    sound: /Audio/_Metro/Radio/heavy_rock/goodbyeamerica.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_goodbyeamerica.png
+  - name: "Чиж и Ко. - Фантом"
+    sound: /Audio/_Metro/Radio/heavy_rock/phantom.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_phantom.png
+  - name: "Сплин - Орбит Без Сахара"
+    sound: /Audio/_Metro/Radio/heavy_rock/orbit.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_orbit.png
+  - name: "Пикник - Пикник"
+    sound: /Audio/_Metro/Radio/heavy_rock/piknikp.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_piknikp.png
+  - name: "Кукрыниксы - Это Не Беда"
+    sound: /Audio/_Metro/Radio/heavy_rock/notadisaster.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_notadisaster.png
+  - name: "Кукрыниксы - Солдатская Печаль"
+    sound: /Audio/_Metro/Radio/heavy_rock/soldier2electricboogalo.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_soldier2electricboogalo.png
+  - name: "Оргия Праведников - Последний Воин Мёртвой Земли"
+    sound: /Audio/_Metro/Radio/heavy_rock/lwde.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_lwde.png
+  - name: "Северный Флот - Поднимая Знамя"
+    sound: /Audio/_Metro/Radio/heavy_rock/raisingbanner.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_raisingbanner.png
+  - name: "Gorky Park - Moscow Calling"
+    sound: /Audio/_Metro/Radio/heavy_rock/moscowcalling.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_moscowcalling.png
+  - name: "Декабрь - Мы Не Оставим Города Свои"
+    sound: /Audio/_Metro/Radio/heavy_rock/we.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_we.png
+  - name: "The Rolling Stones - Paint It, Black"
+    sound: /Audio/_Metro/Radio/heavy_rock/black.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_black.png
+  - name: "Soundgarden - Black Hole Sun"
+    sound: /Audio/_Metro/Radio/heavy_rock/blackholesun.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_blackholesun.png
+  - name: "Metallica - Enter Sandman"
+    sound: /Audio/_Metro/Radio/heavy_rock/entersandman.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/heavy_rock_entersandman.png
+
+- type: metroRadioStation
+  id: ambient_tunnels
+  name: "Глубина и Сигналы"
+  icon: /Textures/_Metro/Interface/Radio/stations/ambient_tunnels.png
+  tracks:
+  - name: "Эдуард Артемьев - Финал"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/EAFinal.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_EAFinal.png
+  - name: "Эдуард Артемьев - Огонь"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/EAFire.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_EAFire.png
+  - name: "Эдуард Артемьев - Встреча"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/EAVstrecha.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_EAVstrecha.png
+  - name: "Сигнал I"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/Intermis1.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_Intermis1.png
+  - name: "Сигнал II"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/Intermis2.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_Intermis2.png
+  - name: "Project Lazarus - Голубое пространство"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/PLBlueSpace.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_PLBlueSpace.png
+  - name: "Удары Синтезаторов - Предчувствие космоса"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/USKosmos.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_USKosmos.png
+  - name: "East vs. West - Defcon 1"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/TFR_mu_evw_defcon1.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_TFR_mu_evw_defcon1.png
+  - name: "East vs. West - Defcon 2/Weary Situation"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/TFR_mu_evw_defcon2.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_TFR_mu_evw_defcon2.png
+  - name: "East vs. West - Defcon 3"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/TFR_mu_evw_defcon3.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_TFR_mu_evw_defcon3.png
+  - name: "East vs. West - Dilemma"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/TFR_mu_evw_dilemma.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_TFR_mu_evw_dilemma.png
+  - name: "East vs. West - Diminishment"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/TFR_mu_evw_diminishment.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_TFR_mu_evw_diminishment.png
+  - name: "East vs. West - Ties are Broken"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/TFR_mu_evw_ties_are_broken.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_TFR_mu_evw_ties_are_broken.png
+  - name: "East vs. West - Tranquilité"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/TFR_mu_evw_tranquilite.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_TFR_mu_evw_tranquilite.png
+  - name: "East vs. West - Russia Battle 1"
+    sound: /Audio/_Metro/Radio/ambient_tunnels/TFR_mu_evw_russia_battle.ogg
+    cover: /Textures/_Metro/Interface/Radio/covers/ambient_tunnels_TFR_mu_evw_russia_battle.png

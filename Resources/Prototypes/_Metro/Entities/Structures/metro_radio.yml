@@ -1,0 +1,39 @@
+- type: entity
+  id: MetroWorldRadio
+  name: радиоприёмник
+  description: Старый ламповый радиоприёмник.
+  suffix: Metro
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Decoration/Other/radio.rsi
+    state: base
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.35,0.35,0.35"
+        density: 100
+        mask:
+        - TableMask
+        layer:
+        - MachineLayer
+  - type: ActivatableUI
+    key: enum.MetroRadioUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.MetroRadioUiKey.Key:
+        type: MetroRadioBoundUserInterface
+  - type: MetroWorldRadio
+    stationId: sovietwave
+    isShuffle: true
+    volume: 0.5
+    maxDistance: 14
