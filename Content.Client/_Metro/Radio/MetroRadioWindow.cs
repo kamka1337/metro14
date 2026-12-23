@@ -210,7 +210,7 @@ public sealed partial class MetroRadioWindow : DefaultWindow
         _prevButton = MakeControlButton("<", 36);
         _playStopButton = MakeControlButton("Играть", 88);
         _nextButton = MakeControlButton(">", 36);
-        _shuffleButton = MakeControlButton("Рандом", 74, toggle: true);
+        _shuffleButton = MakeControlButton("Случайно", 88, toggle: true);
 
         _prevButton.OnPressed += _ =>
         {
