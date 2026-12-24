@@ -1,7 +1,7 @@
 - type: gameMap
-  id: MetroV36
-  mapName: 'MetroV36'
-  mapPath: /Maps/Metro14/MetroV36.yml
+  id: MetroV43
+  mapName: 'MetroV43'
+  mapPath: /Maps/Metro14/MetroV43.yml
   minPlayers: 0
   stations:
     Metro:
