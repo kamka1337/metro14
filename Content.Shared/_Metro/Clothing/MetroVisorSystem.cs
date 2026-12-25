@@ -3,6 +3,7 @@ using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Inventory;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Timing;
@@ -18,6 +19,7 @@ public sealed partial class MetroVisorSystem : EntitySystem
     [Dependency] private ClothingSystem _clothing = default!;
     [Dependency] private IdentitySystem _identity = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
@@ -49,6 +51,9 @@ public sealed partial class MetroVisorSystem : EntitySystem
         if (args.Handled || !_inventory.InSlotWithFlags(ent.Owner, SlotFlags.HEAD))
             return;
 
+        if (_mobState.IsIncapacitated(args.Performer))
+            return;
+
         ApplyVisorState(ent, !ent.Comp.IsUp, args.Performer);
         args.Handled = true;
     }
@@ -56,6 +61,9 @@ public sealed partial class MetroVisorSystem : EntitySystem
     private void OnGetVerbs(Entity<MetroVisorComponent> ent, ref GetVerbsEvent<EquipmentVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract || args.Hands is null)
+            return;
+
+        if (_mobState.IsIncapacitated(args.User))
             return;
 
         var user = args.User;
@@ -74,6 +82,9 @@ public sealed partial class MetroVisorSystem : EntitySystem
     private void ApplyVisorState(Entity<MetroVisorComponent> ent, bool isUp, EntityUid? popupUser)
     {
         if (_timing.ApplyingState)
+            return;
+
+        if (popupUser is { } user && _mobState.IsIncapacitated(user))
             return;
 
         ent.Comp.IsUp = isUp;

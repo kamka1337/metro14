@@ -155,7 +155,7 @@
 - type: startingGear
   id: MetroRedLineGear
   equipment:
-    torso: MetroClothingTorsoFufaika
+    torso: MetroKrasnayaOuterKurtkaT1
     legs: MetroKrasnayaLegsBrownPants
     shoes: STShoesArmyFilled
 
@@ -238,12 +238,12 @@
   id: MetroMetromachtGear
   equipment:
     legs: MetroClothingLegsGray
-    torso: MetroClothingTorsoBlackTurtleneck
+    torso: MetroClothingOuterSoldatKurtka
     shoes: STShoesArmyFilled
 
 - type: startingGear
   id: MetroMetromachtOfficerGear
   equipment:
     legs: MetroClothingLegsLightBrown
-    torso: MetroClothingTorsoBlackTurtleneck
+    torso: MetroClothingOuterSoldatKurtka
     shoes: STShoesArmyFilled

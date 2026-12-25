@@ -57,14 +57,14 @@
     sprite: _Metro/Objects/Clothing/outerClothing/officer_mundir.rsi
 
 - type: entity
-  parent: MetroClothingOuterT1Base
+  parent: STClothingTorsoBase
   id: MetroClothingOuterSoldatKurtka
-  name: полевая куртка 
-  description: Плотная полевая куртка рядового состава Метромахта, защищающая от сырости и сквозняков тоннелей.
+  name: полевая куртка
+  description: Полевая куртка Метромахта.
   suffix: Metro
   components:
   - type: STWeight
-    self: 1.6
+    self: 0.7
   - type: Sprite
     sprite: _Metro/Objects/Clothing/outerClothing/soldat_kurtka.rsi
   - type: Clothing

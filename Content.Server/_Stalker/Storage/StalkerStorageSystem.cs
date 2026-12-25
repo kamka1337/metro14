@@ -235,7 +235,14 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
 
         // Convert EntProtoId list to strings for JSON serialization compatibility.
         // EntProtoId is a readonly record struct that System.Text.Json cannot reliably deserialize.
-        var completeEntProtos = ammoProvider.Entities.Select(GetPrototypeName).ToList();
+        // Prefer ammoProvider.Entities; if it fell out of sync with Container (older stash bug), recover from Container.
+        var sourceEntities = ammoProvider.Entities.Count >= ammoProvider.Container.ContainedEntities.Count
+            ? (IEnumerable<EntityUid>)ammoProvider.Entities
+            : ammoProvider.Container.ContainedEntities;
+        var completeEntProtos = sourceEntities
+            .Where(e => Exists(e) && !TerminatingOrDeleted(e))
+            .Select(GetPrototypeName)
+            .ToList();
 
         // Pad with default Proto for any unspawned ammo not yet tracked in EntProtos.
         // Inserted at beginning because unspawned ammo is oldest and used last (LIFO order).
@@ -411,16 +418,28 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
             case AmmoContainerStalker options:
                 if (TryComp<BallisticAmmoProviderComponent>(inputItemUid, out var ammoProvider))
                 {
-                    var clampedCount = Math.Clamp(options.AmmoCount, 0, Math.Max(0, ammoProvider.Capacity));
+                    var containerSystem = EntityManager.System<SharedContainerSystem>();
+                    var gunSystem = EntityManager.System<SharedGunSystem>();
+
+                    // Synchronously clear any existing spawned rounds from both Container and Entities
+                    // so QueueDel leftovers do not block inserts or desync GetBallisticShots().
+                    var existingRounds = ammoProvider.Container.ContainedEntities.ToList();
+                    foreach (var oldRound in existingRounds)
+                    {
+                        containerSystem.Remove(oldRound, ammoProvider.Container, force: true);
+                        Del(oldRound);
+                    }
+                    var restoredEntities = new List<EntityUid>();
+                    ammoProvider.Entities = restoredEntities;
                     ammoProvider.UnspawnedCount = 0;
+
+                    var clampedCount = Math.Clamp(options.AmmoCount, 0, Math.Max(0, ammoProvider.Capacity));
 
                     if (options.EntProtoIds != null && options.EntProtoIds.Count > 0)
                     {
                         var coords = Transform(inputItemUid).Coordinates;
-                        var containerSystem = EntityManager.System<SharedContainerSystem>();
                         var toRestore = Math.Min(clampedCount, options.EntProtoIds.Count);
                         var startIdx = options.EntProtoIds.Count - toRestore;
-                        var restored = 0;
                         for (var i = startIdx; i < options.EntProtoIds.Count; i++)
                         {
                             var ammoId = options.EntProtoIds[i];
@@ -428,15 +447,20 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
                                 continue;
                             var round = Spawn(ammoId, coords);
                             if (containerSystem.Insert(round, ammoProvider.Container))
-                                restored++;
+                            {
+                                restoredEntities.Add(round);
+                            }
                             else
+                            {
                                 Del(round);
+                            }
                         }
 
+                        ammoProvider.Entities = restoredEntities;
                         ammoProvider.Proto = options.AmmoPrototypeName != null && _prototype.HasIndex<EntityPrototype>(options.AmmoPrototypeName)
                             ? options.AmmoPrototypeName
                             : ammoProvider.Proto;
-                        var remainingUnspawned = Math.Max(0, clampedCount - restored);
+                        var remainingUnspawned = Math.Max(0, clampedCount - restoredEntities.Count);
                         if (ammoProvider.Proto != null)
                             ammoProvider.UnspawnedCount = remainingUnspawned;
                     }
@@ -447,6 +471,7 @@ public sealed partial class StalkerStorageSystem : SharedStalkerStorageSystem
                     }
 
                     Dirty(inputItemUid, ammoProvider);
+                    gunSystem.UpdateBallisticAppearance((inputItemUid, ammoProvider));
                 }
                 break;
             case SolutionItemStalker options:

@@ -1,14 +1,14 @@
 # === ВЕРХНЯЯ ОДЕЖДА / БРОНЯ КРАСНОЙ ЛИНИИ (OUTERCLOTHING) ===
 
 - type: entity
-  parent: MetroClothingOuterT1Base
+  parent: STClothingTorsoBase
   id: MetroKrasnayaOuterKurtkaT1
-  name: полевая куртка 
-  description: Плотная полевая куртка, защищающая от сырости тоннелей и мелких осколков.
+  name: полевая куртка
+  description: Полевая куртка Красной Линии.
   suffix: Metro
   components:
   - type: STWeight
-    self: 1.6
+    self: 0.7
   - type: Sprite
     sprite: _Metro/Objects/Clothing/outerClothing/krasnaya_kurtka_t1.rsi
   - type: Clothing

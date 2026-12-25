@@ -230,6 +230,24 @@ public sealed partial class MetroWorldRadioSystem : EntitySystem
                 _audio.Stop(stream);
             ent.Comp.ActiveStream = null;
         }
+
+        // Remove any orphaned audio entities attached to this radio so switching stations cannot stack them.
+        var xform = Transform(ent.Owner);
+        if (xform.ChildCount > 0)
+        {
+            var toStop = new List<EntityUid>();
+            var children = xform.ChildEnumerator;
+            while (children.MoveNext(out var child))
+            {
+                if (HasComp<Robust.Shared.Audio.Components.AudioComponent>(child))
+                    toStop.Add(child);
+            }
+
+            foreach (var child in toStop)
+            {
+                _audio.Stop(child);
+            }
+        }
     }
 
     public override void Update(float frameTime)

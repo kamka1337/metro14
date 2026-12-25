@@ -34,7 +34,11 @@ public sealed partial class MetroDeathRespawnSystem : EntitySystem
     private void OnMobStateChanged(MobStateChangedEvent args)
     {
         if (args.NewMobState != MobState.Dead)
+        {
+            if (TryComp<ActorComponent>(args.Target, out var revivedActor))
+                _pendingPrompts.Remove(revivedActor.PlayerSession.UserId);
             return;
+        }
 
         if (!TryComp<ActorComponent>(args.Target, out var actor))
             return;

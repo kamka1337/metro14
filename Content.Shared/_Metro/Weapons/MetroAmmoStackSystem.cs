@@ -79,6 +79,7 @@ public sealed partial class MetroAmmoStackSystem : EntitySystem
             BreakOnMove = true,
             BreakOnDamage = false,
             NeedHand = true,
+            CancelDuplicate = true,
         });
 
         return true;
@@ -119,7 +120,7 @@ public sealed partial class MetroAmmoStackSystem : EntitySystem
         var coords = Transform(target).Coordinates;
         var cartridge = SpawnAtPosition(ent.Comp.CartridgeProto, coords);
 
-        if (!_gun.CanInsertBallistic((target, targetAmmo), cartridge) || !_stack.TryUse((ent.Owner, stack), 1))
+        if (!_gun.CanInsertBallistic((target, targetAmmo), cartridge))
         {
             QueueDel(cartridge);
             return;
@@ -130,6 +131,8 @@ public sealed partial class MetroAmmoStackSystem : EntitySystem
             QueueDel(cartridge);
             return;
         }
+
+        _stack.TryUse((ent.Owner, stack), 1);
 
         _audio.PlayPvs(targetAmmo.SoundInsert, target);
 

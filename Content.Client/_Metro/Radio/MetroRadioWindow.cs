@@ -652,8 +652,13 @@ public sealed partial class MetroRadioWindow : DefaultWindow
         {
             _volumeDirty = false;
             _volumeSendCooldown = 0.2f;
-            _userDraggingVolume = false;
+            if (!_volumeSlider.Grabbed)
+                _userDraggingVolume = false;
             OnVolumeCommitted?.Invoke(_pendingVolume);
+        }
+        else if (!_volumeDirty && !_volumeSlider.Grabbed)
+        {
+            _userDraggingVolume = false;
         }
 
         if (_seekSendCooldown > 0f)
@@ -663,8 +668,13 @@ public sealed partial class MetroRadioWindow : DefaultWindow
         {
             _seekDirty = false;
             _seekSendCooldown = 0.2f;
-            _userDraggingSeek = false;
+            if (!_seekSlider.Grabbed)
+                _userDraggingSeek = false;
             OnSeekCommitted?.Invoke(_pendingSeek);
+        }
+        else if (!_seekDirty && !_seekSlider.Grabbed)
+        {
+            _userDraggingSeek = false;
         }
     }
 

@@ -195,6 +195,13 @@
         Blunt: -0.05
         Piercing: -0.05
         Slash: -0.05
+  - type: Stamina
+    decay: 14
+    cooldown: 5
+    baseCritThreshold: 200
+    stunModifierThresholds:
+      0: 1.0
+  - type: MetroSprintStamina
   - type: Fingerprint
   - type: Blindable
   - type: Temperature
