@@ -1,0 +1,1032 @@
+# === broken_machines.yml ===
+
+- type: entity
+  id: BrokenMachineS1
+  parent: BaseStructure
+  name: сломанный научный прибор
+  suffix: Metro, Mapping
+  description: Устройство или инструмент, используемый в научных целях, включая изучение как природных явлений, так и теоретических исследований. К сожалению он сломан.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/broken_machine.rsi
+    state: b1
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 6000
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Tag
+    tags:
+      - Structure
+
+- type: entity
+  id: BrokenMachineS2
+  parent: BrokenMachineS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/broken_machine.rsi
+    state: b2
+
+- type: entity
+  id: BrokenMachineS3
+  parent: BrokenMachineS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/broken_machine.rsi
+    state: b3
+
+- type: entity
+  id: BrokenMachineS4
+  parent: BrokenMachineS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/broken_machine.rsi
+    state: b4
+
+- type: entity
+  id: BrokenMachineS5
+  parent: BrokenMachineS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/broken_machine.rsi
+    state: b5
+
+- type: entity
+  id: BrokenMachineS6
+  parent: BrokenMachineS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/broken_machine.rsi
+    state: b6
+
+- type: entity
+  id: BrokenMachineS7
+  parent: BrokenMachineS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/broken_machine.rsi
+    state: b7
+
+- type: entity
+  id: BrokenMachineS8
+  parent: BrokenMachineS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/broken_machine.rsi
+    state: b8
+
+- type: entity
+  id: BrokenMachineS9
+  parent: BrokenMachineS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/broken_machine.rsi
+    state: b9
+
+- type: entity
+  id: BrokenMachineS10
+  parent: BrokenMachineS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/broken_machine.rsi
+    state: b10
+
+# === broken_vendors.yml ===
+
+- type: entity
+  id: STbrokenvendorRed
+  parent: STBaseStructure
+  suffix: Metro, Mapping
+  name: Сломанный торгомат
+  description: It used to be used for supply deliveries, but now it's just junk.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/brokenvendor.rsi
+    state: broken_red
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.45,0.25,0.45"
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+        density: 200
+
+- type: entity
+  id: STbrokenvendorBlue
+  parent: STbrokenvendorRed
+  suffix: Metro, Mapping
+  name: Сломанный торгомат
+  description: It used to be used for supply deliveries, but now it's just junk.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/brokenvendor.rsi
+    state: broken_blue
+
+# === decoration.yml ===
+
+- type: entity
+  id: GasStationstalker
+  parent: BaseStructure
+  name: бензоколонка
+  suffix: Metro, Mapping
+  description: Старая бензоколонка, врядли она работает.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Stalker/Structures/Machines/gasstation.rsi
+    state: gasstation
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    noRot: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.18,-0.18,0.18,0.38"
+        mask:
+        - TabletopMachineMask
+        layer:
+        - WallLayer
+        density: 200
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Breakage"]
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/metal_break1.ogg
+
+- type: entity
+  id: GasStationstalkertwo
+  parent: GasStationstalker
+  name: бензоколонка
+  suffix: Metro, Mapping
+  description: Старая бензоколонка, врядли она работает.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Stalker/Structures/Machines/gasstation.rsi
+    state: gasstationtwo
+
+- type: entity
+  id: GasStationstalkernew
+  parent: GasStationstalker
+  name: бензоколонка
+  suffix: Metro, Mapping
+  description: Старая бензоколонка, врядли она работает.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Stalker/Structures/Machines/gasstation.rsi
+    state: gasstationnew
+
+- type: entity
+  id: GasStationstalkernewtwo
+  parent: GasStationstalker
+  name: бензоколонка
+  suffix: Metro, Mapping
+  description: Старая бензоколонка, врядли она работает.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Stalker/Structures/Machines/gasstation.rsi
+    state: gasstationnewtwo
+
+- type: entity
+  id: TVStalker
+  parent: BaseStructure
+  name: телевизор
+  suffix: Metro, Mapping
+  description: Телевизионный приёмник.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/tv.rsi
+    state: tv1
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    noRot: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.08,-0.08,0.08,0.08"
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+        density: 200
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Breakage"]
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/metal_break1.ogg
+
+- type: entity
+  id: WoodenCrib
+  name: детская кроватка
+  suffix: Metro, Mapping
+  description: Винтажная детская кроватка с потемневшими от времени бортиками и скрипучими креплениями. На изголовье заметны следы зубов и царапины — свидетели первых детских шагов и попыток выбраться на свободу.
+  parent: STBaseStructure
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/mapping.rsi
+    state: crib
+
+- type: entity
+  id: WoodenPiano
+  name: фортопиано
+  suffix: Metro, Mapping
+  description: Советское пианино марки 'Беларусь' с характерным звучанием и прямыми линиями корпуса. Клавиши из слоновой кости местами потрескались, педали поскрипывают, но душа инструмента всё ещё жива в его глубоких басах и звонких верхних нотах.
+  parent: STBaseStructure
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/mapping.rsi
+    state: piano
+
+- type: entity
+  id: PhoneStalker
+  name: Стационарный телефон
+  parent: FanStalker
+  suffix: Metro, Mapping
+  description: Массивный стационарный телефон советских времён с витым шнуром и пожелтевшей от времени трубкой. Несмотря на внешний вид, механизм внутри кажется вполне исправным. Символ эпохи, когда звонки были редкими и дорогими.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/mapping.rsi
+    drawdepth: SmallObjects
+    state: phone
+
+- type: entity
+  id: WoodenBench2
+  name: деревянная скамейка
+  suffix: Metro, Mapping
+  parent: ChairBase
+  description: Простая деревянная скамейка с потертой до блеска поверхностью. Годы использования сгладили все углы и придали дереву особый, теплый оттенок. На ней удобно отдохнуть уставшим путникам.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/mapping.rsi
+    state: bench
+
+- type: entity
+  id: RustySlide
+  name: ржавая горка
+  suffix: Metro, Mapping
+  description: Яркая детская горка с потёртыми от многочисленных спусков боковинами. Ступеньки давно стёрлись от тысяч маленьких ножек, а пластик местами выцвел на солнце, но весёлый скрип при скатывании остался неизменным.
+  parent: STBaseStructure
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/gorka.rsi
+    state: gorka
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.80,-0.50,0.80,0.45"
+        density: 6000
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  id: HalfTire
+  name: половина покрышки
+  suffix: Metro, Mapping
+  description: Полуистлевшая автомобильная покрышка, наполовину погрузившаяся в землю. Резина потрескалась и потеряла эластичность, а внутренняя часть заполнена грязью и прошлогодними листьями. Безмолвный свидетель многих десятилетий, проведённых под открытым небом.
+  parent: STBaseStructure
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/mapping.rsi
+    state: tire
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.40,-0.30,0.40,0.10"
+        density: 6000
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  id: StackBooks
+  name: стопка книг
+  suffix: Metro, Mapping
+  description: Потрёпанная стопка книг с пожелтевшими от времени страницами и выцветшими обложками. Среди изданий можно заметить советские учебники, сборники классиков литературы и несколько научно-популярных журналов. Корешки некоторых томов потрескались от многочисленных прочтений, а на полях встречаются карандашные пометки прежних владельцев.
+  parent: STBaseStructure
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/mapping.rsi
+    state: books
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.10,0.45,0.50"
+        density: 6000
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  id: OldGen
+  name: старый генератор
+  suffix: Metro, Mapping
+  description: Массивный дизельный генератор советской эпохи с облупившейся зеленоватой краской и многочисленными следами ремонта. Внушительные размеры и грубая конструкция говорят о его индустриальном прошлом. Несмотря на ржавчину, покрывающую металлические части, и пятна масла вокруг топливного бака, механизм внутри кажется способным заработать при правильном обращении. Его низкий гул когда-то был привычным звуком на многих объектах, где централизованное электроснабжение давало сбои.
+  parent: STBaseStructure
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/mapping.rsi
+    state: gen
+
+- type: entity
+  id: WoodenKomod
+  name: старый советский комод
+  suffix: Metro, Mapping
+  description: Громоздкий комод советской эпохи с характерными геометрическими узорами и металлическими накладками. Несмотря на неуклюжий вид, его прочность вызывает уважение — такая мебель переживёт любые перемены.
+  parent: WoodenYaschik1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/yashik.rsi
+    state: komod
+
+# === gas_stove.yml ===
+
+- type: entity
+  id: GasStoveS1
+  parent: BaseStructure
+  name: газовая плита
+  suffix: Metro, Mapping
+  description: Кухонная плита, использующая в качестве топлива горючий газ. Может использоваться природный газ из городской газовой сети или сжиженный газ.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/gas_stove.rsi
+    state: gs1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 6000
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Tag
+    tags:
+      - Structure
+
+- type: entity
+  id: GasStoveS2
+  parent: GasStoveS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/gas_stove.rsi
+    state: gs2
+
+- type: entity
+  id: GasStoveS3
+  parent: GasStoveS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/gas_stove.rsi
+    state: gs3
+
+- type: entity
+  id: GasStoveS4
+  parent: GasStoveS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/gas_stove.rsi
+    state: gs4
+
+- type: entity
+  id: GasStoveS5
+  parent: GasStoveS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/gas_stove.rsi
+    state: gs5
+
+- type: entity
+  id: GasStoveS6
+  parent: GasStoveS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/gas_stove.rsi
+    state: gs6
+
+# === old_lamp.yml ===
+
+- type: entity
+  name: старая лампа
+  id: OldLampa
+  parent: BaseLamp
+  suffix: Metro, Mapping
+  description: Старая, чудом работающая лампа.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/old_lamp.rsi
+    layers:
+      - state: lampa
+        map: [ "base" ]
+      - state: lampa_on
+        shader: unshaded
+        visible: false
+        map: [ "light" ]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#fad082"
+    castShadows: false
+
+- type: entity
+  id: BrokenOldLampa
+  parent: STBaseStructure
+  name: старая сломанная лампа
+  suffix: Metro, Mapping
+  description: Старая лампа, давно не работает.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/old_lamp.rsi
+    state: lampa
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+
+# === russian_oven.yml ===
+
+- type: entity
+  id: RussianOven
+  parent: STBaseStructure
+  suffix: Metro, Mapping
+  name: Русская печка
+  description: Даже просто смотря на неё вы чувствуете запах пирожков, хоть их и не готовили в неё уже лет 30
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/russian_oven.rsi
+    state: base
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+
+# === rustic_toilet.yml ===
+
+- type: entity
+  name: Деревенский туалет
+  id: STrustictoilet
+  parent: ClosetStalkerBase
+  suffix: Metro, Mapping
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: rustictoilet
+    stateDoorOpen: rustictoilet_open
+    stateDoorClosed: rustictoilet_door
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/rustic_toilet.rsi
+    layers:
+    - state: rustictoilet
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: rustictoilet_door
+      map: ["enum.StorageVisualLayers.Door"]
+
+# === curtains.yml ===
+
+- type: entity
+  id: TulleCurtains
+  parent: BaseCurtains
+  suffix: Metro, Mapping
+  name: шторы
+  description: Старые советские шторы.
+  components:
+  - type: Occluder
+    boundingBox: "-0.5,-0.3,0.5,0.6"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - Opaque
+  - type: Sprite
+    snapCardinals: true
+    sprite: _Stalker/Objects/Decoration/tulle_curtain.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  id: TulleCurtainsOpen
+  parent: TulleCurtains
+  suffix: Open
+  components:
+  - type: Door
+    state: Open
+  - type: Occluder
+    enabled: false
+  - type: Physics
+    canCollide: false
+
+- type: entity
+  id: CommunalCurtains
+  parent: BaseCurtains
+  suffix: Metro, Mapping
+  name: шторы
+  description: Старые советские шторы.
+  components:
+  - type: Occluder
+    boundingBox: "-0.5,-0.3,0.5,0.6"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - Opaque
+  - type: Sprite
+    snapCardinals: true
+    sprite: _Stalker/Objects/Decoration/communal_curtain.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  id: CommunalCurtainsOpen
+  parent: CommunalCurtains
+  suffix: Open
+  components:
+  - type: Door
+    state: Open
+  - type: Occluder
+    enabled: false
+  - type: Physics
+    canCollide: false
+
+- type: entity
+  id: BushCurtains
+  parent: BaseCurtains
+  suffix: Metro, Mapping
+  name: шторы
+  description: Старые советские шторы.
+  components:
+  - type: Occluder
+    boundingBox: "-0.5,-0.3,0.5,0.6"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - Opaque
+  - type: Sprite
+    snapCardinals: true
+    sprite: _Stalker/Objects/Decoration/bush_curtain.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  id: BushCurtainsOpen
+  parent: BushCurtains
+  suffix: Open
+  components:
+  - type: Door
+    state: Open
+  - type: Occluder
+    enabled: false
+  - type: Physics
+    canCollide: false
+
+# === corpse.yml ===
+
+- type: entity
+  id: Corpse1Stalker
+  name: corpse
+  suffix: Metro, Mapping
+  description: a dead human body in which postmortem changes develop, including lack of breathing and palpitation, drying and deformation of the cornea, the appearance of cadaverous spots and rigor mortis, as well as signs of decomposition.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/corpse.rsi
+    state: corpse1
+  - type: InteractionOutline
+  - type: Clickable
+  # - type: Physics
+
+- type: entity
+  id: Corpse2Stalker
+  parent: Corpse1Stalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/corpse.rsi
+    state: corpse2
+
+- type: entity
+  id: Corpse3Stalker
+  parent: Corpse1Stalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/corpse.rsi
+    state: corpse3
+
+- type: entity
+  id: Corpse4Stalker
+  parent: Corpse1Stalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/corpse.rsi
+    state: corpse4
+
+- type: entity
+  id: Corpse5Stalker
+  parent: Corpse1Stalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/corpse.rsi
+    state: corpse5
+
+- type: entity
+  id: Corpse6Stalker
+  parent: Corpse1Stalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/corpse.rsi
+    state: corpse6
+
+- type: entity
+  id: Corpse7Stalker
+  parent: Corpse1Stalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/corpse.rsi
+    state: corpse7
+
+- type: entity
+  id: Corpse8Stalker
+  parent: Corpse1Stalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/corpse.rsi
+    state: corpse8
+
+# === radiostation.yml ===
+
+- type: entity
+  id: STRadiostation
+  parent: STBaseStructure
+  name: Radio station
+  suffix: Metro, Mapping
+  description: A device for transmitting information via radio waves.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/radiostation.rsi
+    state: radiostation
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+
+# === tent.yml ===
+
+- type: entity
+  id: tent
+  parent: BaseRock
+  name: палатка
+  suffix: Metro, Mapping
+  description: Палатка, что укроет от дождя - но не от мутантов.
+  components:
+  - type: Sprite
+    scale: 1.5, 1.5
+    sprite: _Stalker/Objects/Decoration/tent.rsi
+    state: base
+  - type: InteractionOutline
+
+- type: entity
+  id: tent2
+  parent: BaseRock
+  name: палатка
+  suffix: Metro, Mapping
+  description: Палатка, что укроет от дождя - но не от мутантов.
+  components:
+  - type: Sprite
+    noRot: false
+    scale: 1.5, 1.5
+    sprite: _Stalker/Objects/Decoration/tent.rsi
+    state: icon
+
+# === lenin.yml ===
+
+- type: entity
+  id: STStatueLenin
+  parent: STBaseStructure
+  name: Статуя Ленина
+  suffix: Metro, mapping  
+  components:
+  - type: SpriteFade
+  - type: Sprite
+    noRot: true
+    sprite: _Stalker/Objects/Decoration/lenin.rsi
+    state: lenin
+    drawdepth: Mobs
+    offset: "0.0, 2.5"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1,-1,1,1"
+        density: 55
+        mask:
+        - Impassable
+        layer:
+        - Impassable
+
+# === sculptures.yml ===
+
+- type: entity
+  id: weird_sculpture
+  parent: BaseRock
+  name: скульптура
+  suffix: Metro, Mapping
+  description: Страшная дворовая скульптура вымышленного героя.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/sculptures.rsi
+    state: ws
+
+- type: entity
+  id: weird_sculpture1
+  parent: weird_sculpture
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/sculptures_64x64.rsi
+    state: ws1
+
+- type: entity
+  id: weird_sculpture2
+  parent: weird_sculpture
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/sculptures.rsi
+    state: ws2
+
+- type: entity
+  id: weird_sculpture3
+  parent: weird_sculpture
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/sculptures.rsi
+    state: ws3
+
+- type: entity
+  id: weird_sculpture4
+  parent: weird_sculpture
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/sculptures.rsi
+    state: ws4
+
+- type: entity
+  id: weird_sculpture5
+  parent: weird_sculpture
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/sculptures.rsi
+    state: ws5
+
+- type: entity
+  id: weird_sculpture6
+  parent: weird_sculpture
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/sculptures.rsi
+    state: ws6
+
+# === road_signs.yml ===
+
+- type: entity
+  id: RoadSigns1
+  parent: BaseStructure
+  name: дорожный знак
+  suffix: Metro, Mapping
+  description: Дорожный знак, "Главная дорога".
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/road_signs.rsi
+    state: signs1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "0,-0.20,0.10,0.20"
+        layer:
+        - WallLayer
+
+- type: entity
+  id: RoadSigns2
+  parent: RoadSigns1
+  name: дорожный знак
+  suffix: Metro, Mapping
+  description: Дорожный знак, "Главная дорога".
+  components:
+  - type: Sprite
+    state: signs2
+
+- type: entity
+  id: RoadSigns3
+  parent: RoadSigns1
+  name: дорожный знак
+  suffix: Metro, Mapping
+  description: Дорожный знак, "Остановка запрещена".
+  components:
+  - type: Sprite
+    state: signs3
+
+- type: entity
+  id: RoadSigns4
+  parent: RoadSigns1
+  name: дорожный знак
+  suffix: Metro, Mapping
+  description: Дорожный знак, "Пешеходный переход".
+  components:
+  - type: Sprite
+    state: signs4
+
+- type: entity
+  id: RoadSigns5
+  parent: RoadSigns1
+  name: дорожный знак
+  suffix: Metro, Mapping
+  description: Дорожный знак, "Припять".
+  components:
+  - type: Sprite
+    state: signs5
+
+- type: entity
+  id: RoadSigns6
+  parent: RoadSigns1
+  name: дорожный знак
+  suffix: Metro, Mapping
+  description: Дорожный знак, "Стоп".
+  components:
+  - type: Sprite
+    state: signs6
+
+- type: entity
+  id: RoadSigns7
+  parent: RoadSigns1
+  name: дорожный знак
+  suffix: Metro, Mapping
+  description: Дорожный знак, "Стоп".
+  components:
+  - type: Sprite
+    state: signs7
+
+- type: entity
+  id: RoadSigns8
+  parent: RoadSigns1
+  name: дорожный знак
+  suffix: Metro, Mapping
+  description: Дорожный знак, "Стоянка запрещена".
+  components:
+  - type: Sprite
+    state: signs8
+
+- type: entity
+  id: RoadSigns9
+  parent: RoadSigns1
+  name: дорожный знак
+  suffix: Metro, Mapping
+  description: Дорожный знак.
+  components:
+  - type: Sprite
+    state: signs9
+
+- type: entity
+  id: RoadSigns10
+  parent: RoadSigns1
+  name: дорожный знак
+  suffix: Metro, Mapping
+  description: Дорожный знак.
+  components:
+  - type: Sprite
+    state: signs10
+
+# === rusty_swing.yml ===
+
+- type: entity
+  id: STRustySwing
+  parent: BaseRock
+  name: rusty swing
+  suffix: Metro, Mapping
+  description: A rusty swing creaking in the wind, like a forgotten memory of long-gone childhood days.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/r_swing.rsi
+    state: rs
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.8,-0.7,0.6,0.7"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+# === toy.yml ===
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieOldStalker
+  name: старая плюшевая игрушка
+  description: Старый потрёпаный чебурашка.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/toy.rsi
+    state: Toy_3

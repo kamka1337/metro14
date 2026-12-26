@@ -1,0 +1,29 @@
+- type: entity
+  id: StalkerBarrelBonFire
+  parent: Bonfire
+  name: костёр
+  description: Бочка с горящими дровами.
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _Stalker/Objects/Decoration/barrel_bonfire.rsi
+    layers:
+    - state: bonfire
+    - state: fire
+
+- type: entity
+  id: StalkerBonFire1
+  parent: Bonfire
+  name: костёр
+  description: Небольшой костёр, согревающий в сырых тоннелях.
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _Stalker/Objects/Decoration/bonfire_gray.rsi
+    layers:
+    - state: bonfire
+  - type: Icon
+    sprite: _Stalker/Objects/Decoration/bonfire_gray.rsi
+    state: icon

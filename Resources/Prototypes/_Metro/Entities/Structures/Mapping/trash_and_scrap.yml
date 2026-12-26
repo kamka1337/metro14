@@ -1,0 +1,308 @@
+# === trashbin.yml ===
+
+- type: entity
+  id: TrashBin
+  parent: BaseStructure
+  name: зеленая урна
+  suffix: Metro, Mapping
+  description: вы задавались вопросом сколько мусора ежегодно проходит через этих маленьких плохишей?
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/trashbin.rsi
+    state: green_tb
+  - type: UserInterface
+    interfaces:
+        enum.StorageUiKey.Key:
+          type: StorageBoundUserInterface
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 6000
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Storage
+    maxItemSize: Large
+    grid:
+      - 0,0,8,8
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 200
+        behaviors:
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              SheetSteel:
+                min: 3
+                max: 10
+          - !type:PlaySoundBehavior
+            sound:
+              collection: MetalBreak
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+
+- type: entity
+  id: TrashBinBlue
+  parent: TrashBin
+  name: синяя урна
+  suffix: Metro, Mapping
+  description: вы задавались вопросом сколько мусора ежегодно проходит через этих маленьких плохишей?
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/trashbin.rsi
+    state: blue_tb
+
+# === trashcan.yml ===
+
+- type: entity
+  id: TrashCanS1
+  parent: STBaseStructure
+  name: мусорный контейнер
+  suffix: Metro, Mapping
+  description: Специализированная ёмкость, служащая для сбора бытовых или строительных отходов.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/trashcan.rsi
+    state: tc1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 6000
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 300
+        behaviors:
+          - !type:PlaySoundBehavior
+            sound:
+              collection: MetalBreak
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+
+- type: entity
+  id: TrashCanS2
+  parent: TrashCanS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/trashcan.rsi
+    state: tc2
+  - type: Storage
+    maxItemSize: Ginormous
+    grid:
+      - 0,0,32,32
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+
+- type: entity
+  id: TrashCanS3
+  parent: TrashCanS1
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/trashcan.rsi
+    state: tc3
+
+- type: entity
+  id: TrashCanS4
+  parent: TrashCanS1
+  components:
+  - type: Storage
+    maxItemSize: Ginormous
+    grid:
+      - 0,0,32,32
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/trashcan.rsi
+    state: tc4
+
+- type: entity
+  id: TrashCanS5
+  parent: TrashCanS4
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/trashcan.rsi
+    state: tc5
+
+# === plastic_waste.yml ===
+
+- type: entity
+  id: PlasticWaste0
+  name: Мусор
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: _Stalker/Objects/plastic_waste.rsi
+    state: plastic_waste_0
+    snapCardinals: true
+
+- type: entity
+  id: PlasticWaste1
+  name: Мусор
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: _Stalker/Objects/plastic_waste.rsi
+    state: plastic_waste_1
+    snapCardinals: true
+
+- type: entity
+  id: PlasticWaste2
+  name: Мусор
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: _Stalker/Objects/plastic_waste.rsi
+    state: plastic_waste_2
+    snapCardinals: true
+
+- type: entity
+  id: PlasticWaste3
+  name: Мусор
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: _Stalker/Objects/plastic_waste.rsi
+    state: plastic_waste_3
+    snapCardinals: true
+
+- type: entity
+  name: Мусорный пластиковый спавнер
+  id: PlasticWasteSpawner
+  parent: MarkerBase
+  components:
+    - type: Sprite
+      layers:
+        - state: green
+        - sprite: _Stalker/Objects/plastic_waste.rsi
+          state: plastic_waste_0
+    - type: RandomSpawner
+      prototypes:
+        - PlasticWaste0
+        - PlasticWaste1
+        - PlasticWaste2
+        - PlasticWaste3
+      chance: 0.5
+
+# === tires.yml ===
+
+- type: entity
+  id: tire1
+  parent: BaseStructure
+  name: покрышка
+  suffix: Metro, Mapping
+  components:
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        hard: false
+        density: 7
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        layer:
+          - MidImpassable
+  - type: Sprite
+    sprite: _Stalker/Decals/Garbage/tire.rsi
+    state: tire1
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  id: tire2
+  parent: tire1
+  name: покрышка
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    sprite: _Stalker/Decals/Garbage/tire.rsi
+    state: tire2
+
+- type: entity
+  id: tire3
+  parent: tire1
+  name: покрышка
+  suffix: Metro, Mapping
+  components:
+    - type: Sprite
+      sprite: _Stalker/Decals/Garbage/tire.rsi
+      state: tire3
+
+- type: entity
+  id: tire5
+  parent: tire1
+  name: покрышка
+  suffix: Metro, Mapping
+  components:
+    - type: Sprite
+      sprite: _Stalker/Decals/Garbage/tire.rsi
+      state: tire5
+
+# === ashtray.yml ===
+
+- type: entity
+  id: STashtray
+  parent: STBaseStructure
+  name: Ashtray
+  suffix: Metro, Mapping
+  description: A tabletop ashtray. Apparently, someone has been smoking here recently.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/ashtray.rsi
+    state: ashtray
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+    canCollide: false

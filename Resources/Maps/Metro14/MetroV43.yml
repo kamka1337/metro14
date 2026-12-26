@@ -78572,13 +78572,6 @@ entities:
           - HighImpassable
           - BulletImpassable
           layer: []
-    - type: Physics
-      bodyStatus: InAir
-    - type: ThrownItem
-      thrownTime: 2092.4312409
-      thrower: invalid
-      playLandSound: True
-      landTime: 2092.5326068
   - uid: 28016
     components:
     - type: Transform

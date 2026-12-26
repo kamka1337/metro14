@@ -1,0 +1,1007 @@
+# === other.yml ===
+
+- type: entity
+  id: TrubaSoloStalker
+  parent: BaseStructure
+  name: железобетонная труба
+  suffix: Metro, Mapping
+  description: Старая железобетонная труба.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/truba(32x48).rsi
+    state: truba1
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: TrubaSolo2Stalker
+  parent: BaseStructure
+  name: железобетонная труба
+  suffix: Metro, Mapping
+  description: Старая железобетонная труба.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/truba(48x32).rsi
+    state: truba2
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: PlitaSoloStalker
+  parent: BaseStructure
+  name: железобетонная плита
+  suffix: Metro, Mapping
+  description: Старая железобетонная плита.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita.rsi
+    state: plita
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: Plita2SoloStalker
+  parent: BaseStructure
+  name: железобетонная плита
+  suffix: Metro, Mapping
+  description: Старая железобетонная плита.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita.rsi
+    state: plitaL4
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: Plita3SoloStalker
+  parent: BaseStructure
+  name: железобетонная плита
+  suffix: Metro, Mapping
+  description: Старая железобетонная плита.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita.rsi
+    state: plitaR4
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: PlitkiStalker
+  parent: BaseStructure
+  name: железобетонные плиты
+  suffix: Metro, Mapping
+  description: Старые железобетонные плиты.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita.rsi
+    state: plitaL5
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: Plitki1Stalker
+  parent: BaseStructure
+  name: железобетонные плиты
+  suffix: Metro, Mapping
+  description: Старые железобетонные плиты.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita.rsi
+    state: plitaL6
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: Plitki2Stalker
+  parent: BaseStructure
+  name: железобетонные плиты
+  suffix: Metro, Mapping
+  description: Старые железобетонные плиты.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita.rsi
+    state: plitaR5
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: Plitki3Stalker
+  parent: BaseStructure
+  name: железобетонные плиты
+  suffix: Metro, Mapping
+  description: Старые железобетонные плиты.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita.rsi
+    state: plitaR6
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: Plitki4Stalker
+  parent: BaseStructure
+  name: железобетонные плиты
+  suffix: Metro, Mapping
+  description: Старые железобетонные плиты.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita(64x32).rsi
+    state: plitaL1
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: Plitki5Stalker
+  parent: BaseStructure
+  name: железобетонные плиты
+  suffix: Metro, Mapping
+  description: Старые железобетонные плиты.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita(64x32).rsi
+    state: plitaL2
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: Plitki6Stalker
+  parent: BaseStructure
+  name: железобетонные плиты
+  suffix: Metro, Mapping
+  description: Старые железобетонные плиты.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita(64x32).rsi
+    state: plitaL3
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: Plitki7Stalker
+  parent: BaseStructure
+  name: железобетонные плиты
+  suffix: Metro, Mapping
+  description: Старые железобетонные плиты.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita(64x32).rsi
+    state: plitaR1
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: Plitki8Stalker
+  parent: BaseStructure
+  name: железобетонные плиты
+  suffix: Metro, Mapping
+  description: Старые железобетонные плиты.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita(64x32).rsi
+    state: plitaR2
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: Plitki9Stalker
+  parent: BaseStructure
+  name: железобетонные плиты
+  suffix: Metro, Mapping
+  description: Старые железобетонные плиты.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/plita(64x32).rsi
+    state: plitaR3
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+# === brick.yml ===
+
+- type: entity
+  id: Brick
+  name: Кирпич
+  suffix: Metro, Mapping
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/brick.rsi
+    state: base
+    snapCardinals: true
+
+# === bricks.yml ===
+
+- type: entity
+  id: Bricks
+  parent: BaseStructureDynamic
+  name: Кирпичи
+  suffix: Metro, Mapping
+  description: Глиняннные кирпичи сложенные странной формой.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/bricks.rsi
+    state: p1
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,0,0.2,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+
+- type: entity
+  id: Bricks2
+  parent: Bricks
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/bricks.rsi
+    state: p2
+
+# === cement_bag.yml ===
+
+- type: entity
+  id: CementBag
+  parent: BaseStructureDynamic
+  name: Мешок с цементом
+  suffix: Metro, Mapping
+  description: Картонный мешок с цементом, вероятно залежавшимся.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/cement_bag.rsi
+    layers:
+    - state: icon
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+
+# === concrete_mixer.yml ===
+
+- type: entity
+  id: ConcreteMixerStalker
+  parent: BaseStructureDynamic
+  name: бетономешалка
+  suffix: Metro, Mapping
+  description: Строительная машина, предназначенная для приготовления бетонных смесей.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/concrete_mixer.rsi
+    state: base
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+# === palette.yml ===
+
+- type: entity
+  id: PaletteStalker
+  parent: BaseStructure
+  name: поддон с плиткой
+  suffix: Metro, Mapping
+  description: Платформа, на которую уложена керамическая плитка для удобства транспортировки.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/palette.rsi
+    state: p1
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+- type: entity
+  id: PaletteStalker2
+  parent: PaletteStalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/palette.rsi
+    state: p2
+
+# === palette_high.yml ===
+
+- type: entity
+  id: PaletteHighStalker
+  parent: PaletteStalker
+  suffix: Metro, Mapping
+  name: поддон с кирпичами
+  description: Платформа, на которую уложены глинянные кирпичи для удобства транспортировки.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/palette_high.rsi
+    state: p1
+
+- type: entity
+  id: PaletteHighStalker2
+  parent: PaletteHighStalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/palette_high.rsi
+    state: p2
+
+- type: entity
+  id: PaletteHighStalker3
+  parent: PaletteHighStalker
+  name: Поддоны
+  description: Поддоны сложенные друг на друга для удобства транспортировки.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/palette_high.rsi
+    state: p3
+
+- type: entity
+  id: PaletteHighStalker4
+  parent: PaletteHighStalker
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/palette_high.rsi
+    state: p4
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+
+- type: entity
+  id: PaletteHighStalker5
+  parent: PaletteHighStalker4
+  name: поддон с цементом
+  description: Платформа, на которую уложены мешки цемента для удобства транспортировки.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/palette_high.rsi
+    state: p5
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+
+- type: entity
+  id: PaletteHighStalker6
+  parent: PaletteHighStalker5
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/palette_high.rsi
+    state: p6
+
+# === palette_low.yml ===
+
+- type: entity
+  id: PaletteLowStalker
+  parent: PaletteStalker
+  name: поддон
+  suffix: Metro, Mapping
+  description: Обычный деревянный поддон повёрнутый на бок.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/palette_low.rsi
+    state: p1
+
+- type: entity
+  id: PaletteLowStalker2
+  parent: PaletteLowStalker
+  description: Обычный деревянный поддон лежачий на земле.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/palette_low.rsi
+    state: p2
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+  - type: Climbable
+  - type: PlaceableSurface
+  - type: Bonkable
+    bonkDamage:
+      types:
+        Blunt: 4
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepWood
+
+# === planks.yml ===
+
+- type: entity
+  id: PlanksStalker
+  parent: BaseStructureDynamic
+  name: доски
+  suffix: Metro, Mapping
+  description: Используются в строительстве домов, в мебельной промышленности, производстве тары и др.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/planks.rsi
+    state: base
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.6,-0.4,0.6,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+# === mesh_roll.yml ===
+
+- type: entity
+  id: MeshRollStalker
+  parent: BaseStructureDynamic
+  name: рулон сетки
+  suffix: Metro, Mapping
+  description: Металлическая сетка, состоящая из проволоки из нержавеющей стали свёрнутая в рулон.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/mesh_roll.rsi
+    state: base
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,0,0.3,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+
+# === woodensheave.yml ===
+
+- type: entity
+  id: woodensheave
+  parent: STBaseStructure
+  name: кабельная катушка
+  suffix: Metro, Mapping
+  description: Круглый предмет в форме барабана, такой как катушка, используемый для транспортировки различных типов электрических проводов.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/woodensheave.rsi
+    state: base
+
+# === bag_potato.yml ===
+
+- type: entity
+  id: BagPotato1
+  parent: BaseStructureDynamic
+  name: мешок картошки
+  suffix: Metro, Mapping
+  description: Полный мешок картошки.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/bag_potato.rsi
+    state: Bag_potato1
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+
+- type: entity
+  id: BagPotato2
+  parent: BaseStructureDynamic
+  name: мешок картошки
+  suffix: Metro, Mapping
+  description: Полный мешок картошки.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/bag_potato.rsi
+    state: Bag_potato2
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+
+- type: entity
+  id: BagPotato3
+  parent: BaseStructureDynamic
+  name: мешок картошки
+  suffix: Metro, Mapping
+  description: Полный мешок картошки.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/bag_potato.rsi
+    state: Bag_potato3
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+
+- type: entity
+  id: BagPotato4
+  parent: BaseStructureDynamic
+  name: мешок картошки
+  suffix: Metro, Mapping
+  description: Полный мешок картошки.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/bag_potato.rsi
+    state: Bag_potato4
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+
+# === cone.yml ===
+
+- type: entity
+  id: STcone
+  name: дорожный конус
+  description: Just an ordinary traffic cone.
+  suffix: Metro, Mapping
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/cone.rsi
+    state: cone
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 155
+        mask:
+        - TableMask
+        layer:
+        - LowImpassable
+
+# === paint_can.yml ===
+
+- type: entity
+  id: PaintCan
+  parent: BaseStructureDynamic
+  name: банка краски
+  suffix: Metro, Mapping
+  description: Стальная банка с краской которой уже пользовались.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/paint_can.rsi
+    state: base
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+
+# === fan.yml ===
+
+- type: entity
+  id: FanStalker
+  name: вентилятор
+  suffix: Metro, Mapping
+  description: Механическое устройство для перемещения воздуха или другого газа (воздушный насос) с создаваемым полным напором. Удивительно, как он еще работает...
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/fan.rsi
+    drawdepth: SmallObjects
+    state: icon
+  - type: Physics
+    bodyType: Static
+  - type: Clickable
+  - type: Pullable
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+
+# === descent.yml ===
+
+- type: entity
+  id: STDescentDecoration
+  name: Спуск
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/descent.rsi
+    state: icon
+    snapCardinals: true
+
+# === powerlines.yml ===
+
+- type: entity
+  id: STPowerlines1
+  parent: BaseStructure
+  name: ЛЭП
+  suffix: Metro, Mapping
+  description: Один из компонентов электрической сети, система энергетического оборудования, предназначенная для передачи электроэнергии посредством электрического тока.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/powerlines.rsi
+    state: lep1
+
+- type: entity
+  id: STSoundPillar
+  parent: STPowerlines1
+  name: Столб с громофоном
+  suffix: Metro, Mapping
+  description: Один из компонентов электрической сети, система энергетического оборудования, предназначенная для передачи электроэнергии посредством электрического тока.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/powerlines.rsi
+    state: soundpillar
+
+- type: entity
+  name: ЛЭП
+  parent: STPowerlines1
+  id: STPowerlines2
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    state: lep2
+
+- type: entity
+  name: ЛЭП
+  parent: STPowerlines1
+  id: STPowerlines3
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    state: lep3
+
+- type: entity
+  name: ЛЭП
+  parent: STPowerlines1
+  id: STPowerlines4
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    state: lep4
+
+- type: entity
+  name: ЛЭП
+  parent: STPowerlines1
+  id: STPowerlines5
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    state: lep5
+
+- type: entity
+  name: ЛЭП
+  parent: STPowerlines1
+  id: STPowerlines6
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    state: lep6
+
+- type: entity
+  name: ЛЭП
+  parent: STPowerlines1
+  id: STPowerlines7
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    state: lep7
+
+- type: entity
+  name: ЛЭП
+  parent: STPowerlines1
+  id: STPowerlines8
+  suffix: Metro, Mapping
+  components:
+  - type: Sprite
+    state: lep8
+
+# === towers.yml ===
+
+- type: entity
+  id: TowerStalker1
+  parent: BaseStructure
+  name: башня
+  suffix: Metro, Mapping
+  description: Инженерное сооружение, отличающееся значительным преобладанием высоты над стороной или диаметром основания.
+  components:
+  - type: Sprite
+    sprite: _Stalker/Objects/Decoration/Other/towers.rsi
+    state: t1
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.2,-2.4,1.3,0.8"
+        density: 5000
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
